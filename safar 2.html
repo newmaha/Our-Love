@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our SAFAR - A Beautiful Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #fdfaf6; 
+            color: #4a4a4a;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .title-font { 
+            font-family: 'Playfair Display', serif; 
+        }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255,255,255,0.6); 
+            box-shadow: 0 10px 40px rgba(209, 73, 91, 0.08); 
+            transition: transform 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+        .gradient-text { 
+            background: linear-gradient(135deg, #d1495b, #e57373); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .bg-gradient-custom {
+            background: linear-gradient(135deg, #fff0f3 0%, #fdfaf6 100%);
+        }
+        .winner-badge {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+        .heart-icon {
+            color: #d1495b;
+            animation: beat 1s infinite alternate;
+        }
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-custom min-h-screen">
+
+    <!-- Hero Section -->
+    <header class="text-center pt-24 pb-16 px-4">
+        <h1 class="text-6xl md:text-8xl font-bold gradient-text mb-4">Our SAFAR</h1>
+        <p class="text-xl md:text-2xl text-gray-600 mb-8 title-font italic">A beautiful journey of 322 days, woven with words and love.</p>
+        <div class="inline-flex items-center justify-center space-x-4 bg-white px-8 py-3 rounded-full shadow-sm text-sm font-medium text-gray-500">
+            <span><i class="far fa-calendar-alt mr-2 text-rose-400"></i>21 Sep 2025</span>
+            <i class="fas fa-arrow-right text-gray-300"></i>
+            <span><i class="far fa-calendar-alt mr-2 text-rose-400"></i>09 Aug 2026</span>
+        </div>
+    </header>
+
+    <!-- Overall Stats -->
+    <section class="max-w-6xl mx-auto px-4 mb-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <i class="fas fa-envelope-open-text text-4xl text-rose-400 mb-4"></i>
+                <h3 class="text-4xl font-bold text-gray-800 mb-2">213,542</h3>
+                <p class="text-gray-500 uppercase tracking-widest text-sm">Total Messages</p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <i class="fas fa-calendar-day text-4xl text-rose-400 mb-4"></i>
+                <h3 class="text-4xl font-bold text-gray-800 mb-2">320</h3>
+                <p class="text-gray-500 uppercase tracking-widest text-sm">Active Days</p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <i class="fas fa-bolt text-4xl text-rose-400 mb-4"></i>
+                <h3 class="text-4xl font-bold text-gray-800 mb-2">663</h3>
+                <p class="text-gray-500 uppercase tracking-widest text-sm">Avg Messages / Day</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Side by Side Comparison -->
+    <section class="max-w-6xl mx-auto px-4 mb-20">
+        <h2 class="text-4xl text-center font-bold mb-12 title-font text-gray-800">Tale of the Tape</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            
+            <!-- Roohi's Card -->
+            <div class="glass-card rounded-3xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-100 rounded-full -mr-10 -mt-10 opacity-50"></div>
+                <h3 class="text-3xl font-bold title-font text-rose-500 mb-6">Roohi</h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600 font-medium">Messages Sent</span>
+                            <span class="font-bold text-gray-800">116,191</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2.5">
+                            <div class="bg-rose-400 h-2.5 rounded-full" style="width: 54.4%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-white/60 rounded-xl">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-heart heart-icon text-xl"></i>
+                            <span class="font-medium text-gray-700">"Love You" count</span>
+                        </div>
+                        <span class="text-xl font-bold text-rose-500">1,598</span>
+                    </div>
+                    <div class="p-4 bg-white/60 rounded-xl">
+                        <p class="text-sm text-gray-500 mb-1">Communication Style</p>
+                        <p class="font-medium text-gray-800">Most active at Night, expressive, and slightly more talkative!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toseef's Card -->
+            <div class="glass-card rounded-3xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-100 rounded-full -mr-10 -mt-10 opacity-50"></div>
+                <h3 class="text-3xl font-bold title-font text-blue-500 mb-6">Mohd Toseef</h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600 font-medium">Messages Sent</span>
+                            <span class="font-bold text-gray-800">97,351</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2.5">
+                            <div class="bg-blue-400 h-2.5 rounded-full" style="width: 45.6%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-white/60 rounded-xl">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-heart heart-icon text-xl"></i>
+                            <span class="font-medium text-gray-700">"Love You" count</span>
+                        </div>
+                        <span class="text-xl font-bold text-blue-500">1,651</span>
+                    </div>
+                    <div class="p-4 bg-white/60 rounded-xl">
+                        <p class="text-sm text-gray-500 mb-1">Communication Style</p>
+                        <p class="font-medium text-gray-800">Highly romantic, caring, and sends the sweetest long paragraphs.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Graphs Section -->
+    <section class="max-w-6xl mx-auto px-4 mb-20">
+        <h2 class="text-4xl text-center font-bold mb-12 title-font text-gray-800">Rhythms of Love</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-card p-6 rounded-2xl">
+                <h3 class="text-xl font-semibold mb-4 text-center text-gray-700">Conversations by Hour</h3>
+                <canvas id="hourlyChart" height="250"></canvas>
+            </div>
+            <div class="glass-card p-6 rounded-2xl">
+                <h3 class="text-xl font-semibold mb-4 text-center text-gray-700">Activity by Month</h3>
+                <canvas id="monthlyChart" height="250"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emojis & Memories -->
+    <section class="max-w-4xl mx-auto px-4 mb-20">
+        <div class="glass-card rounded-3xl p-10 text-center">
+            <h2 class="text-3xl font-bold mb-8 title-font text-gray-800">Our Favorite Expressions</h2>
+            <div class="flex flex-wrap justify-center gap-6 text-5xl mb-8">
+                <span class="hover:scale-125 transition-transform cursor-pointer">😂</span>
+                <span class="hover:scale-125 transition-transform cursor-pointer">😭</span>
+                <span class="hover:scale-125 transition-transform cursor-pointer">🙂</span>
+                <span class="hover:scale-125 transition-transform cursor-pointer">😁</span>
+                <span class="hover:scale-125 transition-transform cursor-pointer">🤭</span>
+                <span class="hover:scale-125 transition-transform cursor-pointer">🥹</span>
+                <span class="hover:scale-125 transition-transform cursor-pointer">🥺</span>
+                <span class="hover:scale-125 transition-transform cursor-pointer">🤗</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mt-8">
+                <div class="bg-white/50 p-4 rounded-xl">
+                    <p class="text-3xl font-bold text-rose-500 mb-1">401</p>
+                    <p class="text-sm text-gray-600 font-medium uppercase tracking-wide">Times we said Sorry</p>
+                </div>
+                <div class="bg-white/50 p-4 rounded-xl">
+                    <p class="text-3xl font-bold text-indigo-500 mb-1">637</p>
+                    <p class="text-sm text-gray-600 font-medium uppercase tracking-wide">Moments of Anger/Fights</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Winner & Summary -->
+    <section class="max-w-4xl mx-auto px-4 mb-24">
+        <div class="bg-white rounded-3xl p-10 shadow-xl border-t-8 border-rose-400 relative">
+            <div class="absolute -top-6 left-1/2 transform -translate-x-1/2">
+                <div class="winner-badge px-6 py-2 rounded-full font-bold text-sm tracking-wider uppercase shadow-lg flex items-center space-x-2">
+                    <i class="fas fa-crown"></i>
+                    <span>The Ultimate Winner</span>
+                </div>
+            </div>
+            
+            <h2 class="text-4xl text-center font-bold mt-8 mb-6 title-font text-gray-800">And the winner is...</h2>
+            
+            <div class="text-center mb-8">
+                <h3 class="text-5xl font-bold gradient-text inline-block mb-2">Roohi! 🎉</h3>
+                <p class="text-gray-500 font-medium">With a massive 116,191 messages!</p>
+            </div>
+
+            <div class="bg-rose-50 rounded-2xl p-8 border border-rose-100 text-gray-700 leading-relaxed text-lg">
+                <p class="mb-4">
+                    <strong>Humara yeh Safar sach mein bahut special raha hai!</strong> 21 September 2025 se lekar 9 August 2026 tak, humne ek dusre se 2 lakh se bhi zyada baatein ki. Roohi ne sabse zyada messages bhej kar ek record bana diya aur is pyari si nok-jhok ki undisputed winner ban gayi!
+                </p>
+                <p class="mb-4">
+                    Lekin <strong>Mohd Toseef</strong> bhi bilkul piche nahi rahe, unhone <em>"Love you"</em> (1651 times) zyada baar bolkar apna beshumar pyar sabit kar diya. Har choti ladai ke baad manana, raat bhar jaag kar ek dusre ka intezaar karna, aur in pyaare emojis ke sath apni har feeling ko share karna... yeh sab dikhata hai ki humara bond kitna gehra aur strong hai.
+                </p>
+                <p class="italic text-center text-rose-600 font-medium mt-6">
+                    "Messages chahe jitne bhi ho, asli jeet toh is khoobsurat safar mein dono ke pyar ki hi hui hai. Humesha aise hi haste-muskurate rahiye!" ❤️
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-8 text-gray-400 text-sm">
+        <p>Made with <i class="fas fa-heart text-rose-400"></i> for Roohi & Mohd Toseef</p>
+    </footer>
+
+    <!-- Chart Configuration -->
+    <script>
+        // Hourly Activity Data
+        const hourlyCtx = document.getElementById('hourlyChart').getContext('2d');
+        new Chart(hourlyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['12 AM', '1 AM', '2 AM', '3 AM', '4 AM', '5 AM', '6 AM', '7 AM', '8 AM', '9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM'],
+                datasets: [{
+                    label: 'Messages',
+                    data: [33500, 18500, 7500, 3100, 700, 900, 600, 1600, 2800, 4100, 4400, 3500, 4400, 5900, 8200, 6100, 7900, 6000, 9800, 12500, 12900, 12400, 16000, 30400],
+                    backgroundColor: '#ed8a99',
+                    borderRadius: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { display: false } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Monthly Activity Data
+        const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+        new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+                labels: ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                datasets: [{
+                    label: 'Messages',
+                    data: [3400, 22000, 10000, 16800, 19500, 16500, 26000, 25000, 27000, 20500, 20600, 6500],
+                    borderColor: '#d1495b',
+                    backgroundColor: 'rgba(209, 73, 91, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#d1495b',
+                    pointBorderWidth: 2,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { borderDash: [4, 4], color: '#f0f0f0' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

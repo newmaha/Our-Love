@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAFAR — Roohi × Mohd Toseef</title>
+<style>
+*{box-sizing:border-box}:root{--bg:#faf7f3;--ink:#172033;--muted:#747b87;--rose:#b86b78;--soft:#f4e4e7;--line:#e4dad6}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;background:#faf7f3ee;backdrop-filter:blur(15px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:17px 6vw}nav b{letter-spacing:.28em}nav div{display:flex;gap:24px;font-size:13px;color:var(--muted)}main{max-width:1150px;margin:auto;padding:0 22px}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}.orb{position:absolute;border-radius:50%;z-index:-1}.o1{width:360px;height:360px;background:#f2dfe3;right:-120px;top:120px}.o2{width:230px;height:230px;background:#eee1cf;left:-90px;bottom:70px}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose)}h1,h2,h3{margin:0}.serif,h1,h2{font-family:Georgia,serif}h1{font-size:clamp(75px,15vw,170px);line-height:.82;margin:25px 0}h2{font-size:clamp(38px,6vw,68px);font-weight:500}.sub{font-family:Georgia,serif;font-size:25px;color:#4e5560}.lead{max-width:680px;line-height:1.8;color:var(--muted);font-size:16px}
+.pills,.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}.pill,.tag{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:99px;font-size:12px;color:var(--muted)}.tag strong{color:var(--rose)}
+section{padding:105px 0}.head{margin-bottom:42px}.head p{color:var(--rose);font-size:12px;letter-spacing:.25em;text-transform:uppercase}.head h2{margin-top:12px}
+.grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.card{background:white;border:1px solid var(--line);border-radius:25px;padding:25px;box-shadow:0 15px 40px #1720330b}.num{font-size:38px;font-weight:700}.small{font-size:12px;color:var(--muted);line-height:1.55;margin-top:7px}
+.barrow{margin:16px 0}.barhead{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.bar{height:8px;background:#eee7e4;border-radius:10px;overflow:hidden}.fill{height:100%;background:var(--rose);border-radius:10px}
+.chart{display:flex;align-items:end;height:220px;gap:4px;padding-top:20px;overflow:hidden}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:end;min-width:12px}.barcol i{display:block;width:100%;max-width:22px;background:var(--rose);border-radius:5px 5px 0 0}.barcol span{font-size:8px;color:var(--muted);margin-top:6px;white-space:nowrap}
+.timeline{position:relative;padding-left:35px}.timeline:before{content:"";position:absolute;left:10px;top:5px;bottom:5px;width:2px;background:#eadcda}.event{position:relative;margin:0 0 25px}.event:before{content:"";position:absolute;left:-31px;top:5px;width:12px;height:12px;background:var(--rose);border-radius:50%;box-shadow:0 0 0 5px var(--soft)}.event b{font-size:13px;color:var(--rose)}.event h3{margin:7px 0;font-size:19px}.event p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.dark{background:var(--ink);color:white;padding:105px max(22px,calc((100% - 1106px)/2))}.dark p{color:#c5cad2;line-height:1.9;font-size:16px}blockquote{font-family:Georgia,serif;font-size:28px;border-left:3px solid var(--rose);padding-left:25px;margin:45px 0;color:white}footer{padding:35px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:800px){nav div{display:none}.g4,.g3,.g2{grid-template-columns:1fr}section{padding:75px 0}}
+</style>
+</head>
+<body>
+<nav><a href="#home"><b>SAFAR</b></a><div><a href="#numbers">Numbers</a><a href="#language">Language</a><a href="#feelings">Feelings</a><a href="#timeline">Timeline</a><a href="#story">Story</a></div><span class="pill">PRIVATE ARCHIVE</span></nav>
+<main>
+<section class="hero" id="home"><div class="orb o1"></div><div class="orb o2"></div><div>
+<p class="kicker">Relationship Magazine · Digital Edition</p><h1>SAFAR</h1><p class="sub">Roohi × Mohd Toseef</p>
+<p class="lead">A visual diary made from the actual WhatsApp conversation. Every number below is calculated from the exported chat. Interpretations are clearly separated from facts.</p>
+<div class="pills"><span class="pill" id="range"></span><span class="pill" id="msg"></span><span class="pill" id="active"></span></div>
+</div></section>
+
+<section id="numbers"><div class="head"><p>01 · Love in Numbers</p><h2>Everything the chat left behind.</h2></div>
+<div class="grid g4"><div class="card"><div class="num" id="m"></div><div class="small">total messages</div></div><div class="card"><div class="num" id="avg"></div><div class="small">messages / calendar day</div></div><div class="card"><div class="num" id="ad"></div><div class="small">active days</div></div><div class="card"><div class="num" id="st"></div><div class="small">longest daily streak</div></div></div>
+<div class="grid g2" style="margin-top:18px"><div class="card"><h3>Message distribution</h3><div id="send"></div></div><div class="card"><h3>Conversation starts</h3><div id="starts"></div></div></div>
+<div class="grid g2" style="margin-top:18px"><div class="card"><h3>Messages by hour</h3><div class="chart" id="hours"></div></div><div class="card"><h3>Messages by month</h3><div class="chart" id="months"></div></div></div></section>
+
+<section id="language"><div class="head"><p>02 · Our Language</p><h2>The words that became ours.</h2></div>
+<div class="grid g2"><div class="card"><h3>Nicknames</h3><p class="small">Frequency, who used them, and first/latest appearance.</p><div id="nick" style="margin-top:20px"></div></div><div class="card"><h3>Favorite emojis</h3><div class="tags" id="emoji"></div></div></div>
+<div class="card" style="margin-top:18px"><h3>Most repeated words</h3><div class="tags" id="words"></div></div></section>
+
+<section id="feelings"><div class="head"><p>03 · Emotional Layer</p><h2>Love, laughter, conflict & care.</h2></div>
+<div class="grid g4" id="metrics"></div>
+<div class="grid g2" style="margin-top:18px"><div class="card"><h3>Response time</h3><div id="response"></div><p class="small">Consecutive-message gaps when the sender changes; gaps above 6 hours are excluded.</p></div><div class="card"><h3>Accuracy note</h3><p class="lead" style="font-size:14px">“Fight”, “I hate you”, “call” and “love you” are phrase-family counts. They are <b>not</b> guaranteed counts of real fights, phone calls, or emotional episodes because the text export does not contain enough evidence to prove that.</p></div></div></section>
+
+<section id="timeline"><div class="head"><p>04 · Memory Timeline</p><h2>The calendar remembers.</h2></div>
+<div class="card timeline">
+<div class="event"><b>21 SEP 2025</b><h3>The archive begins</h3><p>The earliest dated message in this export.</p></div>
+<div class="event"><b>01 OCT 2025</b><h3>Birthday appears</h3><p>The word “birthday” is explicitly present.</p></div>
+<div class="event"><b>01 JAN 2026</b><h3>New Year</h3><p>New Year language appears in the chat.</p></div>
+<div class="event"><b>11 FEB 2026</b><h3>Promise Day</h3><p>Promise Day is explicitly mentioned.</p></div>
+<div class="event"><b>FEB 2026</b><h3>Valentine references</h3><p>Valentine-related language appears.</p></div>
+<div class="event"><b>EID</b><h3>Celebration language</h3><p>Multiple Eid references appear.</p></div>
+<div class="event"><b>09 AUG 2026</b><h3>The archive closes</h3><p>The final date represented in the export.</p></div>
+</div>
+<div class="grid g2" style="margin-top:18px"><div class="card"><h3>Most active day</h3><div class="num" id="md"></div><div class="small" id="mdn"></div></div><div class="card"><h3>Most active month</h3><div class="num" id="mm"></div><div class="small" id="mmn"></div></div></div></section>
+
+<section><div class="head"><p>05 · Places & Details</p><h2>Nothing left behind.</h2></div>
+<div class="grid g2"><div class="card"><h3>Places mentioned</h3><div class="tags" id="places"></div></div><div class="card"><h3>Longest message</h3><p class="small" id="longmeta"></p><blockquote id="longtext" style="color:#172033;border-color:#b86b78;font-size:18px;margin:20px 0"></blockquote></div></div></section>
+</main>
+
+<section class="dark" id="story"><p class="kicker">06 · Final Story</p><h2>A journey written in fragments.</h2><div id="storytext"></div><blockquote>“Some relationships are written in grand gestures; this one is written in the return.”</blockquote></section>
+<footer>SAFAR · Roohi × Mohd Toseef · built from the conversation</footer>
+
+<script>
+const D={"people":["Mohd Toseef","Roohi"],"start":"21 Sep 2025","end":"09 Aug 2026","days":323,"active":320,"messages":213511,"counts":{"Mohd Toseef":97329,"Roohi":116182},"avg":661.0,"hour":{"1":18599,"11":3499,"22":16002,"6":595,"15":6142,"19":12345,"12":4411,"7":1604,"16":7821,"20":12863,"23":30434,"5":907,"0":33467,"8":2806,"17":6005,"18":9679,"21":12437,"13":5894,"14":8229,"9":4040,"10":4369,"2":7558,"3":3135,"4":670},"month":{"Sep 2025":3385,"Oct 2025":22091,"Nov 2025":9989,"Dec 2025":16732,"Jan 2026":19428,"Feb 2026":16501,"Mar 2026":25877,"Apr 2026":25022,"May 2026":26920,"Jun 2026":20552,"Jul 2026":20609,"Aug 2026":6405},"metrics":{"❤️ Love You":{"Mohd Toseef":468,"Roohi":174},"💔 I Hate You":{"Mohd Toseef":16,"Roohi":16},"⚔️ Fight / Ladai":{"Mohd Toseef":133,"Roohi":90},"🙏 Sorry / Maaf":{"Mohd Toseef":232,"Roohi":165},"🥺 Miss You":{"Mohd Toseef":39,"Roohi":108},"🌅 Good Morning":{"Mohd Toseef":39,"Roohi":16},"🌙 Good Night":{"Mohd Toseef":52,"Roohi":61},"🍽️ Khana Check":{"Mohd Toseef":628,"Roohi":547},"📞 Call / Phone":{"Mohd Toseef":1838,"Roohi":1981},"🤝 Promise":{"Mohd Toseef":11,"Roohi":30},"🎂 Birthday":{"Mohd Toseef":53,"Roohi":45},"🕌 Eid":{"Mohd Toseef":70,"Roohi":66},"💌 Valentine":{"Mohd Toseef":0,"Roohi":1},"🎉 New Year":{"Mohd Toseef":1,"Roohi":1},"😂 Laughter":{"Mohd Toseef":1803,"Roohi":1993},"🫶 Allah Hafiz":{"Mohd Toseef":90,"Roohi":263}},"nick":{"babu":{"total":2295,"A":1896,"B":399,"first":"03 Oct 2025","last":"09 Aug 2026"},"baby":{"total":760,"A":392,"B":368,"first":"10 Oct 2025","last":"09 Aug 2026"},"bachcha":{"total":231,"A":231,"B":0,"first":"22 Sep 2025","last":"05 Aug 2026"},"jaan":{"total":587,"A":390,"B":197,"first":"27 Sep 2025","last":"09 Aug 2026"},"jaanu":{"total":37,"A":1,"B":36,"first":"31 Oct 2025","last":"20 Jul 2026"},"sona":{"total":237,"A":90,"B":147,"first":"28 Sep 2025","last":"08 Aug 2026"},"zuha":{"total":145,"A":82,"B":63,"first":"25 Sep 2025","last":"03 Aug 2026"},"pagal":{"total":1008,"A":743,"B":265,"first":"27 Sep 2025","last":"09 Aug 2026"},"biwi":{"total":64,"A":20,"B":44,"first":"10 Oct 2025","last":"03 Aug 2026"},"love":{"total":708,"A":500,"B":208,"first":"22 Sep 2025","last":"09 Aug 2026"},"cutie":{"total":36,"A":24,"B":12,"first":"05 Oct 2025","last":"08 Jul 2026"},"begum":{"total":5,"A":0,"B":5,"first":"09 Oct 2025","last":"04 Jun 2026"},"sir":{"total":397,"A":150,"B":247,"first":"26 Sep 2025","last":"04 Aug 2026"},"madam":{"total":72,"A":64,"B":8,"first":"12 Oct 2025","last":"04 Aug 2026"}},"emoji":[["😂",3646],["😭",2512],["🙂",1482],["😁",1460],["🫠",1125],["🤭",671],["🥹",484],["🥺",354],["🤗",341],["😬",331],["😩",280],["🥲",230],["🥰",186],["🏻",171],["🙄",152],["🤣",145]],"words":[["kya",15006],["bhi",13589],["acha",12886],["nhi",11555],["hmm",10548],["mai",10225],["nahi",10113],["tha",7005],["kuch",5557],["kar",5434],["raha",5007],["bas",4826],["mere",4472],["abhi",4215],["thi",4200],["rhi",3943],["muje",3900],["fir",3472],["thik",3451],["yaar",3403],["koi",3100],["liye",3095],["yrr",3086],["bat",2888],["rhe",2777],["baat",2613],["gaya",2570],["call",2568],["rha",2541],["meri",2407],["batao",2395],["mene",2372],["maine",2331],["babu",2295],["rahe",2270]],"starts":{"Mohd Toseef":75,"Roohi":52},"response":{"Roohi":{"avg":2.35,"median":0.15},"Mohd Toseef":{"avg":1.91,"median":0.15}},"streak":{"days":228,"start":"25 Dec 2025","end":"09 Aug 2026"},"places":{"Delhi":65,"Muzaffarnagar":13,"Saudi":12,"Dehradun":10,"Meerut":6,"Shamli":6,"Dubai":6,"Saharanpur":5,"Roorkee":4,"Madina":3,"Lucknow":2,"Haridwar":1,"Rishikesh":1,"Chandigarh":1,"Makkah":1},"most_day":{"date":"04 Jun 2026","messages":2108},"most_month":{"month":"May 2026","messages":26920},"longest_message":{"sender":"Mohd Toseef","date":"11 Feb 2026, 12:00 AM","text":"Aaj promise day par me sirf ek message nahi apna dil tumhe de raha hu me wada karta hu ke zindagi ke har mod par tumhare saath khada rahunga chahe rasta asaan ho ya mushkil me perfect insaan nahi hu galtiyan karta hu kabhi samajhne me der bhi ho jaati he par ek baat kabhi nahi badlegi tumhari jagah mere dil me me wada karta hoon ke jab tum thak jaogi me tumhara sahara banunga jab tum rougi me tumhari khamoshi samajne ki koshish karunga jab duniya tumhe confuse karegi me tumhe yaad dilaunga ke tum kitni khaas ho me wada karta hu ke tumhe kabhi akela mehsus nahi hone dunga haa hum ladenge bhi naraz bhi honga par me kabhi tumse dur jaane ka rasta nahi chunuga tum meri aadat nahi ho tum meri dua ho tum meri zindagi ka wo hissa ho jise me khona soch bhi nahi sakta aaj me ye promise karta hu ke pyaar sirf bolunga nahi nibhaunga tumhari izzat tumhari feelings aur tumhara saath ye sab meri zimmedari hai zindagi jahan bhi le jaye mera dil tumhare paas hi rahega ye wada sirf aaj ka nahi har din ka hai har saans ke saath bas me kahunga zuha …. Meri malkin 🫠🫠🫠","chars":1064}};const $=id=>document.getElementById(id),F=n=>Number(n||0).toLocaleString('en-IN');
+$('range').textContent=D.start+' — '+D.end;$('msg').textContent=F(D.messages)+' messages';$('active').textContent=D.active+' active days';
+$('m').textContent=F(D.messages);$('avg').textContent=D.avg;$('ad').textContent=D.active;$('st').textContent=D.streak.days+' days';
+const maxSend=Math.max(...Object.values(D.counts));
+$('send').innerHTML=Object.entries(D.counts).map(([p,n])=>`<div class="barrow"><div class="barhead"><span>${p}</span><b>${F(n)}</b></div><div class="bar"><div class="fill" style="width:${n/maxSend*100}%"></div></div></div>`).join('');
+$('starts').innerHTML=Object.entries(D.starts).map(([p,n])=>`<div class="barrow"><div class="barhead"><span>${p}</span><b>${F(n)}</b></div><div class="bar"><div class="fill" style="width:${n/Math.max(...Object.values(D.starts))*100}%"></div></div></div>`).join('');
+function chart(id,obj){let mx=Math.max(...Object.values(obj));$(id).innerHTML=Object.entries(obj).map(([k,v])=>`<div class="barcol" title="${k}: ${F(v)}"><i style="height:${Math.max(3,v/mx*175)}px"></i><span>${k}</span></div>`).join('')}
+chart('hours',D.hour);chart('months',D.month);
+$('nick').innerHTML=Object.entries(D.nick).sort((a,b)=>b[1].total-a[1].total).map(([n,v])=>`<div class="barrow"><div class="barhead"><b>${n}</b><b>${F(v.total)}</b></div><div class="small">${D.people[0]}: ${F(v.A)} · ${D.people[1]}: ${F(v.B)} · ${v.first} → ${v.last}</div></div>`).join('');
+$('emoji').innerHTML=D.emoji.map(([e,n])=>`<span class="tag"><b style="font-size:24px">${e}</b> ${F(n)}</span>`).join('');
+$('words').innerHTML=D.words.map(([w,n])=>`<span class="tag">${w} <strong>${F(n)}</strong></span>`).join('');
+$('metrics').innerHTML=Object.entries(D.metrics).map(([k,v])=>`<div class="card"><div style="font-size:26px">${k.split(' ')[0]}</div><h3>${k.substring(k.indexOf(' ')+1)}</h3><div class="num" style="font-size:30px;margin-top:8px">${F(Object.values(v).reduce((a,b)=>a+b,0))}</div><div class="small">${D.people.map(p=>p+': '+F(v[p]||0)).join(' · ')}</div></div>`).join('');
+$('response').innerHTML=D.people.map(p=>`<div class="barrow"><div class="barhead"><span>${p}</span><b>${D.response[p]?.avg||0} min avg</b></div><div class="small">median ${D.response[p]?.median||0} min</div></div>`).join('');
+$('md').textContent=D.most_day.date;$('mdn').textContent=F(D.most_day.messages)+' messages';$('mm').textContent=D.most_month.month;$('mmn').textContent=F(D.most_month.messages)+' messages';
+$('places').innerHTML=Object.entries(D.places).map(([p,n])=>`<span class="tag">📍 ${p} · <strong>${n}</strong></span>`).join('');
+$('longmeta').textContent=D.longest_message.sender+' · '+D.longest_message.date+' · '+F(D.longest_message.chars)+' characters';$('longtext').textContent=D.longest_message.text;
+const story=[
+'It begins with ordinary things. Not a perfectly staged first scene — just messages arriving at odd hours, questions about where the other person is, school, family, tuition, food, sleep, calls and the small interruptions that make up a real day.',
+`The scale is enormous: ${F(D.messages)} messages across ${D.days} calendar days, with ${D.active} active days. But the scale is not the most beautiful part. The real signature is repetition: two people keep finding reasons to return.`,
+`Roohi sends more messages overall, while Mohd Toseef's messages are longer on average. Mohd Toseef also starts more six-hour-gap conversation windows. These are communication patterns, not measurements of love.`,
+'Midnight is the busiest single hour. The day may be full of responsibilities, but the conversation repeatedly gathers momentum after dark. The chat has its own night shift.',
+'Then there is the private vocabulary: nicknames, “love you”, “good morning”, “good night”, “khana kha…”, “Allah hafiz”, jokes and laughter. Care often arrives disguised as routine.',
+'There are difficult words too. The archive contains conflict-language, apology-language and “I hate you” phrase-family matches. These numbers should not be turned into a claim about the severity or number of real fights. A keyword can count a phrase; it cannot measure a feeling.',
+'And that may be the real story: not perfection, but continuity. The chat is made of dramatic moments and tiny ordinary ones. When the fragments are placed together, they become a portrait of two people repeatedly returning to the same little window.',
+'The chat cannot promise what the future will be. But it preserves something valuable: evidence that, for almost eleven months, two people kept leaving traces of each other inside their ordinary days.',
+'That is what makes this archive feel less like a transcript and more like a diary written in fragments.'
+];$('storytext').innerHTML=story.map(x=>`<p>${x}</p>`).join('');
+</script>
+</body></html>
