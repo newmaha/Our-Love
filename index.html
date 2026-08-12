@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>birthday gift</title>
     
-<!-- Tailwind CSS Engine -->
+    <!-- Tailwind CSS Engine -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -36,15 +36,15 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-     <style>
+    <style>
         body {
-            background-color: #0a0508;
+            background-color: #090412; /* Updated Background */
             color: #fdf2f8;
             overflow-x: hidden;
             user-select: none;
         }
 
-        /* Ambient Floating 3D Clouds (Scene 1 & Background) */
+        /* Ambient Floating 3D Clouds */
         .ambient-orb {
             position: fixed;
             border-radius: 50%;
@@ -86,15 +86,6 @@
              100% { transform: translate(50px, 100px) scale(1.2); }
         }
 
-        /* Glassmorphism */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
-        }
-
         /* 3D Carousel (Scene 5) */
         .carousel-container {
             perspective: 1000px;
@@ -117,7 +108,7 @@
             width: 200px;
             height: 250px;
             background: rgba(0, 0, 0, 0.5); 
-            border: 2px solid rgba(244,143,177,0.3); 
+            border: 2px solid rgba(192, 132, 252, 0.3); /* Updated to Lilac */
             border-radius: 12px;
             overflow: hidden; 
             transition: transform 0.3s, box-shadow 0.3s;
@@ -125,7 +116,7 @@
         }
 
         .carousel-item:hover {
-            box-shadow: 0 0 30px rgba(244, 143, 177, 0.6);
+            box-shadow: 0 0 30px rgba(192, 132, 252, 0.6); /* Updated to Lilac */
         }
         
         /* Positioning 6 panels in a 3D circle */
@@ -143,8 +134,8 @@
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0a0508; }
-        ::-webkit-scrollbar-thumb { background: #8a1c38; border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: #090412; }
+        ::-webkit-scrollbar-thumb { background: #5b21b6; border-radius: 10px; }
 
         /* Magic Touch Heart Effect */
         .magic-heart {
@@ -175,70 +166,12 @@
             font-weight: bold;
         }
 
-        #btn-yes {
-            background-color: #4CAF50; /* Green color */
-            color: white;
-        }
-
+        #btn-yes { background-color: #4CAF50; color: white; }
         #btn-no {
             background-color: #f44336; 
             color: white;
             position: relative; 
             transition: left 0.4s ease-out, top 0.4s ease-out, transform 0.2s ease; 
-        }
-
-       /* --- HAPPY BIRTHDAY BUTTON (Upar wala button) --- */
-        .birthday-btn {
-            position: absolute;
-            bottom: 100px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            background: linear-gradient(135deg, #ff4b4b, #e50914);
-            color: white;
-            padding: 15px 40px;
-            font-size: 20px;
-            font-weight: bold;
-            font-family: 'Playfair Display', serif;
-            text-decoration: none;
-            border-radius: 30px;
-            box-shadow: 0 4px 15px rgba(255, 75, 75, 0.6);
-            border: 2px solid #ffd700;
-            transition: 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .birthday-btn:hover {
-            transform: translateX(-50%) scale(1.05);
-            box-shadow: 0 6px 25px rgba(255, 75, 75, 0.9);
-            background: linear-gradient(135deg, #e50914, #ff4b4b);
-        }
-        
-        /* --- NEW BUTTON (Neeche wala button) --- */
-        .new-btn {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            background: linear-gradient(135deg, #ff4b4b, #e50914);
-            color: white;
-            padding: 15px 40px;
-            font-size: 20px;
-            font-weight: bold;
-            font-family: 'Playfair Display', serif;
-            text-decoration: none;
-            border-radius: 30px;
-            box-shadow: 0 4px 15px rgba(255, 75, 75, 0.6);
-            border: 2px solid #ffd700;
-            transition: 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .new-btn:hover {
-            transform: translateX(-50%) scale(1.05);
-            box-shadow: 0 6px 25px rgba(255, 75, 75, 0.9);
-            background: linear-gradient(135deg, #e50914, #ff4b4b);
         }
 
         /* --- SCRATCH CARD CSS --- */
@@ -280,16 +213,14 @@
     <div class="ambient-orb orb-3"></div>
 
     <!-- 🎬 THE NEW CINEMATIC VIDEO MODAL (HIDDEN BY DEFAULT) -->
-    <div id="video-modal" class="fixed inset-0 z-[200] bg-[#0a0508]/95 backdrop-blur-xl hidden flex-col items-center justify-center transition-opacity duration-500 opacity-0">
-        
-        <!-- Back / Close Button -->
+    <div id="video-modal" class="fixed inset-0 z-[200] bg-[#090412]/95 backdrop-blur-xl hidden flex-col items-center justify-center transition-opacity duration-500 opacity-0">
+        <!-- Back Button -->
         <button onclick="closeVideoModal()" class="absolute top-8 left-6 md:left-10 text-white bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-widest flex items-center gap-2 transition-all shadow-lg active:scale-95">
             <span>←</span> Back to Page
         </button>
-        
         <!-- Main Video Player -->
         <div class="w-full max-w-4xl px-4 md:px-0">
-            <div class="rounded-2xl overflow-hidden shadow-[0_0_60px_rgba(244,143,177,0.3)] border border-white/10 bg-black">
+            <div class="rounded-2xl overflow-hidden shadow-[0_0_60px_rgba(192,132,252,0.3)] border border-white/10 bg-black">
                 <video id="front-video-player" class="w-full h-auto max-h-[80vh] object-contain outline-none" controls playsinline>
                     <source src="video01.mp4" type="video/mp4">
                 </video>
@@ -304,30 +235,27 @@
     </div>
 
     <!-- MAIN MOVIE CONTENT -->
-    <main id="main-content" class="relative z-10 w-full max-w-2xl mx-auto px-4 pb-20 opacity-0 hidden flex-col items-center space-y-24">
+    <main id="main-content" class="relative z-10 w-full max-w-2xl mx-auto px-4 pb-12 opacity-0 hidden flex-col items-center space-y-24">
 
         <!-- ⏱️ SCENE 2: THE HEARTBEAT (Live 3D Counter) -->
         <section class="w-full min-h-screen flex flex-col justify-center items-center pt-20 px-4">
             
             <div class="text-center mb-6">
-                <h2 id="love-heading" class="text-5xl md:text-6xl font-cinematic text-[#f48fb1] drop-shadow-[0_0_15px_rgba(244,143,177,0.4)]"></h2>
-                <p id="counter-title" class="text-[10px] md:text-xs font-mono uppercase tracking-[0.4em] text-[#f48fb1]/80 mt-4 font-bold"></p>
+                <h2 id="love-heading" class="text-5xl md:text-6xl font-cinematic text-[#c084fc] drop-shadow-[0_0_15px_rgba(192,132,252,0.4)]"></h2>
+                <p id="counter-title" class="text-[10px] md:text-xs font-mono uppercase tracking-[0.4em] text-[#c084fc]/80 mt-4 font-bold"></p>
             </div>
 
             <!-- Main Glowing Timer Card -->
-            <div id="tilt-card" ondblclick="openVideoModal()" class="cursor-pointer relative overflow-hidden w-full max-w-md md:max-w-lg rounded-[2.5rem] border border-[#f48fb1]/40 shadow-[0_0_40px_rgba(244,143,177,0.25)] transform transition-transform duration-200 ease-out p-6 md:p-8 flex flex-col items-center group">
+            <div id="tilt-card" ondblclick="openVideoModal()" class="cursor-pointer relative overflow-hidden w-full max-w-md md:max-w-lg rounded-[2.5rem] border border-[#c084fc]/40 shadow-[0_0_40px_rgba(192,132,252,0.25)] transform transition-transform duration-200 ease-out p-6 md:p-8 flex flex-col items-center group">
 
-                <!-- Background Video (Paused) -->
                 <video class="absolute inset-0 w-full h-full object-cover z-0 opacity-40 transition-opacity duration-300 group-hover:opacity-60 pointer-events-none" playsinline muted>
                     <source src="video01.mp4" type="video/mp4">
                 </video>
 
-                <!-- Dark Blur Overlay -->
-                <div class="absolute inset-0 bg-gradient-to-b from-[#0a0508]/60 via-[#0a0508]/30 to-[#0a0508]/80 z-10 backdrop-blur-[2px]"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-[#090412]/60 via-[#090412]/30 to-[#090412]/80 z-10 backdrop-blur-[2px]"></div>
 
                 <!-- Card Content -->
                 <div class="relative z-20 w-full flex flex-col items-center">
-
                     <div class="self-start flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-black/30 backdrop-blur-md mb-6 shadow-md">
                         <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                         <span class="text-[8px] font-mono text-white tracking-widest uppercase">Live Moments</span>
@@ -335,44 +263,41 @@
                     </div>
 
                     <div class="flex items-center gap-4 mb-6 w-full justify-center opacity-90">
-                        <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#f48fb1]"></div>
-                        <span class="font-script text-2xl text-[#f48fb1]">Together Since</span>
-                        <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#f48fb1]"></div>
+                        <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#c084fc]"></div>
+                        <span class="font-script text-2xl text-[#c084fc]">Together Since</span>
+                        <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#c084fc]"></div>
                     </div>
 
-                    <!-- Top Row: Years -->
                     <div class="flex justify-center w-full mb-4">
-                        <div class="w-32 h-32 rounded-full border border-[#f48fb1] bg-black/40 backdrop-blur-md flex flex-col justify-center items-center shadow-[0_0_25px_rgba(244,143,177,0.3)]">
+                        <div class="w-32 h-32 rounded-full border border-[#c084fc] bg-black/40 backdrop-blur-md flex flex-col justify-center items-center shadow-[0_0_25px_rgba(192,132,252,0.3)]">
                             <span id="l-years" class="text-5xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-year" class="text-[9px] uppercase tracking-widest text-[#f48fb1] mt-1"></span>
+                            <span id="label-year" class="text-[9px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
                         </div>
                     </div>
 
-                    <!-- Middle Row: Months & Days -->
                     <div class="grid grid-cols-2 gap-4 w-full mb-4">
-                        <div class="rounded-2xl border border-[#f48fb1]/50 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-5 shadow-[0_0_15px_rgba(244,143,177,0.15)]">
+                        <div class="rounded-2xl border border-[#c084fc]/50 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-5 shadow-[0_0_15px_rgba(192,132,252,0.15)]">
                             <span id="l-months" class="text-4xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-month" class="text-[8px] uppercase tracking-widest text-[#f48fb1] mt-1"></span>
+                            <span id="label-month" class="text-[8px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
                         </div>
-                        <div class="rounded-2xl border border-[#f48fb1]/50 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-5 shadow-[0_0_15px_rgba(255,143,177,0.15)]">
+                        <div class="rounded-2xl border border-[#c084fc]/50 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-5 shadow-[0_0_15px_rgba(192,132,252,0.15)]">
                             <span id="l-days" class="text-4xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-day" class="text-[8px] uppercase tracking-widest text-[#f48fb1] mt-1"></span>
+                            <span id="label-day" class="text-[8px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
                         </div>
                     </div>
 
-                    <!-- Bottom Row: Hours, Mins, Secs -->
                     <div class="grid grid-cols-3 gap-3 w-full mb-6">
-                        <div class="rounded-xl border border-[#f48fb1]/30 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-3 shadow-[0_0_10px_rgba(244,143,177,0.1)]">
+                        <div class="rounded-xl border border-[#c084fc]/30 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-3 shadow-[0_0_10px_rgba(192,132,252,0.1)]">
                             <span id="l-hours" class="text-2xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-hour" class="text-[7px] uppercase tracking-widest text-[#f48fb1] mt-1"></span>
+                            <span id="label-hour" class="text-[7px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
                         </div>
-                        <div class="rounded-xl border border-[#f48fb1]/30 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-3 shadow-[0_0_10px_rgba(244,143,177,0.1)]">
+                        <div class="rounded-xl border border-[#c084fc]/30 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-3 shadow-[0_0_10px_rgba(192,132,252,0.1)]">
                             <span id="l-minutes" class="text-2xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-minute" class="text-[7px] uppercase tracking-widest text-[#f48fb1] mt-1"></span>
+                            <span id="label-minute" class="text-[7px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
                         </div>
-                        <div class="rounded-xl border border-[#f48fb1] bg-[#f48fb1]/10 backdrop-blur-md flex flex-col justify-center items-center py-3 shadow-[0_0_20px_rgba(244,143,177,0.3)]">
+                        <div class="rounded-xl border border-[#c084fc] bg-[#c084fc]/10 backdrop-blur-md flex flex-col justify-center items-center py-3 shadow-[0_0_20px_rgba(192,132,252,0.3)]">
                             <span id="l-seconds" class="text-2xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-second" class="text-[7px] uppercase tracking-widest text-[#f48fb1] mt-1"></span>
+                            <span id="label-second" class="text-[7px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
                         </div>
                     </div>
 
@@ -385,15 +310,14 @@
                     </div>
 
                     <div class="flex items-center gap-2 opacity-60 mt-4">
-                        <div class="w-8 h-[1px] bg-[#f48fb1]"></div>
-                        <span class="text-[#f48fb1] text-xs">♡</span>
-                        <div class="w-8 h-[1px] bg-[#f48fb1]"></div>
+                        <div class="w-8 h-[1px] bg-[#c084fc]"></div>
+                        <span class="text-[#c084fc] text-xs">♡</span>
+                        <div class="w-8 h-[1px] bg-[#c084fc]"></div>
                     </div>
-
                 </div>
             </div>
 
-            <p class="mt-8 font-cinematic italic text-sm md:text-base text-[#f48fb1]/80 tracking-wide text-center px-4">
+            <p class="mt-8 font-cinematic italic text-sm md:text-base text-[#c084fc]/80 tracking-wide text-center px-4">
                 ✧ "Not perfect, but perfect for each other." ✧
             </p>
         </section>
@@ -408,31 +332,31 @@
             <div class="relative border-l-2 border-deepRed ml-4 md:ml-8 space-y-12 pb-8">
                 <!-- Milestone 1 -->
                 <div class="timeline-item relative pl-8 opacity-0 translate-y-10">
-                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#f48fb1]"></div>
+                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#c084fc]"></div>
                     <span class="text-[10px] font-mono text-softPink uppercase tracking-widest bg-deepRed/20 px-2 py-1 rounded-md">1 August 2023 4:00PM</span>
-                    <h4 ondblclick="openHiddenSafar()" class="text-2xl font-cinematic text-white mt-3" style="user-select: none;">The Magic Day ✨</h4>
+                    <h4 ondblclick="openHiddenSafar()" class="text-2xl font-cinematic text-white mt-3 cursor-pointer" style="user-select: none;">The Magic Day ✨</h4>
                     <p class="text-sm text-gray-400 mt-2 font-light leading-relaxed">Wahi lamha jab mene apko pehli bar dekha tha. Aap sar jhukaye khamoshi se bethi thi. Chehre par hijab or masumiyat thi. Na aap muje janti thi na me aapko. Hum dono ek doosre ke liye bilkul anjan the. Magar shayad kuch mulaqate sirf ittefaq nahi hoti Us chhote se kamre ne hamari pehli nazar dekhi pehli baat suni pehli muskurahat mehsoos ki. Phir wahi kamra dheere dheere hamari yado ka ghar ban gaya tha. Har mulaqat ne ek naya panna likha. Har baat ne ek naya ehsaas diya. Bahut kuch badla… Bahut kuch guzra… Aur bahut kuch hum dono ke darmiyan hamesha ke liye reh gaya.Aaj bas ek baat kehna chahta hu, jo shayad aap nahi jaanti… Ye bilkul sach hai ki aapne mujhe chuna… aur ek behtar insaan bana diya.Lekin ek aur sach bhi hai. aap mujhe isliye chun paayi kyunki maine aapko mujhe chunne ki ijazat di thi.Aur maine ye ijazat isliye di… kyunki mujhe aapse mohabbat ho chuki thi. Haan… aapke izhaar se pehle me aapko mana bhi kiya tha. Lekin wo inkaar mohabbat ki kami nahi tha. Woh sirf ek darr tha… Darr is baat ka ki kahin meri wajah se aapko dard na mile. Mene apni zindagi me har woh cheez kho di thi jise mene dil se chaha tha. Isliye me ek qadam peeche hat gaya tha. Lekin dekho… aapki mohabbat ne mere har darr ko hara diya. Aaj jab peeche mudkar dekhta hu to lagta hai us din sirf do log nahi mile the… Us din do zindagiyan ek doosre ki kahani banne lagi thi. Aur shayad isi liye… 1 August sirf calendar ki ek tareekh nahi hai. Ye meri zindagi ka woh lamha hai, jahan meri duniya dubara jinda karke muje lai thi ❤️🌙</p>
                 </div>
 
                 <!-- Milestone 2 -->
                 <div class="timeline-item relative pl-8 opacity-0 translate-y-10">
-                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#f48fb1]"></div>
+                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#c084fc]"></div>
                     <span class="text-[10px] font-mono text-softPink uppercase tracking-widest bg-deepRed/20 px-2 py-1 rounded-md">Late Nights</span>
-                    <h4 ondblclick="openHiddenSafar2()" class="text-2xl font-cinematic text-white mt-3" style="user-select: none;">Late Night Talks 💬</h4>
+                    <h4 ondblclick="openHiddenSafar2()" class="text-2xl font-cinematic text-white mt-3 cursor-pointer" style="user-select: none;">Late Night Talks 💬</h4>
                     <p class="text-sm text-gray-400 mt-2 font-light leading-relaxed">Har mohabbat ki apni ek kahani hoti hai aur hamari kahani ki sabse khoobsurat yaade un raaton me basi hai Sardiyo ki woh lambi raate jab bahar thandi hawa chalti thi aur hum apni duniya me kho jaate the. Us waqt hum call par baat nahi karte the. Hamari puri duniya sirf SMS aur chat thi. Lekin un messages me itna pyaar itni bechaini aur itna apnapan hota tha ki waqt ka pata hi nahi chalta tha. Kabhi raat ke do baje… Kabhi teen baje… or kabhi kabhi puri raat... yaha tak ki kabhi baat karte karte subah tak ho jati thi. Neend aakho me hoti thi lekin dil sirf ek aur message ka intezar karta rehta tha. Phir waqt badla… Aur hamari zindagi me video call aa gayi. Sabse ajeeb baat ye thi ki hum aksar bolte hi nahi the. Bas ek doosre ko dekhte rehte the… Jese lafzon ki zarurat hi na ho. Kabhi aap muskurati thi… Kabhi me sirf tumhe dekhta rehta tha…Aur kabhi kabhi to hum video call chalu rakhte rakhte yun hi so jaate the. Na is baat ki fikr hoti thi ki koi dekh lega… Na is baat ka dar ki agar phone kisi apne ne utha liya to kya hoga. Us lamhe me sirf hum the… Haan, hamare darmiyan ladai bhi hui. or aksar hoti rahti hai Kabhi kabhi kai din tak baat nahi hoti thi. Lekin sach ye hai ki khamoshi sirf phone me hoti thi…Dil ke andar to har pal ek hi sawal hota tha… “Pata nahi woh kaisi hogi…” Aur aapke dil me bhi yahi sawal hota tha. Phir ek waqt aaya jab baat karna hamari aadat nahi hamari zarurat ban gaya. Aaj agar raat ko sone se pehle ek baar baat na ho to lagta hai jese din adhoora reh gaya ho. Neend bhi jaise ijazat maangti hai… “Pehle usse baat kar lo phir so jana.” Ab to haal ye hai ki khushi ho ya gham… Jeet ho ya thakan… Har ehsaas sabse pehle ek doosre ke saath baantne ka dil karta hai. Aur is note ke aakhir me… Me us phone ka bhi shukriya ada karna chahta hu. Ek aisa phone jo sirf ek device nahi tha… Balki hamare darmiya ek pul tha. Usne hume itni baaton me uljha diya ki aksar mehsoos hi nahi hota tha ki hum do alag jagahon par hain. Lagta tha… Jese hum ek hi kamre me ek hi khamoshi me ek hi muskurahat ke saath ek doosre ke saamne baithe hon. Shayad esi ka naam mohabbat hai… Jab fasle sirf nakshon me reh jaate hai aur dil har raat ek hi jagah milte hain. ❤️🌙</p>
                 </div>
 
                 <!-- Milestone 3 -->
                 <div class="timeline-item relative pl-8 opacity-0 translate-y-10">
-                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#f48fb1]"></div>
+                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#c084fc]"></div>
                     <span class="text-[10px] font-mono text-softPink uppercase tracking-widest bg-deepRed/20 px-2 py-1 rounded-md">The Milestone</span>
-                    <h4 class="text-2xl font-cinematic text-white mt-3">The Big 'YES' 💍</h4>
+                    <h4 ondblclick="openHiddenSafar3()" class="text-2xl font-cinematic text-white mt-3 cursor-pointer" style="user-select: none;">The Big 'YES' 💍</h4>
                     <p class="text-sm text-gray-400 mt-2 font-light leading-relaxed">Log kehte hai ki har love story ki shuruwat tab hoti hai jab ek ladka himmat karke apne dil ki bat kehta hai aur ladki muskura kar “Yes” bol deti hai. Lekin hamari kahani bilkul alag thi… Hamari kahani me himmat tumne dikhayi thi. Sach kahu to us waqt muje samaj hi nahi aa raha tha ki kya karun. Dil tumhari taraf tha lekin dimaag muje rok raha tha. Mene apni zindagi me har us cheez ko khoya tha jise mene dil se chaha tha. Shayad isi liye muje mohabbat se zyada tumhare kho jane ka dar tha. Isliye mene tumhe “No” keh diya. Aaj bhi jab us pal ko yad karta hu to dil bhar aata hai. Lekin uske bad jo huwa usne meri puri zindagi badal di. Tum pehli baar mujse gale lagi or tum royi itna royi ki us waqt mere pas tumhe chup karane ke liye lafz hi nahi the. Aaj sochta hu wo aansu sirf aansu nahi the. Wo tumhari muhabbat thi tumhara yakeen tha tumhara dar tha ki kahin tum muje kho na do. Tumhari aankhon se girta huwa har ek aansu muje bas ek hi bat samja raha tha “Tum meri zindagi me kitni ahmiyat rakhte ho.” Us din muje pehli bar ehsaas huwa ki kisi ki mohabbat kitni sachchi ho sakti hai. Us din muje samajh aaya ki pyaar sirf “I Love You” keh dene ka naam nahi hota kabhi kabhi pyaar chup rehkar bhi sab kuch keh deta hai or tumhari khamoshi aur tumhare aansuon ne muje wo sab bata diya jo shayad lafz kabhi nahi bata paate. Waqt dheere dheere aage badhta gaya. Mera darr dheere dheere khatam hota gaya or meri har “No” dheere dheere ek hamesha ke “Yes” me badal gayi. Phir ek waqt aaya jab hume kisi proposal ki zarurat hi nahi rahi na kisi jawab ki na kisi wade ki q ki hum dono ko andar hi andar pata chal chuka tha ki ab ek dusre ke bina guzara mumkin hi nahi hai aaj jab peeche mudkar dekhta hu to lagta hai agar us din tum itni himmat na karti agar tumne apne dil ki bat na kahi hoti agar tumhare aansu muje meri ahmiyat na samjate to shayad aaj meri zindagi itni khoobsurat kabhi na hoti. Isliye meri nazar me hamari love story ki sabse khoobsurat yaad koi date nahi koi gift nahi… Koi photo nahi… Balki wo pal hai… Jab tumne apni mohabbat se mera har darr hara diya or us din se lekar aaj tak har din me Allah ka shukr ada karta hu ki usne meri zindagi me tum jesi mohabbat bheji. Because our forever didn’t begin with my proposal… It began with your courage… your tears… and your beautiful little “YES.” ❤️</p>
                 </div>
 
                 <!-- Milestone 4: The Unspoken Intimacy -->
                 <div class="timeline-item relative pl-8 opacity-0 translate-y-10">
-                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#f48fb1]"></div>
+                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#c084fc]"></div>
                     <span class="text-[10px] font-mono text-softPink uppercase tracking-widest bg-deepRed/20 px-2 py-1 rounded-md">The Safe Haven</span>
                     <h4 class="text-2xl font-cinematic text-white mt-3">Sukoon Ke Lamhe 🌌</h4>
                     <p class="text-sm text-gray-400 mt-2 font-light leading-relaxed">Kabhi kabhi mohabbat sirf lafzo ki mohtaj nahi hoti. Kuch bate khamoshi se hoti hai jab lafz khatam ho jate hai aur sirf ehsas baki rehte hai. Wo sukoon jab tumhare hone ka ehsas mere aas paas hota hai… Jese sadiyo ki thakan ek pal me mit gayi ho. Tumhari aankho me dekhna aur bina kuch kahe sab kuch samaj jana. Tumhare haath ka wo halka sa touch jo seedha dil par dastak deta hai. Ek ajeeb si kashish hai tumhare qareeb hone me jaise puri duniya ki bheed me sirf ek yahi aisi jagah hai jahan me puri tarah mehfooz hu. Jab tum paas hoti ho to waqt jese theher sa jata hai aur dil yahi chahta hai ki ye lamha kabhi khatam na ho. Hamari ye khamosh si nazdeekiya ye bina kahe ek doosre ki dhadkano ko mehsoos karna… yahi meri zindagi ka sabse keemti sukoon hai. Jab meri bahe tumhare liye ek ghar ban jati hai aur tumhari saanse mera karar tab mehsoos hota hai ki sukoon yahi hai bas yahi hai. ❤️
@@ -447,54 +371,57 @@
                 <span class="text-xs font-mono tracking-[0.2em] text-gray-400 uppercase">Our Memories</span>
                 <h3 class="font-cinematic text-3xl text-white mt-2">Love in Frames</h3>
             </div>
-
             <div class="carousel-container overflow-hidden">
                 <div class="carousel-3d hover:[animation-play-state:paused]">
                     <div class="carousel-item p-1">
-                        <img src="photo02.png" class="w-full h-full object-cover rounded-lg border border-[#f48fb1]/30">
+                        <img src="photo02.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
                     </div>
                     <div class="carousel-item p-1">
-                        <img src="photo03.png" class="w-full h-full object-cover rounded-lg border border-[#f48fb1]/30">
+                        <img src="photo03.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
                     </div>
                     <div class="carousel-item p-1">
-                        <img src="photo04.png" class="w-full h-full object-cover rounded-lg border border-[#f48fb1]/30">
+                        <img src="photo04.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
                     </div>
                     <div class="carousel-item p-1">
-                        <img src="photo05.png" class="w-full h-full object-cover rounded-lg border border-[#f48fb1]/30">
+                        <img src="photo05.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
                     </div>
                     <div class="carousel-item p-1">
-                        <img src="photo06.png" class="w-full h-full object-cover rounded-lg border border-[#f48fb1]/30">
+                        <img src="photo06.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
                     </div>
                     <div class="carousel-item p-1">
-                        <img src="photo07.png" class="w-full h-full object-cover rounded-lg border border-[#f48fb1]/30">
+                        <img src="photo07.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- 🎉 THE BUTTONS (Fixed Layout without overlap) -->
+        <section class="w-full pt-16 pb-8 flex flex-col gap-6 items-center">
+            <!-- Happy Birthday Button -->
+            <button onclick="checkBirthdayPassword()" class="w-full max-w-[280px] py-4 rounded-full font-cinematic text-[20px] font-bold text-white bg-gradient-to-br from-[#5b21b6] to-[#c084fc] shadow-[0_4px_15px_rgba(192,132,252,0.4)] border border-[#d4af37] hover:scale-105 transition-all duration-300">
+                Meri Gudiya ke liye
+            </button>
+            
+            <!-- New Button -->
+            <button onclick="checkNewPassword()" class="w-full max-w-[280px] py-4 rounded-full font-cinematic text-[20px] font-bold text-white bg-gradient-to-br from-[#5b21b6] to-[#c084fc] shadow-[0_4px_15px_rgba(192,132,252,0.4)] border border-[#d4af37] hover:scale-105 transition-all duration-300">
+                New
+            </button>
+        </section>
+
     </main>
 
-    <!-- Happy Birthday Button (Goes to game.html) -->
-    <button onclick="checkBirthdayPassword()" class="birthday-btn" style="font-family: 'Playfair Display', serif; cursor: pointer;">Meri Gudiya ke liye</button>
-    <!-- New Button (Opens Scratch Game Modal) -->
-    <button onclick="checkNewPassword()" class="new-btn" style="font-family: 'Playfair Display', serif; cursor: pointer;">New</button>
 
     <!-- ============================================== -->
     <!-- SCRATCH CARD GAME AREA & MODALS                -->
     <!-- ============================================== -->
-    
-    <!-- SCRATCH CARD MAIN AREA -->
-    <div id="scratch-game-area" style="display: none; position: fixed; inset: 0; z-index: 1500; overflow-y: auto; background: rgba(10, 5, 8, 0.95); backdrop-filter: blur(10px); padding: 50px 20px; text-align: center;">
+    <div id="scratch-game-area" style="display: none; position: fixed; inset: 0; z-index: 1500; overflow-y: auto; background: rgba(9, 4, 18, 0.95); backdrop-filter: blur(10px); padding: 50px 20px; text-align: center;">
         
         <div style="max-width: 600px; margin: 0 auto; background: radial-gradient(circle, #2c3e50, #000); border: 3px solid #f1c40f; border-radius: 15px; box-shadow: 0 0 30px rgba(241, 196, 15, 0.4); padding: 30px 20px;">
             <h2 style="color: #f1c40f; font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 5px;">Your Lucky Scratch Cards ✨</h2>
             <p style="color: #bdc3c7; font-size: 14px; margin-bottom: 30px;">Har 2 din mein ek naya surprise unlock hoga!</p>
             
-            <!-- Grid for 5 cards -->
-            <div id="cards-grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
-                <!-- JavaScript will render cards here -->
-            </div>
+            <div id="cards-grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;"></div>
 
-            <!-- BACK BUTTON -->
             <button onclick="document.getElementById('scratch-game-area').style.display='none';" class="text-white bg-white/10 hover:bg-white/20 border border-white/20 px-6 py-2 rounded-full mt-10 transition-all shadow-lg">🔙 Back to Page</button>
         </div>
     </div>
@@ -504,20 +431,17 @@
         <h3 style="color: white; margin-bottom: 20px; font-family: 'Playfair Display', serif; font-size: 24px;">Apni Piyari ungli se scratch karo! 👆</h3>
         
         <div id="scratch-container" style="position: relative; width: 280px; height: 280px; background: #fff; border-radius: 15px; box-shadow: 0 0 30px rgba(255,255,255,0.2); overflow: hidden;">
-            <!-- Surprise Text -->
             <div id="surprise-text" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; text-align: center; padding: 20px; box-sizing: border-box; font-size: 20px; font-weight: bold; color: #e74c3c; font-family: 'Plus Jakarta Sans', sans-serif;">
                 Surprise Here
             </div>
-            <!-- Scratch Canvas -->
             <canvas id="scratch-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair;"></canvas>
         </div>
 
-        <!-- WhatsApp Redeem Button -->
         <button id="whatsapp-btn" onclick="sendToBabu()" style="display: none; background-color: #25D366; color: white; border: none; padding: 15px 30px; font-size: 18px; font-weight: bold; border-radius: 30px; margin-top: 30px; cursor: pointer; box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5); animation: popIn 0.5s;">
             Ab apne chanda ko bhejo💚
         </button>
 
-        <button onclick="closeScratchModal()" style="margin-top: 25px; background: none; border: 1px solid rgba(255,255,255,0.5); color: white; padding: 8px 25px; border-radius: 20px; cursor: pointer; hover:bg-white/10 transition-all;">Band Karo</button>
+        <button onclick="closeScratchModal()" class="mt-6 bg-transparent border border-white/50 text-white px-6 py-2 rounded-full cursor-pointer hover:bg-white/10 transition-all">Band Karo</button>
     </div>
 
     <!-- ============================================== -->
@@ -554,7 +478,7 @@
         const LOVE_NAME_2 = "Gudiya";
         const COUNTER_TITLE = "Meri Gudiya Tme Ek Bat Kabhi Nahi Pata Chalegi Or Me Bhi Nahi Bataunga";
         const LOVE_START_DATE = "2023-08-01";
-        const LOVE_NAME_COLOR = "#f48fb1";
+        const LOVE_NAME_COLOR = "#c084fc"; // Updated to Lilac
         const LOVE_NAME_FONT = "Playfair Display";
         const LOVE_NAME_SIZE = "3.5rem";
 
@@ -651,7 +575,7 @@
         setInterval(updateLiveCounter, 1000);
         updateLiveCounter();
 
-        document.getElementById("love-heading").innerHTML = `${LOVE_NAME_1} <span class="animate-pulse inline-block text-red-500">❤️</span> ${LOVE_NAME_2}`;
+        document.getElementById("love-heading").innerHTML = `${LOVE_NAME_1} <span class="animate-pulse inline-block text-[#5b21b6]">❤️</span> ${LOVE_NAME_2}`;
         document.getElementById("love-heading").style.color = LOVE_NAME_COLOR;
         document.getElementById("love-heading").style.fontFamily = LOVE_NAME_FONT;
         document.getElementById("love-heading").style.fontSize = LOVE_NAME_SIZE;
@@ -705,7 +629,7 @@
         function createHeart(x, y) {
             const heart = document.createElement('div');
             heart.className = 'magic-heart';
-            heart.innerHTML = '❤️';
+            heart.innerHTML = '✨'; /* Updated to magical stars for new theme */
             heart.style.left = x + 'px';
             heart.style.top = y + 'px';
             document.body.appendChild(heart);
@@ -716,7 +640,6 @@
         // YES/NO BUTTON LOGIC
         // ==========================
         const btnNo = document.getElementById('btn-no');
-
         function bhagoButton() {
             btnNo.style.position = 'fixed';
             const maxX = window.innerWidth - btnNo.offsetWidth - 20;
@@ -729,7 +652,6 @@
             btnNo.style.top = randomY + 'px';
             btnNo.style.transform = 'rotate(' + randomRotation + 'deg) scale(1.1)';
         }
-        
         btnNo.addEventListener('mouseenter', bhagoButton);
         btnNo.addEventListener('click', bhagoButton);
 
@@ -738,7 +660,6 @@
         // ==========================
         function checkBirthdayPassword() {
             let pass = prompt("Warning! Changa ka piyar badhta jaa raha hai kahi blast na ho jaye");
-            
             if (pass === "Kuchupuchu") {
                 window.location.href = "game.html";
             } else if (pass !== null) {
@@ -747,13 +668,12 @@
         }
         
         // ==========================
-        // NEW BUTTON PASSWORD LOGIC (UPDATED FOR SCRATCH CARD)
+        // NEW BUTTON PASSWORD LOGIC 
         // ==========================
         function checkNewPassword() {
             let pass = prompt("Bahut sara piyar bhar bhar ke");
-            
             if (pass === "Gande") {
-                openScratchGame(); // Open Scratch Game directly!
+                openScratchGame();
             } else if (pass !== null) {
                 alert("Jao Chanda se puch kar aao");
             }
@@ -762,7 +682,6 @@
         // ==========================================
         // --- SCRATCH CARD & WHATSAPP LOGIC ---
         // ==========================================
-
         const surprises = [
             "🍕 Zomato par tumhari pasand ka order, On Me!",
             "🛍️ Lo pakdo ₹500 aur kar lo shopping! (Bas isse zyada ka bill mat faadna babu 😝)",
@@ -783,8 +702,6 @@
         function renderCards() {
             const grid = document.getElementById('cards-grid');
             grid.innerHTML = '';
-
-            // Set start date to today (August 8, 2026) if not already set
             let startDateStr = localStorage.getItem('scratchStartDate');
             let startDate;
             
@@ -798,29 +715,23 @@
 
             let today = new Date();
             today.setHours(0,0,0,0);
-            
             let diffTime = Math.abs(today - startDate);
             let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
 
-            // Create 5 Cards
             for (let i = 0; i < 5; i++) {
                 let cardDiv = document.createElement('div');
                 cardDiv.classList.add('scratch-card-box');
-                
-                let unlockDay = i * 2; // Unlock on Day 0, 2, 4, 6, 8
+                let unlockDay = i * 2; 
 
                 if (diffDays >= unlockDay) {
-                    // Unlocked
                     cardDiv.innerHTML = `🎁<br>Card ${i + 1}<br><span style="font-size:12px; font-weight:normal;">Tap to open</span>`;
                     cardDiv.onclick = () => openScratchModal(surprises[i]);
                 } else {
-                    // Locked
                     let daysLeft = unlockDay - diffDays;
                     cardDiv.classList.add('locked');
                     cardDiv.innerHTML = `🔒<br>Card ${i + 1}<br><span style="font-size:10px; font-weight:normal;">Opens in ${daysLeft} days</span>`;
                     cardDiv.onclick = () => alert(`Thoda sabar karo jaan! Ye card ${daysLeft} din baad open hoga. ⏳`);
                 }
-                
                 grid.appendChild(cardDiv);
             }
         }
@@ -830,7 +741,6 @@
             document.getElementById('scratch-modal').style.display = 'flex';
             document.getElementById('surprise-text').innerText = surpriseText;
             document.getElementById('whatsapp-btn').style.display = 'none'; 
-            
             initCanvas();
         }
 
@@ -838,18 +748,15 @@
             document.getElementById('scratch-modal').style.display = 'none';
         }
 
-        // --- CANVAS SCRATCH LOGIC ---
         function initCanvas() {
             const canvas = document.getElementById('scratch-canvas');
             const ctx = canvas.getContext('2d');
-            
             canvas.width = 280;
             canvas.height = 280;
             scratchCount = 0;
 
             ctx.fillStyle = '#95a5a6';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
             ctx.fillStyle = '#ecf0f1';
             ctx.font = '24px Plus Jakarta Sans';
             ctx.textAlign = 'center';
@@ -893,7 +800,6 @@
             if (scratchCount > 80) {
                 canvas.style.opacity = '0'; 
                 document.getElementById('whatsapp-btn').style.display = 'block'; 
-                
                 setTimeout(() => {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     canvas.style.opacity = '1';
@@ -901,37 +807,39 @@
             }
         }
 
-       // --- WHATSAPP SEND LOGIC (100% Mobile Working) ---
         function sendToBabu() {
             let phoneNumber = "918923491317"; 
             let message = `OMG! 😍 Maine apna Scratch Card open kiya aur mujhe mila hai:\n\n*👉 ${currentSurpriseText}*\n\nChalo ab jaldi se mera gift mujhe do! 💖`;
-            
-            // api.whatsapp.com mobile aur desktop dono par best kaam karta hai
             let whatsappURL = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
-            
-            // window.open ki jagah window.location.href use karenge taaki popup block na ho
             window.location.href = whatsappURL;
         }
+
         // ==========================
         // HIDDEN SECRET PAGE LOGIC 
         // ==========================
         function openHiddenSafar() {
             let pass = prompt("Ye ek khufiya raasta hai! Safar-e-Mohabbat par aage badhne ke liye password batao:");
-            
             if (pass === "Toseef") {
                 window.location.href = "safar.html";
             } else if (pass !== null) {
                 alert("Galat password! Ye raaz sirf Chanda ki malkin hi jaan sakti hai. 😉");
             }
         }
-        // ==========================
-        // MILESTONE 2 HIDDEN PAGE LOGIC 
-        // ==========================
+
         function openHiddenSafar2() {
             let pass = prompt("Aage badhne se pahle surprise gift do fir aage badhne ke liye password batao:");
-            
             if (pass === "Zuha") {
-                window.location.href = "safar1.html"; // Yahan Capital 'S' wala Safar.html hai
+                window.location.href = "safar1.html"; 
+            } else if (pass !== null) {
+                alert("Galat password! Ye raaz sirf Chanda ki malkin hi jaan sakti hai. 😉");
+            }
+        }
+        
+        // Milestone 3 ka khufiya rasta
+        function openHiddenSafar3() {
+            let pass = prompt("Teesra khufiya raasta! Password batao:");
+            if (pass === "Zuha") {
+                window.location.href = "safar2.html"; 
             } else if (pass !== null) {
                 alert("Galat password! Ye raaz sirf Chanda ki malkin hi jaan sakti hai. 😉");
             }
