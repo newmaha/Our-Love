@@ -807,10 +807,9 @@
             }
         }
 
-        function sendToBabu() {
-            let phoneNumber = "918923491317"; 
+        function sendToBabu() { 
             let message = `OMG! 😍 Maine apna Scratch Card open kiya aur mujhe mila hai:\n\n*👉 ${currentSurpriseText}*\n\nChalo ab jaldi se mera gift mujhe do! 💖`;
-            let whatsappURL = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+            let whatsappURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
             window.location.href = whatsappURL;
         }
 
