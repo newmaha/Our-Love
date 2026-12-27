@@ -1,848 +1,758 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>birthday gift</title>
-    
-    <!-- Tailwind CSS Engine -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        darkFilm: '#090412', /* Deep Midnight Black-Purple */
-                        deepRed: '#5b21b6',  /* Royal Violet */
-                        softPink: '#c084fc', /* Magical Lilac/Lavender */
-                        goldGlow: '#d4af37'
-                    },
-                    fontFamily: {
-                        cinematic: ['Playfair Display', 'serif'],
-                        script: ['Dancing Script', 'cursive'],
-                        sansCore: ['Plus Jakarta Sans', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Our Love — Ek Raat, Sirf Tumhare Naam</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#050914; --night2:#0a1230; --gold:#e8c476; --gold2:#f6e2ac; --gold-deep:#b98a2f;
+    --ink:#f4ecd8; --muted:#b9c2e0; --line:rgba(232,196,118,.28); --card:rgba(16,28,74,.55);
+    --pink:#ff8fb3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);overflow-x:hidden;padding-bottom:96px;
+    background:
+      radial-gradient(1100px 550px at 85% -5%, rgba(70,95,200,.35), transparent 60%),
+      radial-gradient(900px 500px at -10% 25%, rgba(185,138,47,.16), transparent 60%),
+      radial-gradient(1000px 700px at 50% 115%, rgba(40,60,150,.30), transparent 60%),
+      linear-gradient(180deg,var(--night) 0%,var(--night2) 45%,var(--night) 100%);}
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .moon{position:fixed;top:30px;right:22px;width:54px;height:54px;border-radius:50%;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 38% 35%,#fffbe9,#f6e2ac 55%,#d9b96a);
+    box-shadow:0 0 42px 10px rgba(246,226,172,.45),0 0 120px 40px rgba(232,196,118,.18)}
+  main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 18px 30px}
+  section{padding:54px 0 6px;text-align:center}
+  .sec-label{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(28px,7vw,38px);font-weight:900;line-height:1.15}
+  h2 em{font-family:'Dancing Script',cursive;font-weight:700;color:var(--gold2);font-size:1.18em}
+  .rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px auto 0;max-width:280px}
+  .rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .rule span{color:var(--gold);font-size:13px}
+  .sub{color:var(--muted);font-size:15px;line-height:1.7;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;
+    backdrop-filter:blur(8px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .btn{display:inline-block;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:16px;
+    padding:14px 30px;border-radius:999px;text-decoration:none;transition:transform .18s ease;
+    background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold-deep));color:#241a05;
+    box-shadow:0 10px 26px rgba(232,196,118,.35)}
+  .btn:active{transform:scale(.96)}
+  .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  /* HERO */
+  .hero{min-height:97svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 0 30px;text-align:center}
+  .crown{font-size:15px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase}
+  .hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(40px,11vw,62px);line-height:1.08;margin:18px 0 6px}
+  .hero h1 em{font-family:'Dancing Script',cursive;color:var(--gold2);font-size:1.12em}
+  .hero .welcome{font-family:'Dancing Script',cursive;font-size:clamp(24px,6vw,32px);color:var(--gold2);line-height:1.45;margin-top:14px;text-shadow:0 0 24px rgba(232,196,118,.45)}
+  .since{margin-top:22px;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:8px 18px;background:rgba(5,9,20,.5)}
+  .scroll-hint{margin-top:46px;color:var(--muted);font-size:12px;letter-spacing:.25em;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
-    <!-- GSAP for Cinematic Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  /* COUNTER */
+  .ring{width:190px;height:190px;margin:26px auto 6px;border-radius:50%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;position:relative;
+    background:radial-gradient(circle at 50% 40%,rgba(232,196,118,.16),rgba(10,18,48,.7) 70%);
+    border:2px solid var(--gold);box-shadow:0 0 0 8px rgba(232,196,118,.08),0 0 46px rgba(232,196,118,.35);
+    animation:heartbeat 2.4s ease-in-out infinite}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.035)}24%{transform:scale(1)}}
+  .ring .big{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;color:var(--gold2);line-height:1}
+  .ring .cap{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  .boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px}
+  .box{background:rgba(5,9,20,.55);border:1px solid var(--line);border-radius:14px;padding:12px 2px}
+  .box b{display:block;font-family:'Playfair Display',serif;font-size:22px;color:var(--gold2)}
+  .box span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .total-days{margin-top:18px;color:var(--muted);font-size:14px}
+  .total-days b{color:var(--gold2)}
+  .secret-line{font-family:'Dancing Script',cursive;font-size:22px;color:var(--gold2);margin-top:16px;line-height:1.5}
 
-    <style>
-        body {
-            background-color: #090412; /* Updated Background */
-            color: #fdf2f8;
-            overflow-x: hidden;
-            user-select: none;
-        }
+  /* NEW YEAR */
+  .ny-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+  .ny-grid .box b{font-size:26px}
 
-        /* Ambient Floating 3D Clouds */
-        .ambient-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: 0;
-            opacity: 0.6;
-            animation: float 20s infinite ease-in-out alternate;
-        }
-                
-        .orb-1 { 
-             width: 400px; 
-             height: 400px; 
-             background: #4c1d95; /* Deep Purple */
-             top: -10%; 
-             left: -10%; 
-        }
-                
-        .orb-2 { 
-             width: 500px; 
-             height: 500px; 
-             background: #1e1b4b; /* Dark Navy Blue */
-             bottom: -20%; 
-             right: -10%; 
-             animation-delay: -5s; 
-        }
-                
-        .orb-3 { 
-             width: 300px; 
-             height: 300px; 
-             background: #c084fc; /* Magical Lilac */
-             top: 40%; 
-             left: 50%; 
-             opacity: 0.3; 
-             animation-delay: -10s; 
-        }
+  /* FUNNY ZONE */
+  .fun-card{margin-top:18px;text-align:center}
+  .fun-card h3{font-family:'Playfair Display',serif;font-size:23px;margin-bottom:8px}
+  .fun-card p{color:var(--muted);font-size:14.5px;line-height:1.65}
+  .meter-track{height:22px;border-radius:999px;background:rgba(5,9,20,.7);border:1px solid var(--line);
+    overflow:hidden;margin:18px 0 10px;position:relative}
+  .meter-fill{height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#ff8fb3,#e8c476,#f6e2ac);transition:width 1.6s cubic-bezier(.2,.8,.25,1)}
+  .meter-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--gold2)}
+  .fun-line{min-height:52px;display:flex;align-items:center;justify-content:center;
+    font-family:'Dancing Script',cursive;font-size:24px;color:var(--gold2);line-height:1.4;margin:12px 0 16px}
+  .gussa-emoji{font-size:52px;line-height:1.2}
+  .yesno-zone{position:relative;min-height:210px;margin-top:8px}
+  .yesno-btns{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:20px;flex-wrap:wrap}
+  #btn-no{position:relative;z-index:5}
+  #btn-yes{transition:transform .25s ease;font-size:17px}
+  .no-line{min-height:30px;color:var(--pink);font-weight:600;font-size:15px;margin-top:14px}
 
-        @keyframes float {
-             0% { transform: translate(0, 0) scale(1); }
-             100% { transform: translate(50px, 100px) scale(1.2); }
-        }
+  /* STORY */
+  .timeline{position:relative;margin-top:34px;text-align:left}
+  .timeline::before{content:"";position:absolute;left:17px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,transparent,var(--gold),var(--gold),transparent);opacity:.55}
+  .chapter{position:relative;padding:0 0 30px 52px}
+  .chapter .dot{position:absolute;left:6px;top:2px;width:24px;height:24px;border-radius:50%;
+    background:var(--night2);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:var(--gold2);font-weight:800;box-shadow:0 0 16px rgba(232,196,118,.5)}
+  .chapter .tag{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .chapter h3{font-family:'Playfair Display',serif;font-size:25px;margin:5px 0 8px}
+  .chapter .story{color:#dfe4f5;font-size:15px;line-height:1.85;white-space:pre-line}
+  .chapter .story.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .read-more{background:none;border:none;color:var(--gold);font-family:inherit;font-weight:800;font-size:13.5px;
+    cursor:pointer;padding:8px 0 2px;letter-spacing:.04em}
+  .chapter .go{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:var(--gold2);
+    border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;background:rgba(5,9,20,.5)}
 
-        /* 3D Carousel (Scene 5) */
-        .carousel-container {
-            perspective: 1000px;
-            width: 100%;
-            height: 400px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .carousel-3d {
-            width: 200px;
-            height: 250px;
-            transform-style: preserve-3d;
-            animation: autoRotate 20s infinite linear;
-        }
+  /* GALLERY */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+  .grid figure{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(5,9,20,.6);
+    box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .grid img{width:100%;height:190px;object-fit:cover;display:block;cursor:pointer}
+  .grid figcaption{font-family:'Dancing Script',cursive;font-size:19px;color:var(--gold2);padding:9px 6px 11px}
+  .strip{display:flex;gap:12px;overflow-x:auto;padding:22px 2px 10px;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip figure{flex:0 0 68%;scroll-snap-align:center;border:1px solid var(--line);border-radius:18px;
+    overflow:hidden;background:rgba(5,9,20,.6)}
+  .strip img{width:100%;height:260px;object-fit:cover;display:block;cursor:pointer}
+  .strip figcaption{font-family:'Dancing Script',cursive;font-size:19px;color:var(--gold2);padding:9px 6px 11px}
 
-        .carousel-item {
-            position: absolute;
-            width: 200px;
-            height: 250px;
-            background: rgba(0, 0, 0, 0.5); 
-            border: 2px solid rgba(192, 132, 252, 0.3); /* Updated to Lilac */
-            border-radius: 12px;
-            overflow: hidden; 
-            transition: transform 0.3s, box-shadow 0.3s;
-            cursor: pointer;
-        }
+  /* SCRATCH */
+  .scratch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+  .scratch-card{border-radius:18px;padding:26px 10px;cursor:pointer;border:1px solid var(--line);
+    background:linear-gradient(150deg,rgba(232,196,118,.22),rgba(16,28,74,.7));font-weight:800;font-size:16px}
+  .scratch-card small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:7px;line-height:1.5}
+  .scratch-card.locked{opacity:.55;filter:grayscale(.4)}
+  .scratch-card:last-child{grid-column:1/-1}
 
-        .carousel-item:hover {
-            box-shadow: 0 0 30px rgba(192, 132, 252, 0.6); /* Updated to Lilac */
-        }
-        
-        /* Positioning 6 panels in a 3D circle */
-        .carousel-item:nth-child(1) { transform: rotateY(0deg) translateZ(250px); }
-        .carousel-item:nth-child(2) { transform: rotateY(60deg) translateZ(250px); }
-        .carousel-item:nth-child(3) { transform: rotateY(120deg) translateZ(250px); }
-        .carousel-item:nth-child(4) { transform: rotateY(180deg) translateZ(250px); }
-        .carousel-item:nth-child(5) { transform: rotateY(240deg) translateZ(250px); }
-        .carousel-item:nth-child(6) { transform: rotateY(300deg) translateZ(250px); }
+  /* SURPRISE CARDS */
+  .surprises{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+  .surprise{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:18px;
+    padding:24px 12px;background:var(--card);backdrop-filter:blur(8px)}
+  .surprise .ico{font-size:32px;display:block;margin-bottom:9px}
+  .surprise b{font-family:'Playfair Display',serif;font-size:18px;display:block}
+  .surprise small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block;margin-top:6px}
 
-        @keyframes autoRotate {
-            from { transform: rotateY(0deg); }
-            to { transform: rotateY(360deg); }
-        }
+  footer{padding:56px 0 10px;text-align:center}
+  footer .quote{font-family:'Dancing Script',cursive;font-size:26px;color:var(--gold2)}
+  footer p{color:var(--muted);font-size:12.5px;margin-top:12px;letter-spacing:.12em}
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #090412; }
-        ::-webkit-scrollbar-thumb { background: #5b21b6; border-radius: 10px; }
+  /* STICKY BOTTOM BAR */
+  .bottom-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));
+    z-index:60;display:flex;gap:2px;background:rgba(7,12,34,.88);border:1px solid var(--line);
+    border-radius:999px;padding:7px;backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.55);
+    width:min(94vw,480px);justify-content:space-between}
+  .bottom-bar a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:800;
+    letter-spacing:.03em;padding:7px 2px 5px;border-radius:999px;line-height:1.25}
+  .bottom-bar a .ico{display:block;font-size:19px;margin-bottom:2px}
+  .bottom-bar a:active{background:rgba(232,196,118,.18);color:var(--gold2)}
 
-        /* Magic Touch Heart Effect */
-        .magic-heart {
-            position: fixed; 
-            font-size: 20px;
-            pointer-events: none;
-            z-index: 999999; 
-            animation: popUp 1s ease-out forwards;
-        }
+  /* MUSIC */
+  #music-btn{position:fixed;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:60;width:48px;height:48px;
+    border-radius:50%;border:1px solid var(--line);background:rgba(7,12,34,.85);color:var(--gold2);
+    font-size:20px;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+  #music-btn.playing{animation:spinSlow 5s linear infinite}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
 
-        .funny-container {
-            text-align: center;
-            margin-top: 50px;
-            font-family: Arial, sans-serif;
-        }
-
-        .button-group {
-            margin-top: 20px;
-        }
-
-        #btn-yes, #btn-no {
-            font-size: 18px;
-            padding: 10px 30px;
-            margin: 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        #btn-yes { background-color: #4CAF50; color: white; }
-        #btn-no {
-            background-color: #f44336; 
-            color: white;
-            position: relative; 
-            transition: left 0.4s ease-out, top 0.4s ease-out, transform 0.2s ease; 
-        }
-
-        /* --- SCRATCH CARD CSS --- */
-        .scratch-card-box {
-            width: 100px;
-            height: 120px;
-            background: linear-gradient(135deg, #f1c40f, #e67e22);
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            transition: transform 0.3s;
-            text-align: center;
-        }
-        .scratch-card-box:hover { transform: scale(1.05); }
-        
-        .scratch-card-box.locked {
-            background: #7f8c8d;
-            cursor: not-allowed;
-            opacity: 0.8;
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-    </style>
+  /* OVERLAYS */
+  .overlay{position:fixed;inset:0;z-index:80;background:rgba(3,5,16,.92);display:none;
+    align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+  .overlay.open{display:flex}
+  .overlay .sheet{width:min(94vw,430px);text-align:center}
+  .overlay img.full{max-width:94vw;max-height:82svh;border-radius:18px;border:1px solid var(--line)}
+  .close-x{margin-top:18px}
+  #scratch-wrap{position:relative;width:min(88vw,360px);height:230px;margin:18px auto 0;border-radius:20px;overflow:hidden;
+    border:1px solid var(--gold);background:linear-gradient(150deg,#16235c,#0a1230)}
+  #surprise-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:24px;font-size:18px;font-weight:700;line-height:1.65;color:var(--gold2);text-align:center}
+  #scratch-canvas{position:absolute;inset:0;touch-action:none;cursor:pointer}
+  #wa-btn{display:none;background:#25D366;color:#fff;box-shadow:0 10px 26px rgba(37,211,102,.35);margin-top:18px}
+  .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);z-index:90;opacity:0;pointer-events:none;
+    background:rgba(7,12,34,.95);border:1px solid var(--gold);color:var(--gold2);font-weight:700;font-size:14.5px;
+    padding:13px 22px;border-radius:999px;transition:all .35s ease;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .heart-pop{position:fixed;z-index:70;pointer-events:none;font-size:20px;animation:floatUp 1.5s ease-out forwards}
+  @keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(.7)}100%{opacity:0;transform:translateY(-110px) scale(1.25) rotate(14deg)}}
+  #fireworks{position:fixed;inset:0;z-index:75;pointer-events:none;display:none}
+</style>
 </head>
-<body class="font-sansCore relative selection:bg-softPink selection:text-darkFilm">
+<body>
+<canvas id="stars"></canvas>
+<div class="moon"></div>
+<canvas id="fireworks"></canvas>
+<button id="music-btn" aria-label="Gaana chalao ya band karo">🎵</button>
+<audio id="bg-music" src="https://newmaha.github.io/Our-Love/charkadam.mp3" loop preload="none"></audio>
 
-    <!-- Ambient 3D Clouds Background -->
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
+<main id="top">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="crown">✦ Our Love ✦</div>
+    <h1>Ek Raat,<br><em>Sirf Tumhare Naam</em></h1>
+    <p class="welcome">Aaie ji malkin, tumhara suwagat hai ji,<br>Love you Bubuuuu 💛</p>
+    <div class="since">Since August 2023</div>
+    <div class="scroll-hint">Neeche scroll karo ↓</div>
+  </header>
 
-    <!-- 🎬 THE NEW CINEMATIC VIDEO MODAL (HIDDEN BY DEFAULT) -->
-    <div id="video-modal" class="fixed inset-0 z-[200] bg-[#090412]/95 backdrop-blur-xl hidden flex-col items-center justify-center transition-opacity duration-500 opacity-0">
-        <!-- Back Button -->
-        <button onclick="closeVideoModal()" class="absolute top-8 left-6 md:left-10 text-white bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-widest flex items-center gap-2 transition-all shadow-lg active:scale-95">
-            <span>←</span> Back to Page
-        </button>
-        <!-- Main Video Player -->
-        <div class="w-full max-w-4xl px-4 md:px-0">
-            <div class="rounded-2xl overflow-hidden shadow-[0_0_60px_rgba(192,132,252,0.3)] border border-white/10 bg-black">
-                <video id="front-video-player" class="w-full h-auto max-h-[80vh] object-contain outline-none" controls playsinline>
-                    <source src="video01.mp4" type="video/mp4">
-                </video>
-            </div>
-            <p class="text-center text-softPink/60 font-mono text-[10px] mt-4 uppercase tracking-widest">Cinematic Mode Engaged</p>
-        </div>
+  <!-- COUNTER -->
+  <section class="reveal">
+    <div class="sec-label">Live Moments</div>
+    <h2>Together <em>Since</em></h2>
+    <div class="rule"><span>✦</span></div>
+    <div class="ring">
+      <div class="big" id="c-years">0</div>
+      <div class="cap">Saal Tumhare Saath</div>
+    </div>
+    <div class="boxes">
+      <div class="box"><b id="c-months">00</b><span>Mahine</span></div>
+      <div class="box"><b id="c-days">00</b><span>Din</span></div>
+      <div class="box"><b id="c-hours">00</b><span>Ghante</span></div>
+      <div class="box"><b id="c-minutes">00</b><span>Minute</span></div>
+      <div class="box"><b id="c-seconds">00</b><span>Second</span></div>
+    </div>
+    <p class="total-days">Kul <b id="c-total">0</b> din, aur har din pehle se zyada pyaara 💛</p>
+    <p class="secret-line">Meri Gudiya, tumhe ek baat kabhi nahi pata chalegi… aur main bhi nahi bataunga 🤭</p>
+  </section>
+
+  <!-- NEW YEAR COUNTDOWN -->
+  <section class="reveal">
+    <div class="sec-label">Naya Saal Aa Raha Hai</div>
+    <h2>2027 Tak <em>Countdown</em></h2>
+    <div class="rule"><span>🎆</span></div>
+    <div class="card" style="margin-top:24px">
+      <div class="ny-grid" style="margin-top:0">
+        <div class="box"><b id="ny-days">0</b><span>Din</span></div>
+        <div class="box"><b id="ny-hours">00</b><span>Ghante</span></div>
+        <div class="box"><b id="ny-minutes">00</b><span>Minute</span></div>
+        <div class="box"><b id="ny-seconds">00</b><span>Second</span></div>
+      </div>
+      <p class="sub" id="ny-msg">31 December ki raat 12 baje yahan aatishbaazi hogi. Taiyaar rehna! ✨</p>
+    </div>
+  </section>
+
+  <!-- FUNNY ZONE -->
+  <section class="reveal">
+    <div class="sec-label">Thoda Mazaak, Thoda Pyaar</div>
+    <h2>Funny <em>Zone</em> 😄</h2>
+    <div class="rule"><span>💛</span></div>
+
+    <div class="card fun-card">
+      <h3>💘 Love Meter</h3>
+      <p>Button dabao, meter batayega kitna pyaar hai. Warning: meter toot sakta hai!</p>
+      <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+      <div class="meter-num" id="meter-num">0%</div>
+      <div class="fun-line" id="meter-line">Meter taiyaar hai…</div>
+      <button class="btn" id="meter-btn">Meter Chalao 💘</button>
     </div>
 
-    <!-- 🍿 SCENE 1: THE TEASER (Cinematic Intro) -->
-    <div id="intro-teaser" class="fixed inset-0 z-[100] flex items-center justify-center bg-cover bg-center">
-        <h1 id="intro-text" class="font-cinematic italic text-center px-6 leading-relaxed opacity-0 text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]"></h1>
+    <div class="card fun-card">
+      <h3>🌹 Aaj Ki Wajah</h3>
+      <p>Har tap par ek nayi wajah, ki tum itni khaas kyun ho.</p>
+      <div class="fun-line" id="wajah-line">Button dabao, wajah suno…</div>
+      <button class="btn" id="wajah-btn">Ek Wajah Batao 🌹</button>
     </div>
 
-    <!-- MAIN MOVIE CONTENT -->
-    <main id="main-content" class="relative z-10 w-full max-w-2xl mx-auto px-4 pb-12 opacity-0 hidden flex-col items-center space-y-24">
-
-        <!-- ⏱️ SCENE 2: THE HEARTBEAT (Live 3D Counter) -->
-        <section class="w-full min-h-screen flex flex-col justify-center items-center pt-20 px-4">
-            
-            <div class="text-center mb-6">
-                <h2 id="love-heading" class="text-5xl md:text-6xl font-cinematic text-[#c084fc] drop-shadow-[0_0_15px_rgba(192,132,252,0.4)]"></h2>
-                <p id="counter-title" class="text-[10px] md:text-xs font-mono uppercase tracking-[0.4em] text-[#c084fc]/80 mt-4 font-bold"></p>
-            </div>
-
-            <!-- Main Glowing Timer Card -->
-            <div id="tilt-card" ondblclick="openVideoModal()" class="cursor-pointer relative overflow-hidden w-full max-w-md md:max-w-lg rounded-[2.5rem] border border-[#c084fc]/40 shadow-[0_0_40px_rgba(192,132,252,0.25)] transform transition-transform duration-200 ease-out p-6 md:p-8 flex flex-col items-center group">
-
-                <video class="absolute inset-0 w-full h-full object-cover z-0 opacity-40 transition-opacity duration-300 group-hover:opacity-60 pointer-events-none" playsinline muted>
-                    <source src="video01.mp4" type="video/mp4">
-                </video>
-
-                <div class="absolute inset-0 bg-gradient-to-b from-[#090412]/60 via-[#090412]/30 to-[#090412]/80 z-10 backdrop-blur-[2px]"></div>
-
-                <!-- Card Content -->
-                <div class="relative z-20 w-full flex flex-col items-center">
-                    <div class="self-start flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-black/30 backdrop-blur-md mb-6 shadow-md">
-                        <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        <span class="text-[8px] font-mono text-white tracking-widest uppercase">Live Moments</span>
-                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                    </div>
-
-                    <div class="flex items-center gap-4 mb-6 w-full justify-center opacity-90">
-                        <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#c084fc]"></div>
-                        <span class="font-script text-2xl text-[#c084fc]">Together Since</span>
-                        <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#c084fc]"></div>
-                    </div>
-
-                    <div class="flex justify-center w-full mb-4">
-                        <div class="w-32 h-32 rounded-full border border-[#c084fc] bg-black/40 backdrop-blur-md flex flex-col justify-center items-center shadow-[0_0_25px_rgba(192,132,252,0.3)]">
-                            <span id="l-years" class="text-5xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-year" class="text-[9px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4 w-full mb-4">
-                        <div class="rounded-2xl border border-[#c084fc]/50 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-5 shadow-[0_0_15px_rgba(192,132,252,0.15)]">
-                            <span id="l-months" class="text-4xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-month" class="text-[8px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
-                        </div>
-                        <div class="rounded-2xl border border-[#c084fc]/50 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-5 shadow-[0_0_15px_rgba(192,132,252,0.15)]">
-                            <span id="l-days" class="text-4xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-day" class="text-[8px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-3 w-full mb-6">
-                        <div class="rounded-xl border border-[#c084fc]/30 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-3 shadow-[0_0_10px_rgba(192,132,252,0.1)]">
-                            <span id="l-hours" class="text-2xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-hour" class="text-[7px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
-                        </div>
-                        <div class="rounded-xl border border-[#c084fc]/30 bg-black/40 backdrop-blur-md flex flex-col justify-center items-center py-3 shadow-[0_0_10px_rgba(192,132,252,0.1)]">
-                            <span id="l-minutes" class="text-2xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-minute" class="text-[7px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
-                        </div>
-                        <div class="rounded-xl border border-[#c084fc] bg-[#c084fc]/10 backdrop-blur-md flex flex-col justify-center items-center py-3 shadow-[0_0_20px_rgba(192,132,252,0.3)]">
-                            <span id="l-seconds" class="text-2xl font-cinematic text-white drop-shadow-md">00</span>
-                            <span id="label-second" class="text-[7px] uppercase tracking-widest text-[#c084fc] mt-1"></span>
-                        </div>
-                    </div>
-
-                    <div class="funny-container">
-                        <h2>Birthday gift chahiye 🤭</h2>
-                        <div class="button-group">
-                            <button id="btn-yes" onclick="window.location.href='yes.html'">No</button>
-                            <button id="btn-no">yes</button>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2 opacity-60 mt-4">
-                        <div class="w-8 h-[1px] bg-[#c084fc]"></div>
-                        <span class="text-[#c084fc] text-xs">♡</span>
-                        <div class="w-8 h-[1px] bg-[#c084fc]"></div>
-                    </div>
-                </div>
-            </div>
-
-            <p class="mt-8 font-cinematic italic text-sm md:text-base text-[#c084fc]/80 tracking-wide text-center px-4">
-                ✧ "Not perfect, but perfect for each other." ✧
-            </p>
-        </section>
-
-        <!-- 📖 SCENE 4: THE FLASHBACK (Timeline) -->
-        <section class="w-full space-y-8">
-            <div class="text-center mb-12">
-                <span class="text-xs font-mono tracking-[0.2em] text-gray-400 uppercase">Director's Cut</span>
-                <h3 class="font-cinematic text-3xl text-white mt-2">The Flashback</h3>
-            </div>
-
-            <div class="relative border-l-2 border-deepRed ml-4 md:ml-8 space-y-12 pb-8">
-                <!-- Milestone 1 -->
-                <div class="timeline-item relative pl-8 opacity-0 translate-y-10">
-                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#c084fc]"></div>
-                    <span class="text-[10px] font-mono text-softPink uppercase tracking-widest bg-deepRed/20 px-2 py-1 rounded-md">1 August 2023 4:00PM</span>
-                    <h4 ondblclick="openHiddenSafar()" class="text-2xl font-cinematic text-white mt-3 cursor-pointer" style="user-select: none;">The Magic Day ✨</h4>
-                    <p class="text-sm text-gray-400 mt-2 font-light leading-relaxed">Wahi lamha jab mene apko pehli bar dekha tha. Aap sar jhukaye khamoshi se bethi thi. Chehre par hijab or masumiyat thi. Na aap muje janti thi na me aapko. Hum dono ek doosre ke liye bilkul anjan the. Magar shayad kuch mulaqate sirf ittefaq nahi hoti Us chhote se kamre ne hamari pehli nazar dekhi pehli baat suni pehli muskurahat mehsoos ki. Phir wahi kamra dheere dheere hamari yado ka ghar ban gaya tha. Har mulaqat ne ek naya panna likha. Har baat ne ek naya ehsaas diya. Bahut kuch badla… Bahut kuch guzra… Aur bahut kuch hum dono ke darmiyan hamesha ke liye reh gaya.Aaj bas ek baat kehna chahta hu, jo shayad aap nahi jaanti… Ye bilkul sach hai ki aapne mujhe chuna… aur ek behtar insaan bana diya.Lekin ek aur sach bhi hai. aap mujhe isliye chun paayi kyunki maine aapko mujhe chunne ki ijazat di thi.Aur maine ye ijazat isliye di… kyunki mujhe aapse mohabbat ho chuki thi. Haan… aapke izhaar se pehle me aapko mana bhi kiya tha. Lekin wo inkaar mohabbat ki kami nahi tha. Woh sirf ek darr tha… Darr is baat ka ki kahin meri wajah se aapko dard na mile. Mene apni zindagi me har woh cheez kho di thi jise mene dil se chaha tha. Isliye me ek qadam peeche hat gaya tha. Lekin dekho… aapki mohabbat ne mere har darr ko hara diya. Aaj jab peeche mudkar dekhta hu to lagta hai us din sirf do log nahi mile the… Us din do zindagiyan ek doosre ki kahani banne lagi thi. Aur shayad isi liye… 1 August sirf calendar ki ek tareekh nahi hai. Ye meri zindagi ka woh lamha hai, jahan meri duniya dubara jinda karke muje lai thi ❤️🌙</p>
-                </div>
-
-                <!-- Milestone 2 -->
-                <div class="timeline-item relative pl-8 opacity-0 translate-y-10">
-                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#c084fc]"></div>
-                    <span class="text-[10px] font-mono text-softPink uppercase tracking-widest bg-deepRed/20 px-2 py-1 rounded-md">Late Nights</span>
-                    <h4 ondblclick="openHiddenSafar2()" class="text-2xl font-cinematic text-white mt-3 cursor-pointer" style="user-select: none;">Late Night Talks 💬</h4>
-                    <p class="text-sm text-gray-400 mt-2 font-light leading-relaxed">Har mohabbat ki apni ek kahani hoti hai aur hamari kahani ki sabse khoobsurat yaade un raaton me basi hai Sardiyo ki woh lambi raate jab bahar thandi hawa chalti thi aur hum apni duniya me kho jaate the. Us waqt hum call par baat nahi karte the. Hamari puri duniya sirf SMS aur chat thi. Lekin un messages me itna pyaar itni bechaini aur itna apnapan hota tha ki waqt ka pata hi nahi chalta tha. Kabhi raat ke do baje… Kabhi teen baje… or kabhi kabhi puri raat... yaha tak ki kabhi baat karte karte subah tak ho jati thi. Neend aakho me hoti thi lekin dil sirf ek aur message ka intezar karta rehta tha. Phir waqt badla… Aur hamari zindagi me video call aa gayi. Sabse ajeeb baat ye thi ki hum aksar bolte hi nahi the. Bas ek doosre ko dekhte rehte the… Jese lafzon ki zarurat hi na ho. Kabhi aap muskurati thi… Kabhi me sirf tumhe dekhta rehta tha…Aur kabhi kabhi to hum video call chalu rakhte rakhte yun hi so jaate the. Na is baat ki fikr hoti thi ki koi dekh lega… Na is baat ka dar ki agar phone kisi apne ne utha liya to kya hoga. Us lamhe me sirf hum the… Haan, hamare darmiyan ladai bhi hui. or aksar hoti rahti hai Kabhi kabhi kai din tak baat nahi hoti thi. Lekin sach ye hai ki khamoshi sirf phone me hoti thi…Dil ke andar to har pal ek hi sawal hota tha… “Pata nahi woh kaisi hogi…” Aur aapke dil me bhi yahi sawal hota tha. Phir ek waqt aaya jab baat karna hamari aadat nahi hamari zarurat ban gaya. Aaj agar raat ko sone se pehle ek baar baat na ho to lagta hai jese din adhoora reh gaya ho. Neend bhi jaise ijazat maangti hai… “Pehle usse baat kar lo phir so jana.” Ab to haal ye hai ki khushi ho ya gham… Jeet ho ya thakan… Har ehsaas sabse pehle ek doosre ke saath baantne ka dil karta hai. Aur is note ke aakhir me… Me us phone ka bhi shukriya ada karna chahta hu. Ek aisa phone jo sirf ek device nahi tha… Balki hamare darmiya ek pul tha. Usne hume itni baaton me uljha diya ki aksar mehsoos hi nahi hota tha ki hum do alag jagahon par hain. Lagta tha… Jese hum ek hi kamre me ek hi khamoshi me ek hi muskurahat ke saath ek doosre ke saamne baithe hon. Shayad esi ka naam mohabbat hai… Jab fasle sirf nakshon me reh jaate hai aur dil har raat ek hi jagah milte hain. ❤️🌙</p>
-                </div>
-
-                <!-- Milestone 3 -->
-                <div class="timeline-item relative pl-8 opacity-0 translate-y-10">
-                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#c084fc]"></div>
-                    <span class="text-[10px] font-mono text-softPink uppercase tracking-widest bg-deepRed/20 px-2 py-1 rounded-md">The Milestone</span>
-                    <h4 ondblclick="openHiddenSafar3()" class="text-2xl font-cinematic text-white mt-3 cursor-pointer" style="user-select: none;">The Big 'YES' 💍</h4>
-                    <p class="text-sm text-gray-400 mt-2 font-light leading-relaxed">Log kehte hai ki har love story ki shuruwat tab hoti hai jab ek ladka himmat karke apne dil ki bat kehta hai aur ladki muskura kar “Yes” bol deti hai. Lekin hamari kahani bilkul alag thi… Hamari kahani me himmat tumne dikhayi thi. Sach kahu to us waqt muje samaj hi nahi aa raha tha ki kya karun. Dil tumhari taraf tha lekin dimaag muje rok raha tha. Mene apni zindagi me har us cheez ko khoya tha jise mene dil se chaha tha. Shayad isi liye muje mohabbat se zyada tumhare kho jane ka dar tha. Isliye mene tumhe “No” keh diya. Aaj bhi jab us pal ko yad karta hu to dil bhar aata hai. Lekin uske bad jo huwa usne meri puri zindagi badal di. Tum pehli baar mujse gale lagi or tum royi itna royi ki us waqt mere pas tumhe chup karane ke liye lafz hi nahi the. Aaj sochta hu wo aansu sirf aansu nahi the. Wo tumhari muhabbat thi tumhara yakeen tha tumhara dar tha ki kahin tum muje kho na do. Tumhari aankhon se girta huwa har ek aansu muje bas ek hi bat samja raha tha “Tum meri zindagi me kitni ahmiyat rakhte ho.” Us din muje pehli bar ehsaas huwa ki kisi ki mohabbat kitni sachchi ho sakti hai. Us din muje samajh aaya ki pyaar sirf “I Love You” keh dene ka naam nahi hota kabhi kabhi pyaar chup rehkar bhi sab kuch keh deta hai or tumhari khamoshi aur tumhare aansuon ne muje wo sab bata diya jo shayad lafz kabhi nahi bata paate. Waqt dheere dheere aage badhta gaya. Mera darr dheere dheere khatam hota gaya or meri har “No” dheere dheere ek hamesha ke “Yes” me badal gayi. Phir ek waqt aaya jab hume kisi proposal ki zarurat hi nahi rahi na kisi jawab ki na kisi wade ki q ki hum dono ko andar hi andar pata chal chuka tha ki ab ek dusre ke bina guzara mumkin hi nahi hai aaj jab peeche mudkar dekhta hu to lagta hai agar us din tum itni himmat na karti agar tumne apne dil ki bat na kahi hoti agar tumhare aansu muje meri ahmiyat na samjate to shayad aaj meri zindagi itni khoobsurat kabhi na hoti. Isliye meri nazar me hamari love story ki sabse khoobsurat yaad koi date nahi koi gift nahi… Koi photo nahi… Balki wo pal hai… Jab tumne apni mohabbat se mera har darr hara diya or us din se lekar aaj tak har din me Allah ka shukr ada karta hu ki usne meri zindagi me tum jesi mohabbat bheji. Because our forever didn’t begin with my proposal… It began with your courage… your tears… and your beautiful little “YES.” ❤️</p>
-                </div>
-
-                <!-- Milestone 4: The Unspoken Intimacy -->
-                <div class="timeline-item relative pl-8 opacity-0 translate-y-10">
-                    <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-softPink shadow-[0_0_10px_#c084fc]"></div>
-                    <span class="text-[10px] font-mono text-softPink uppercase tracking-widest bg-deepRed/20 px-2 py-1 rounded-md">The Safe Haven</span>
-                    <h4 class="text-2xl font-cinematic text-white mt-3">Sukoon Ke Lamhe 🌌</h4>
-                    <p class="text-sm text-gray-400 mt-2 font-light leading-relaxed">Kabhi kabhi mohabbat sirf lafzo ki mohtaj nahi hoti. Kuch bate khamoshi se hoti hai jab lafz khatam ho jate hai aur sirf ehsas baki rehte hai. Wo sukoon jab tumhare hone ka ehsas mere aas paas hota hai… Jese sadiyo ki thakan ek pal me mit gayi ho. Tumhari aankho me dekhna aur bina kuch kahe sab kuch samaj jana. Tumhare haath ka wo halka sa touch jo seedha dil par dastak deta hai. Ek ajeeb si kashish hai tumhare qareeb hone me jaise puri duniya ki bheed me sirf ek yahi aisi jagah hai jahan me puri tarah mehfooz hu. Jab tum paas hoti ho to waqt jese theher sa jata hai aur dil yahi chahta hai ki ye lamha kabhi khatam na ho. Hamari ye khamosh si nazdeekiya ye bina kahe ek doosre ki dhadkano ko mehsoos karna… yahi meri zindagi ka sabse keemti sukoon hai. Jab meri bahe tumhare liye ek ghar ban jati hai aur tumhari saanse mera karar tab mehsoos hota hai ki sukoon yahi hai bas yahi hai. ❤️
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 📸 SCENE 5: THE MONTAGE (3D Photo Carousel) -->
-        <section class="w-full space-y-6 pt-10">
-            <div class="text-center">
-                <span class="text-xs font-mono tracking-[0.2em] text-gray-400 uppercase">Our Memories</span>
-                <h3 class="font-cinematic text-3xl text-white mt-2">Love in Frames</h3>
-            </div>
-            <div class="carousel-container overflow-hidden">
-                <div class="carousel-3d hover:[animation-play-state:paused]">
-                    <div class="carousel-item p-1">
-                        <img src="photo02.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
-                    </div>
-                    <div class="carousel-item p-1">
-                        <img src="photo03.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
-                    </div>
-                    <div class="carousel-item p-1">
-                        <img src="photo04.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
-                    </div>
-                    <div class="carousel-item p-1">
-                        <img src="photo05.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
-                    </div>
-                    <div class="carousel-item p-1">
-                        <img src="photo06.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
-                    </div>
-                    <div class="carousel-item p-1">
-                        <img src="photo07.png" class="w-full h-full object-cover rounded-lg border border-[#c084fc]/30">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 🎉 THE BUTTONS (Fixed Layout without overlap) -->
-        <section class="w-full pt-16 pb-8 flex flex-col gap-6 items-center">
-            <!-- Happy Birthday Button -->
-            <button onclick="checkBirthdayPassword()" class="w-full max-w-[280px] py-4 rounded-full font-cinematic text-[20px] font-bold text-white bg-gradient-to-br from-[#5b21b6] to-[#c084fc] shadow-[0_4px_15px_rgba(192,132,252,0.4)] border border-[#d4af37] hover:scale-105 transition-all duration-300">
-                Meri Gudiya ke liye
-            </button>
-            
-            <!-- New Button -->
-            <button onclick="checkNewPassword()" class="w-full max-w-[280px] py-4 rounded-full font-cinematic text-[20px] font-bold text-white bg-gradient-to-br from-[#5b21b6] to-[#c084fc] shadow-[0_4px_15px_rgba(192,132,252,0.4)] border border-[#d4af37] hover:scale-105 transition-all duration-300">
-                New
-            </button>
-        </section>
-
-    </main>
-
-
-    <!-- ============================================== -->
-    <!-- SCRATCH CARD GAME AREA & MODALS                -->
-    <!-- ============================================== -->
-    <div id="scratch-game-area" style="display: none; position: fixed; inset: 0; z-index: 1500; overflow-y: auto; background: rgba(9, 4, 18, 0.95); backdrop-filter: blur(10px); padding: 50px 20px; text-align: center;">
-        
-        <div style="max-width: 600px; margin: 0 auto; background: radial-gradient(circle, #2c3e50, #000); border: 3px solid #f1c40f; border-radius: 15px; box-shadow: 0 0 30px rgba(241, 196, 15, 0.4); padding: 30px 20px;">
-            <h2 style="color: #f1c40f; font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 5px;">Your Lucky Scratch Cards ✨</h2>
-            <p style="color: #bdc3c7; font-size: 14px; margin-bottom: 30px;">Har 2 din mein ek naya surprise unlock hoga!</p>
-            
-            <div id="cards-grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;"></div>
-
-            <button onclick="document.getElementById('scratch-game-area').style.display='none';" class="text-white bg-white/10 hover:bg-white/20 border border-white/20 px-6 py-2 rounded-full mt-10 transition-all shadow-lg">🔙 Back to Page</button>
-        </div>
+    <div class="card fun-card">
+      <h3>😤 Gussa Ho?</h3>
+      <div class="gussa-emoji" id="gussa-emoji">🥺</div>
+      <div class="fun-line" id="gussa-line">Agar gussa ho to ye button dabao, manane ki koshish karta hu…</div>
+      <button class="btn" id="gussa-btn">Manao Mujhe 🥺</button>
     </div>
 
-    <!-- SCRATCH POPUP MODAL -->
-    <div id="scratch-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center; flex-direction: column;">
-        <h3 style="color: white; margin-bottom: 20px; font-family: 'Playfair Display', serif; font-size: 24px;">Apni Piyari ungli se scratch karo! 👆</h3>
-        
-        <div id="scratch-container" style="position: relative; width: 280px; height: 280px; background: #fff; border-radius: 15px; box-shadow: 0 0 30px rgba(255,255,255,0.2); overflow: hidden;">
-            <div id="surprise-text" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; text-align: center; padding: 20px; box-sizing: border-box; font-size: 20px; font-weight: bold; color: #e74c3c; font-family: 'Plus Jakarta Sans', sans-serif;">
-                Surprise Here
-            </div>
-            <canvas id="scratch-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair;"></canvas>
-        </div>
-
-        <button id="whatsapp-btn" onclick="sendToBabu()" style="display: none; background-color: #25D366; color: white; border: none; padding: 15px 30px; font-size: 18px; font-weight: bold; border-radius: 30px; margin-top: 30px; cursor: pointer; box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5); animation: popIn 0.5s;">
-            Ab apne chanda ko bhejo💚
-        </button>
-
-        <button onclick="closeScratchModal()" class="mt-6 bg-transparent border border-white/50 text-white px-6 py-2 rounded-full cursor-pointer hover:bg-white/10 transition-all">Band Karo</button>
+    <div class="card fun-card yesno-zone">
+      <h3>🤭 Ek Sawaal Hai…</h3>
+      <p style="font-size:17px;color:var(--ink);font-weight:700">Ek saal aur mere saath chalegi?</p>
+      <div class="yesno-btns">
+        <button class="btn" id="btn-yes">Yes 💛</button>
+        <button class="btn ghost" id="btn-no">No</button>
+      </div>
+      <div class="no-line" id="no-line"></div>
     </div>
+  </section>
 
-    <!-- ============================================== -->
-    <!-- MAIN SCRIPTS                                   -->
-    <!-- ============================================== -->
-    <script>
-        gsap.registerPlugin(ScrollTrigger);
+  <!-- STORY -->
+  <section class="reveal">
+    <div class="sec-label">Director's Cut</div>
+    <h2>The <em>Flashback</em></h2>
+    <div class="rule"><span>🎬</span></div>
+    <div class="timeline">
+      <article class="chapter">
+        <div class="dot">1</div>
+        <div class="tag">1 August 2023 · 4:00 PM</div>
+        <h3>The Magic Day ✨</h3>
+        <p class="story clamp">Wahi lamha jab mene apko pehli bar dekha tha. Aap sar jhukaye khamoshi se bethi thi. Chehre par hijab or masumiyat thi. Na aap muje janti thi na me aapko. Hum dono ek doosre ke liye bilkul anjan the. Magar shayad kuch mulaqate sirf ittefaq nahi hoti Us chhote se kamre ne hamari pehli nazar dekhi pehli baat suni pehli muskurahat mehsoos ki. Phir wahi kamra dheere dheere hamari yado ka ghar ban gaya tha. Har mulaqat ne ek naya panna likha. Har baat ne ek naya ehsaas diya. Bahut kuch badla… Bahut kuch guzra… Aur bahut kuch hum dono ke darmiyan hamesha ke liye reh gaya.Aaj bas ek baat kehna chahta hu, jo shayad aap nahi jaanti… Ye bilkul sach hai ki aapne mujhe chuna… aur ek behtar insaan bana diya.Lekin ek aur sach bhi hai. aap mujhe isliye chun paayi kyunki maine aapko mujhe chunne ki ijazat di thi.Aur maine ye ijazat isliye di… kyunki mujhe aapse mohabbat ho chuki thi. Haan… aapke izhaar se pehle me aapko mana bhi kiya tha. Lekin wo inkaar mohabbat ki kami nahi tha. Woh sirf ek darr tha… Darr is baat ka ki kahin meri wajah se aapko dard na mile. Mene apni zindagi me har woh cheez kho di thi jise mene dil se chaha tha. Isliye me ek qadam peeche hat gaya tha. Lekin dekho… aapki mohabbat ne mere har darr ko hara diya. Aaj jab peeche mudkar dekhta hu to lagta hai us din sirf do log nahi mile the… Us din do zindagiyan ek doosre ki kahani banne lagi thi. Aur shayad isi liye… 1 August sirf calendar ki ek tareekh nahi hai. Ye meri zindagi ka woh lamha hai, jahan meri duniya dubara jinda karke muje lai thi ❤️🌙</p>
+        <button class="read-more">Poori kahani padho ↓</button><br>
+        <a class="go" href="safar.html">Hamara Safar dekho →</a>
+      </article>
+      <article class="chapter">
+        <div class="dot">2</div>
+        <div class="tag">Late Nights</div>
+        <h3>Late Night Talks 💬</h3>
+        <p class="story clamp">Har mohabbat ki apni ek kahani hoti hai aur hamari kahani ki sabse khoobsurat yaade un raaton me basi hai Sardiyo ki woh lambi raate jab bahar thandi hawa chalti thi aur hum apni duniya me kho jaate the. Us waqt hum call par baat nahi karte the. Hamari puri duniya sirf SMS aur chat thi. Lekin un messages me itna pyaar itni bechaini aur itna apnapan hota tha ki waqt ka pata hi nahi chalta tha. Kabhi raat ke do baje… Kabhi teen baje… or kabhi kabhi puri raat... yaha tak ki kabhi baat karte karte subah tak ho jati thi. Neend aakho me hoti thi lekin dil sirf ek aur message ka intezar karta rehta tha. Phir waqt badla… Aur hamari zindagi me video call aa gayi. Sabse ajeeb baat ye thi ki hum aksar bolte hi nahi the. Bas ek doosre ko dekhte rehte the… Jese lafzon ki zarurat hi na ho. Kabhi aap muskurati thi… Kabhi me sirf tumhe dekhta rehta tha…Aur kabhi kabhi to hum video call chalu rakhte rakhte yun hi so jaate the. Na is baat ki fikr hoti thi ki koi dekh lega… Na is baat ka dar ki agar phone kisi apne ne utha liya to kya hoga. Us lamhe me sirf hum the… Haan, hamare darmiyan ladai bhi hui. or aksar hoti rahti hai Kabhi kabhi kai din tak baat nahi hoti thi. Lekin sach ye hai ki khamoshi sirf phone me hoti thi…Dil ke andar to har pal ek hi sawal hota tha… “Pata nahi woh kaisi hogi…” Aur aapke dil me bhi yahi sawal hota tha. Phir ek waqt aaya jab baat karna hamari aadat nahi hamari zarurat ban gaya. Aaj agar raat ko sone se pehle ek baar baat na ho to lagta hai jese din adhoora reh gaya ho. Neend bhi jaise ijazat maangti hai… “Pehle usse baat kar lo phir so jana.” Ab to haal ye hai ki khushi ho ya gham… Jeet ho ya thakan… Har ehsaas sabse pehle ek doosre ke saath baantne ka dil karta hai. Aur is note ke aakhir me… Me us phone ka bhi shukriya ada karna chahta hu. Ek aisa phone jo sirf ek device nahi tha… Balki hamare darmiya ek pul tha. Usne hume itni baaton me uljha diya ki aksar mehsoos hi nahi hota tha ki hum do alag jagahon par hain. Lagta tha… Jese hum ek hi kamre me ek hi khamoshi me ek hi muskurahat ke saath ek doosre ke saamne baithe hon. Shayad esi ka naam mohabbat hai… Jab fasle sirf nakshon me reh jaate hai aur dil har raat ek hi jagah milte hain. ❤️🌙</p>
+        <button class="read-more">Poori kahani padho ↓</button><br>
+        <a class="go" href="safar1.html">Yaadon ki diary kholo →</a>
+      </article>
+      <article class="chapter">
+        <div class="dot">3</div>
+        <div class="tag">The Milestone</div>
+        <h3>The Big 'YES' 💍</h3>
+        <p class="story clamp">Log kehte hai ki har love story ki shuruwat tab hoti hai jab ek ladka himmat karke apne dil ki bat kehta hai aur ladki muskura kar “Yes” bol deti hai. Lekin hamari kahani bilkul alag thi… Hamari kahani me himmat tumne dikhayi thi. Sach kahu to us waqt muje samaj hi nahi aa raha tha ki kya karun. Dil tumhari taraf tha lekin dimaag muje rok raha tha. Mene apni zindagi me har us cheez ko khoya tha jise mene dil se chaha tha. Shayad isi liye muje mohabbat se zyada tumhare kho jane ka dar tha. Isliye mene tumhe “No” keh diya. Aaj bhi jab us pal ko yad karta hu to dil bhar aata hai. Lekin uske bad jo huwa usne meri puri zindagi badal di. Tum pehli baar mujse gale lagi or tum royi itna royi ki us waqt mere pas tumhe chup karane ke liye lafz hi nahi the. Aaj sochta hu wo aansu sirf aansu nahi the. Wo tumhari muhabbat thi tumhara yakeen tha tumhara dar tha ki kahin tum muje kho na do. Tumhari aankhon se girta huwa har ek aansu muje bas ek hi bat samja raha tha “Tum meri zindagi me kitni ahmiyat rakhte ho.” Us din muje pehli bar ehsaas huwa ki kisi ki mohabbat kitni sachchi ho sakti hai. Us din muje samajh aaya ki pyaar sirf “I Love You” keh dene ka naam nahi hota kabhi kabhi pyaar chup rehkar bhi sab kuch keh deta hai or tumhari khamoshi aur tumhare aansuon ne muje wo sab bata diya jo shayad lafz kabhi nahi bata paate. Waqt dheere dheere aage badhta gaya. Mera darr dheere dheere khatam hota gaya or meri har “No” dheere dheere ek hamesha ke “Yes” me badal gayi. Phir ek waqt aaya jab hume kisi proposal ki zarurat hi nahi rahi na kisi jawab ki na kisi wade ki q ki hum dono ko andar hi andar pata chal chuka tha ki ab ek dusre ke bina guzara mumkin hi nahi hai aaj jab peeche mudkar dekhta hu to lagta hai agar us din tum itni himmat na karti agar tumne apne dil ki bat na kahi hoti agar tumhare aansu muje meri ahmiyat na samjate to shayad aaj meri zindagi itni khoobsurat kabhi na hoti. Isliye meri nazar me hamari love story ki sabse khoobsurat yaad koi date nahi koi gift nahi… Koi photo nahi… Balki wo pal hai… Jab tumne apni mohabbat se mera har darr hara diya or us din se lekar aaj tak har din me Allah ka shukr ada karta hu ki usne meri zindagi me tum jesi mohabbat bheji. Because our forever didn’t begin with my proposal… It began with your courage… your tears… and your beautiful little “YES.” ❤️</p>
+        <button class="read-more">Poori kahani padho ↓</button><br>
+        <a class="go" href="yes.html">Yaadon wala map dekho →</a>
+      </article>
+      <article class="chapter">
+        <div class="dot">4</div>
+        <div class="tag">The Safe Haven</div>
+        <h3>Sukoon Ke Lamhe 🌌</h3>
+        <p class="story clamp">Kabhi kabhi mohabbat sirf lafzo ki mohtaj nahi hoti. Kuch bate khamoshi se hoti hai jab lafz khatam ho jate hai aur sirf ehsas baki rehte hai. Wo sukoon jab tumhare hone ka ehsas mere aas paas hota hai… Jese sadiyo ki thakan ek pal me mit gayi ho. Tumhari aankho me dekhna aur bina kuch kahe sab kuch samaj jana. Tumhare haath ka wo halka sa touch jo seedha dil par dastak deta hai. Ek ajeeb si kashish hai tumhare qareeb hone me jaise puri duniya ki bheed me sirf ek yahi aisi jagah hai jahan me puri tarah mehfooz hu. Jab tum paas hoti ho to waqt jese theher sa jata hai aur dil yahi chahta hai ki ye lamha kabhi khatam na ho. Hamari ye khamosh si nazdeekiya ye bina kahe ek doosre ki dhadkano ko mehsoos karna… yahi meri zindagi ka sabse keemti sukoon hai. Jab meri bahe tumhare liye ek ghar ban jati hai aur tumhari saanse mera karar tab mehsoos hota hai ki sukoon yahi hai bas yahi hai. ❤️</p>
+        <button class="read-more">Poori kahani padho ↓</button>
+      </article>
+    </div>
+  </section>
 
-        // ==========================
-        // WEBSITE SETTINGS
-        // ==========================
-        const WEBSITE_NAME = "Piyari si Gudiya";
-        const MAIN_FONT = "Plus Jakarta Sans";
-        const TEXT_COLOR = "#ffffff";
+  <!-- GALLERY -->
+  <section class="reveal">
+    <div class="sec-label">Our Memories</div>
+    <h2>Love in <em>Frames</em></h2>
+    <div class="rule"><span>📸</span></div>
+    <div class="grid" id="gallery-main"></div>
+  </section>
 
-        // ==========================
-        // INTRO SCREEN (SCENE 1)
-        // ==========================
-        const INTRO_BACKGROUND = "Photo01.png";
-        const INTRO_TEXT = `Aaie ji malkin tumhara suwagat hai ji,\nLove you Bubuuuu`;
-        const INTRO_TEXT_COLOR = "#FFD700";
-        const INTRO_FONT = "Georgia";
-        const INTRO_FONT_SIZE_MOBILE = "2rem";
-        const INTRO_FONT_SIZE_DESKTOP = "6rem";
-        const INTRO_FADE_IN = 2;
-        const INTRO_STAY = 3;
-        const INTRO_FADE_OUT = 1;
-        const INTRO_SCREEN_FADE = 1;
+  <section class="reveal">
+    <div class="sec-label">Aur Bhi Hain</div>
+    <h2>Aur <em>Yaadein</em></h2>
+    <div class="rule"><span>💛</span></div>
+    <p class="sub">Ungli se side me ghumao, har photo ek kahani hai.</p>
+    <div class="strip" id="gallery-more"></div>
+  </section>
 
-        // ==========================
-        // LOVE COUNTER
-        // ==========================
-        const LOVE_NAME_1 = "Meri";
-        const LOVE_NAME_2 = "Gudiya";
-        const COUNTER_TITLE = "Meri Gudiya Tme Ek Bat Kabhi Nahi Pata Chalegi Or Me Bhi Nahi Bataunga";
-        const LOVE_START_DATE = "2023-08-01";
-        const LOVE_NAME_COLOR = "#c084fc"; // Updated to Lilac
-        const LOVE_NAME_FONT = "Playfair Display";
-        const LOVE_NAME_SIZE = "3.5rem";
+  <!-- SCRATCH -->
+  <section class="reveal" id="scratch">
+    <div class="sec-label">Surprise Surprise</div>
+    <h2>Your Lucky <em>Scratch Cards</em> ✨</h2>
+    <div class="rule"><span>🎁</span></div>
+    <p class="sub">Har 2 din mein ek naya surprise unlock hoga! Card par tap karo aur apni pyaari ungli se scratch karo 👆</p>
+    <div class="scratch-grid" id="scratch-grid"></div>
+  </section>
 
-        const LABEL_YEAR = "Years";
-        const LABEL_MONTH = "Months";
-        const LABEL_DAY = "Days";
-        const LABEL_HOUR = "Hours";
-        const LABEL_MINUTE = "Minutes";
-        const LABEL_SECOND = "Seconds";
+  <!-- SURPRISES -->
+  <section class="reveal">
+    <div class="sec-label">Meri Gudiya Ke Liye</div>
+    <h2>Sab <em>Surprises</em></h2>
+    <div class="rule"><span>🎀</span></div>
+    <div class="surprises">
+      <a class="surprise" href="game.html"><span class="ico">🎮</span><b>Games</b><small>Puzzle, quiz, letters aur bhi bahut kuch</small></a>
+      <a class="surprise" href="#scratch"><span class="ico">🎁</span><b>Scratch Cards</b><small>Har 2 din me ek naya surprise</small></a>
+      <a class="surprise" href="yes.html"><span class="ico">🗺️</span><b>Memories Map</b><small>Jahan-jahan hum ghoome, wahan dil laga hai</small></a>
+      <a class="surprise" href="safar.html"><span class="ico">💬</span><b>Hamara Safar</b><small>Hamari baaton ki kahani, numbers me</small></a>
+      <a class="surprise" href="safar1.html"><span class="ico">📖</span><b>Yaadon Ki Diary</b><small>Magazine jaisi hamari poori kahani</small></a>
+      <a class="surprise" href="#top"><span class="ico">🌙</span><b>Wapas Upar</b><small>Phir se shuru se dekho</small></a>
+    </div>
+  </section>
 
-        // ==========================
-        // VIDEO MODAL LOGIC 
-        // ==========================
-        const videoModal = document.getElementById('video-modal');
-        const frontVideo = document.getElementById('front-video-player');
+  <footer>
+    <div class="quote">✧ "Not perfect, but perfect for each other." ✧</div>
+    <p>SINCE AUGUST 2023 · HAR SAAL TUMHARE SAATH</p>
+  </footer>
+</main>
 
-        function openVideoModal() {
-            videoModal.classList.remove('hidden');
-            videoModal.classList.add('flex');
-            
-            setTimeout(() => {
-                videoModal.classList.remove('opacity-0');
-                frontVideo.play();
-            }, 50);
-        }
+<!-- STICKY BOTTOM BAR -->
+<nav class="bottom-bar">
+  <a href="#top"><span class="ico">🏠</span>Home</a>
+  <a href="game.html"><span class="ico">🎮</span>Games</a>
+  <a href="#scratch"><span class="ico">🎁</span>Scratch</a>
+  <a href="yes.html"><span class="ico">🗺️</span>Map</a>
+  <a href="safar.html"><span class="ico">💬</span>Safar</a>
+</nav>
 
-        function closeVideoModal() {
-            frontVideo.pause(); 
-            videoModal.classList.add('opacity-0');
-            setTimeout(() => {
-                videoModal.classList.add('hidden');
-                videoModal.classList.remove('flex');
-            }, 500); 
-        }
+<!-- LIGHTBOX -->
+<div class="overlay" id="lightbox">
+  <div class="sheet">
+    <img class="full" id="lightbox-img" alt="Hamari yaad">
+    <br><button class="btn ghost close-x" data-close="lightbox">Band Karo ✕</button>
+  </div>
+</div>
 
-        // ==========================
-        // SCENE 1: The Teaser Entrance
-        // ==========================
-        window.addEventListener('load', () => {
-            document.getElementById("intro-teaser").style.backgroundImage = `url('${INTRO_BACKGROUND}')`;
-            document.getElementById("intro-text").innerHTML = INTRO_TEXT.replace(/\n/g, "<br>");
-            document.getElementById("intro-text").style.fontSize = window.innerWidth >= 768 ? INTRO_FONT_SIZE_DESKTOP : INTRO_FONT_SIZE_MOBILE;
-            document.getElementById("intro-text").style.color = INTRO_TEXT_COLOR;
-            document.getElementById("intro-text").style.fontFamily = INTRO_FONT;
+<!-- SCRATCH OVERLAY -->
+<div class="overlay" id="scratch-overlay">
+  <div class="sheet">
+    <h2 style="font-size:27px">Apni pyaari ungli se <em>scratch karo!</em> 👆</h2>
+    <div id="scratch-wrap">
+      <div id="surprise-text">Surprise Here</div>
+      <canvas id="scratch-canvas"></canvas>
+    </div>
+    <a class="btn" id="wa-btn" href="#" target="_blank" rel="noopener">Ab apne chanda ko bhejo 💚</a>
+    <br><button class="btn ghost close-x" data-close="scratch-overlay">Band Karo ✕</button>
+  </div>
+</div>
 
-            const tl = gsap.timeline();
-            tl.to("#intro-text", { opacity: 1, scale: 1.05, duration: INTRO_FADE_IN, ease: "power2.out" })
-              .to({}, { duration: INTRO_STAY })
-              .to("#intro-text", { opacity: 0, scale: 1.1, duration: INTRO_FADE_OUT })
-              .to("#intro-teaser", { 
-                  opacity: 0, 
-                  duration: INTRO_SCREEN_FADE, 
-                  onComplete: () => {
-                      document.getElementById('intro-teaser').style.display = 'none';
-                      document.getElementById('main-content').classList.remove('hidden');
-                      document.getElementById('main-content').classList.add('flex');
-                      gsap.to("#main-content", { opacity: 1, duration: 1.5 });
-                  }
-              }, "-=0.5");
-        });
+<div class="toast" id="toast"></div>
 
-        // ==========================
-        // SCENE 2: The Heartbeat
-        // ==========================
-        const START_DATE = new Date(2023, 7, 1, 16, 0, 0); // 1 August 2023
-        
-        function updateLiveCounter() {
-            const now = new Date();
-            let years = now.getFullYear() - START_DATE.getFullYear();
-            let months = now.getMonth() - START_DATE.getMonth();
-            let days = now.getDate() - START_DATE.getDate();
-            let hours = now.getHours() - START_DATE.getHours();
-            let minutes = now.getMinutes() - START_DATE.getMinutes();
-            let seconds = now.getSeconds() - START_DATE.getSeconds();
+<script>
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
 
-            if (seconds < 0) { seconds += 60; minutes--; }
-            if (minutes < 0) { minutes += 60; hours--; }
-            if (hours < 0) { hours += 24; days--; }
-            if (days < 0) {
-                const previousMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-                days += previousMonth;
-                months--;
-            }
-            if (months < 0) { months += 12; years--; }
+/* ---------- Toast (alert ki jagah pyaara popup) ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 3200);
+}
 
-            document.getElementById("l-years").innerText = String(years).padStart(2, "0");
-            document.getElementById("l-months").innerText = String(months).padStart(2, "0");
-            document.getElementById("l-days").innerText = String(days).padStart(2, "0");
-            document.getElementById("l-hours").innerText = String(hours).padStart(2, "0");
-            document.getElementById("l-minutes").innerText = String(minutes).padStart(2, "0");
-            document.getElementById("l-seconds").innerText = String(seconds).padStart(2, "0");
-        }
-        
-        setInterval(updateLiveCounter, 1000);
-        updateLiveCounter();
+/* ---------- Taare ---------- */
+(function(){
+  const c = $('stars'), x = c.getContext('2d'); let stars = [];
+  function size(){
+    c.width = innerWidth; c.height = innerHeight;
+    stars = Array.from({length: Math.min(190, innerWidth/3)}, () => ({
+      x: Math.random()*c.width, y: Math.random()*c.height,
+      r: Math.random()*1.5+.4, p: Math.random()*Math.PI*2, s: .008+Math.random()*.02
+    }));
+  }
+  size(); addEventListener('resize', size);
+  (function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    for(const s of stars){
+      s.p += s.s;
+      x.globalAlpha = .35 + Math.abs(Math.sin(s.p))*.65;
+      x.fillStyle = '#f6e2ac';
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1; requestAnimationFrame(draw);
+  })();
+})();
 
-        document.getElementById("love-heading").innerHTML = `${LOVE_NAME_1} <span class="animate-pulse inline-block text-[#5b21b6]">❤️</span> ${LOVE_NAME_2}`;
-        document.getElementById("love-heading").style.color = LOVE_NAME_COLOR;
-        document.getElementById("love-heading").style.fontFamily = LOVE_NAME_FONT;
-        document.getElementById("love-heading").style.fontSize = LOVE_NAME_SIZE;
-        document.getElementById("counter-title").innerText = COUNTER_TITLE;
-        document.getElementById("label-year").innerText = LABEL_YEAR;
-        document.getElementById("label-month").innerText = LABEL_MONTH;
-        document.getElementById("label-day").innerText = LABEL_DAY;
-        document.getElementById("label-hour").innerText = LABEL_HOUR;
-        document.getElementById("label-minute").innerText = LABEL_MINUTE;
-        document.getElementById("label-second").innerText = LABEL_SECOND;
+/* ---------- Scroll par sections dikhao ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-        // 3D Tilt on Main Card
-        const tiltCard = document.getElementById('tilt-card');
-        window.addEventListener('mousemove', (e) => {
-            if(window.innerWidth < 768) return; 
-            const x = (window.innerWidth / 2 - e.pageX) / 25;
-            const y = (window.innerHeight / 2 - e.pageY) / 25;
-            tiltCard.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
-        });
-        
-        window.addEventListener('mouseleave', () => {
-            tiltCard.style.transform = `rotateY(0deg) rotateX(0deg)`;
-        });
+/* ---------- Together Since counter ---------- */
+const START = new Date(2023, 7, 1, 16, 0, 0); /* 1 Aug 2023, 4:00 PM */
+function tickCounter(){
+  const now = new Date();
+  let y = now.getFullYear() - START.getFullYear();
+  let m = now.getMonth() - START.getMonth();
+  let d = now.getDate() - START.getDate();
+  if(d < 0){ m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if(m < 0){ y--; m += 12; }
+  let diff = Math.floor((now - START) / 1000);
+  const totalDays = Math.floor(diff / 86400);
+  const h = Math.floor(diff % 86400 / 3600), mi = Math.floor(diff % 3600 / 60), se = diff % 60;
+  $('c-years').textContent = y;
+  $('c-months').textContent = pad(m); $('c-days').textContent = pad(d);
+  $('c-hours').textContent = pad(h); $('c-minutes').textContent = pad(mi); $('c-seconds').textContent = pad(se);
+  $('c-total').textContent = totalDays.toLocaleString('en-IN');
+}
+tickCounter(); setInterval(tickCounter, 1000);
 
-        // ==========================
-        // SCENE 4: The Flashback Animations
-        // ==========================
-        setTimeout(() => {
-            gsap.utils.toArray('.timeline-item').forEach((item, i) => {
-                gsap.to(item, {
-                    scrollTrigger: {
-                        trigger: item,
-                        start: "top 85%",
-                        toggleActions: "play none none reverse"
-                    },
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.8,
-                    ease: "power2.out",
-                    delay: i * 0.1
-                });
-            });
-        }, 3500);
+/* ---------- New Year countdown + fireworks ---------- */
+const NY = new Date(2027, 0, 1, 0, 0, 0);
+let fireworksDone = false;
+function tickNY(){
+  const diff = NY - new Date();
+  if(diff <= 0){
+    $('ny-days').textContent = '0'; $('ny-hours').textContent = '00';
+    $('ny-minutes').textContent = '00'; $('ny-seconds').textContent = '00';
+    $('ny-msg').textContent = '🎉 Happy New Year meri jaan! Ek saal aur tumhare saath shuru!';
+    if(!fireworksDone){ fireworksDone = true; startFireworks(12000); }
+    return;
+  }
+  const s = Math.floor(diff/1000);
+  $('ny-days').textContent = Math.floor(s/86400);
+  $('ny-hours').textContent = pad(Math.floor(s%86400/3600));
+  $('ny-minutes').textContent = pad(Math.floor(s%3600/60));
+  $('ny-seconds').textContent = pad(s%60);
+}
+tickNY(); setInterval(tickNY, 1000);
 
-        // ==========================
-        // MAGIC TOUCH HEART EFFECT
-        // ==========================
-        document.addEventListener('click', function(e) { createHeart(e.clientX, e.clientY); });
-        document.addEventListener('touchstart', function(e) { createHeart(e.touches[0].clientX, e.touches[0].clientY); });
+function startFireworks(ms){
+  const c = $('fireworks'), x = c.getContext('2d');
+  c.width = innerWidth; c.height = innerHeight; c.style.display = 'block';
+  const colors = ['#e8c476','#f6e2ac','#ff8fb3','#a5b4fc','#ffffff'];
+  let parts = [], end = Date.now() + ms;
+  (function frame(){
+    x.clearRect(0,0,c.width,c.height);
+    if(Date.now() < end && Math.random() < .25){
+      const cx = Math.random()*c.width, cy = Math.random()*c.height*.55 + 40;
+      const col = colors[Math.floor(Math.random()*colors.length)];
+      for(let i=0;i<46;i++){
+        const a = Math.random()*Math.PI*2, v = 1.5 + Math.random()*3.6;
+        parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col});
+      }
+    }
+    parts = parts.filter(p => p.life > 0);
+    for(const p of parts){
+      p.x += p.vx; p.y += p.vy; p.vy += .035; p.life -= .012;
+      x.globalAlpha = Math.max(p.life,0); x.fillStyle = p.col;
+      x.beginPath(); x.arc(p.x,p.y,2.2,0,7); x.fill();
+    }
+    x.globalAlpha = 1;
+    if(Date.now() < end || parts.length) requestAnimationFrame(frame);
+    else c.style.display = 'none';
+  })();
+}
 
-        function createHeart(x, y) {
-            const heart = document.createElement('div');
-            heart.className = 'magic-heart';
-            heart.innerHTML = '✨'; /* Updated to magical stars for new theme */
-            heart.style.left = x + 'px';
-            heart.style.top = y + 'px';
-            document.body.appendChild(heart);
-            setTimeout(() => { heart.remove(); }, 1000);
-        }
+/* ---------- Funny: Love Meter ---------- */
+const meterLines = [
+  'Meter bol raha hai: limit khatam, pyaar nahi! 💘',
+  'Scientists pareshan hain, itna pyaar naapa hi nahi ja sakta 😂',
+  '100% to bas shuruaat thi jaan 🤭',
+  'Meter phir toot gaya… tumhari muskurahat ki galti hai!',
+  'Warning: pyaar overflow ho raha hai, dil sambhalo 💛'
+];
+$('meter-btn').addEventListener('click', () => {
+  const target = 1000 + Math.floor(Math.random()*9000);
+  $('meter-fill').style.width = '100%';
+  const num = $('meter-num'); let cur = 0;
+  const step = Math.max(1, Math.floor(target/55));
+  const iv = setInterval(() => {
+    cur += step;
+    if(cur >= target){ cur = target; clearInterval(iv);
+      $('meter-line').textContent = meterLines[Math.floor(Math.random()*meterLines.length)];
+      hearts(innerWidth/2, innerHeight*0.6, 14);
+    }
+    num.textContent = cur.toLocaleString('en-IN') + '%';
+  }, 28);
+});
 
-        // ==========================
-        // YES/NO BUTTON LOGIC
-        // ==========================
-        const btnNo = document.getElementById('btn-no');
-        function bhagoButton() {
-            btnNo.style.position = 'fixed';
-            const maxX = window.innerWidth - btnNo.offsetWidth - 20;
-            const maxY = window.innerHeight - btnNo.offsetHeight - 20;
-            const randomX = Math.floor(Math.random() * maxX);
-            const randomY = Math.floor(Math.random() * maxY);
-            const randomRotation = Math.floor(Math.random() * 40) - 20;
+/* ---------- Funny: Aaj ki wajah ---------- */
+const wajah = [
+  'Tumhari muskurahat, mere sabse bure din ki dawa hai 💊💛',
+  'Tum gussa bhi hoti ho to cute lagti ho, ye koi baat hui? 😤💕',
+  'Tumhari awaaz sun kar din ki saari thakan utar jati hai 🌙',
+  'Tum saath ho to aam si chai bhi khaas lagti hai ☕✨',
+  'Tumhari hansi meri sabse pasandeeda dhun hai 🎵',
+  'Tumne meri zindagi ko kahani bana diya, wo bhi best wali 📖💛',
+  'Tum naraz ho jao to manane me bhi maza aata hai 🤭',
+  'Tum ho, isliye har subah uthne ki ek wajah hai ☀️',
+  'Tumhari ek jhalak, aur poora din roshan ✨',
+  'Sach kahu? Wajah to bas tum ho. Baaki sab bahane hain 💛'
+];
+let lastWajah = -1;
+$('wajah-btn').addEventListener('click', () => {
+  let i; do { i = Math.floor(Math.random()*wajah.length); } while(i === lastWajah);
+  lastWajah = i; $('wajah-line').textContent = wajah[i];
+});
 
-            btnNo.style.left = randomX + 'px';
-            btnNo.style.top = randomY + 'px';
-            btnNo.style.transform = 'rotate(' + randomRotation + 'deg) scale(1.1)';
-        }
-        btnNo.addEventListener('mouseenter', bhagoButton);
-        btnNo.addEventListener('click', bhagoButton);
+/* ---------- Funny: Gussa ho? ---------- */
+const manao = [
+  ['🥺','Sorry jaan… kaan pakad liye, ab to maan jao?'],
+  ['🙏','Galti meri thi, saza bhi mujhe do — par baat to karo!'],
+  ['🍫','Chocolate pakki! Ab ek chhoti si smile de do?'],
+  ['🐶','Dekho ye masoom si shakal… is par bhi gussa rahogi?'],
+  ['💛','Tum gussa hoti ho to dil ghabra jata hai, maan jao na…'],
+  ['😍','Bas! Ab muskura di na? Mujhe pata tha, tum zyada der gussa reh hi nahi sakti!']
+];
+let gussaStep = 0;
+$('gussa-btn').addEventListener('click', () => {
+  const [emo, line] = manao[Math.min(gussaStep, manao.length-1)];
+  $('gussa-emoji').textContent = emo;
+  $('gussa-line').textContent = line;
+  gussaStep++;
+  if(gussaStep >= manao.length){
+    $('gussa-btn').textContent = 'Maan Gayi! 💛';
+    hearts(innerWidth/2, innerHeight*0.55, 18);
+    gussaStep = 0;
+    setTimeout(()=>{ $('gussa-btn').textContent = 'Manao Mujhe 🥺'; }, 2600);
+  }
+});
 
-        // ==========================
-        // HAPPY BIRTHDAY BUTTON PASSWORD LOGIC 
-        // ==========================
-        function checkBirthdayPassword() {
-            let pass = prompt("Warning! Changa ka piyar badhta jaa raha hai kahi blast na ho jaye");
-            if (pass === "Kuchupuchu") {
-                window.location.href = "game.html";
-            } else if (pass !== null) {
-                alert("Malkin ye kya kar rahe ho ase to moment miss kar doge gande bache jara sa bhi dhiyan nahi rakhate ho chalo ab pass dalo Kuchupuchu");
-            }
-        }
-        
-        // ==========================
-        // NEW BUTTON PASSWORD LOGIC 
-        // ==========================
-        function checkNewPassword() {
-            let pass = prompt("Bahut sara piyar bhar bhar ke");
-            if (pass === "Gande") {
-                openScratchGame();
-            } else if (pass !== null) {
-                alert("Jao Chanda se puch kar aao");
-            }
-        }
+/* ---------- Funny: bhaagne wala No ---------- */
+const noLines = [
+  'Pakka? Soch lo phir se 🤭','No button bhi sharma raha hai!',
+  'Arre, ye button to bhaag raha hai 😂','Itni aasani se nahi chhodunga!',
+  'Yes wala button bada ho raha hai, dikh raha hai na? 💛',
+  'Koshish achhi thi, par dil Yes hi bolega!',
+  'No dabana mana hai, ye website ka rule hai 😄'
+];
+let noTries = 0, yesScale = 1;
+const btnNo = $('btn-no'), btnYes = $('btn-yes');
+function runAway(e){
+  if(e) e.preventDefault();
+  noTries++;
+  $('no-line').textContent = noLines[Math.min(noTries-1, noLines.length-1)];
+  yesScale = Math.min(yesScale + .16, 2.1);
+  btnYes.style.transform = 'scale(' + yesScale + ')';
+  const w = btnNo.offsetWidth, h = btnNo.offsetHeight;
+  const x = Math.random() * Math.max(innerWidth - w - 24, 40) + 12;
+  const y = Math.random() * Math.max(innerHeight - h - 140, 60) + 30;
+  btnNo.style.position = 'fixed'; btnNo.style.left = x + 'px'; btnNo.style.top = y + 'px';
+  btnNo.style.zIndex = 65;
+  if(noTries >= 7) btnNo.textContent = 'Theek hai, Yes hi sahi 🙈';
+}
+btnNo.addEventListener('pointerdown', runAway);
+btnNo.addEventListener('click', runAway);
+btnYes.addEventListener('click', () => {
+  btnNo.style.display = 'none';
+  $('no-line').textContent = 'Bas, tay ho gaya! Ek saal aur, aur phir uske baad bhi 💛🎉';
+  hearts(innerWidth/2, innerHeight*0.5, 30);
+  startFireworks(5000);
+  toast('Yes mil gaya! 🎉💛');
+});
 
-        // ==========================================
-        // --- SCRATCH CARD & WHATSAPP LOGIC ---
-        // ==========================================
-        const surprises = [
+/* ---------- Kahani: poori padho ---------- */
+document.querySelectorAll('.read-more').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = btn.parentElement.querySelector('.story');
+    const open = p.classList.toggle('clamp');
+    btn.textContent = open ? 'Poori kahani padho ↓' : 'Chhota karo ↑';
+  });
+});
+
+/* ---------- Gallery ---------- */
+const BASE = 'https://newmaha.github.io/Our-Love/';
+const captions = ['Ek pyaara lamha','Tum aur main','Sukoon','Muskurahat','Yaadein','Meri jaan'];
+function addPhotos(elId, names, caps){
+  const el = $(elId);
+  names.forEach((n,i) => {
+    const fig = document.createElement('figure');
+    fig.innerHTML = '<img loading="lazy" src="' + BASE + n + '" alt="Hamari yaad ' + (i+1) + '">' +
+      '<figcaption>' + (caps[i % caps.length]) + '</figcaption>';
+    fig.querySelector('img').addEventListener('click', () => {
+      $('lightbox-img').src = BASE + n;
+      $('lightbox').classList.add('open');
+    });
+    el.appendChild(fig);
+  });
+}
+addPhotos('gallery-main',
+  ['photo02.png','photo03.png','photo04.png','photo05.png','photo06.png','photo07.png'], captions);
+addPhotos('gallery-more',
+  ['photo08.png','photo10.png','photo11.png','photo12.png','photo13.png','photo14.png','photo15.png','photo16.png','photo17.png'],
+  ['Aur ek yaad','Wo din','Hansi wala pal','Saath saath','Dil ke paas','Khubsoorat','Yaadgar','Pyaara sa pal','Hamesha ke liye']);
+
+/* ---------- Scratch Cards (asal surprises, 2-din lock) ---------- */
+const surprises = [
             "🍕 Zomato par tumhari pasand ka order, On Me!",
             "🛍️ Lo pakdo ₹500 aur kar lo shopping! (Bas isse zyada ka bill mat faadna babu 😝)",
             "🏍️ Aaj ki Long Drive! Bike par baitho aur chalte hai highway par thandi hawa aur dhaba wali chai peene uncle ji ke pass! ☕",
             "🎵 Aapki farmaish, humari aawaz! Jo song bologi, aaj main tumhe pura ga kar sunaunga (Beshak thoda besura ho 😆🎤)",
             "🎨 Video Call & Art! Tum video call karna aur jo cute si drawing bologi, main live bana kar dikhaunga! 🖌️✨"
         ];
+let currentSurprise = '';
+(function buildScratch(){
+  let startStr = localStorage.getItem('scratchStartDate');
+  let start;
+  if(!startStr){
+    start = new Date(); start.setHours(0,0,0,0);
+    localStorage.setItem('scratchStartDate', start.toISOString());
+  } else start = new Date(startStr);
+  const diffDays = Math.floor(Math.abs(new Date() - start) / 86400000);
+  const grid = $('scratch-grid');
+  surprises.forEach((s, i) => {
+    const unlockDay = i * 2;
+    const card = document.createElement('div');
+    if(diffDays >= unlockDay){
+      card.className = 'scratch-card';
+      card.innerHTML = '🎁 Card ' + (i+1) + '<small>Tap karo, surprise khulega!</small>';
+      card.addEventListener('click', () => openScratch(s));
+    } else {
+      const left = unlockDay - diffDays;
+      card.className = 'scratch-card locked';
+      card.innerHTML = '🔒 Card ' + (i+1) + '<small>' + left + ' din baad khulega</small>';
+      card.addEventListener('click', () =>
+        toast('Thoda sabar karo jaan! Ye card ' + left + ' din baad khulega ⏳'));
+    }
+    grid.appendChild(card);
+  });
+})();
 
-        let currentSurpriseText = "";
-        let scratchCount = 0;
-        let isDrawing = false;
+function openScratch(text){
+  currentSurprise = text;
+  $('surprise-text').textContent = text;
+  $('wa-btn').style.display = 'none';
+  $('scratch-overlay').classList.add('open');
+  requestAnimationFrame(setupScratchCanvas);
+}
+function setupScratchCanvas(){
+  const wrap = $('scratch-wrap'), c = $('scratch-canvas'), x = c.getContext('2d');
+  c.width = wrap.clientWidth; c.height = wrap.clientHeight;
+  const g = x.createLinearGradient(0,0,c.width,c.height);
+  g.addColorStop(0,'#c9a24d'); g.addColorStop(.5,'#f6e2ac'); g.addColorStop(1,'#b98a2f');
+  x.fillStyle = g; x.fillRect(0,0,c.width,c.height);
+  x.fillStyle = '#5a430f'; x.font = '800 20px "Plus Jakarta Sans", sans-serif';
+  x.textAlign = 'center';
+  x.fillText('✨ Scratch Karo ✨', c.width/2, c.height/2 - 6);
+  x.font = '600 13px "Plus Jakarta Sans", sans-serif';
+  x.fillText('ungli ghumao, surprise milega', c.width/2, c.height/2 + 22);
+  let down = false, revealed = false;
+  function scratch(e){
+    const r = c.getBoundingClientRect();
+    const px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const py = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    x.globalCompositeOperation = 'destination-out';
+    x.beginPath(); x.arc(px, py, 30, 0, 7); x.fill();
+    if(!revealed) checkReveal();
+  }
+  function checkReveal(){
+    try{
+      const data = x.getImageData(0,0,c.width,c.height).data;
+      let clear = 0, total = 0;
+      for(let i=3;i<data.length;i+=160){ total++; if(data[i] === 0) clear++; }
+      if(clear/total > .42){
+        revealed = true;
+        x.clearRect(0,0,c.width,c.height);
+        const msg = 'OMG! 😍 Maine apna Scratch Card open kiya aur mujhe mila hai:\n\n*👉 ' +
+          currentSurprise + '*\n\nChalo ab jaldi se mera gift mujhe do! 💖';
+        $('wa-btn').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+        $('wa-btn').style.display = 'inline-block';
+        hearts(innerWidth/2, innerHeight*0.45, 20);
+      }
+    }catch(err){ /* canvas check na ho to bhi scratch chalta rahega */ }
+  }
+  c.onpointerdown = e => { down = true; scratch(e); };
+  c.onpointermove = e => { if(down) scratch(e); };
+  c.onpointerup = c.onpointerleave = () => { down = false; };
+}
 
-        function openScratchGame() {
-            document.getElementById('scratch-game-area').style.display = 'block';
-            renderCards();
-        }
+/* ---------- Overlays band karo ---------- */
+document.querySelectorAll('[data-close]').forEach(b =>
+  b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+document.querySelectorAll('.overlay').forEach(o =>
+  o.addEventListener('click', e => { if(e.target === o) o.classList.remove('open'); }));
 
-        function renderCards() {
-            const grid = document.getElementById('cards-grid');
-            grid.innerHTML = '';
-            let startDateStr = localStorage.getItem('scratchStartDate');
-            let startDate;
-            
-            if (!startDateStr) {
-                startDate = new Date();
-                startDate.setHours(0,0,0,0);
-                localStorage.setItem('scratchStartDate', startDate.toISOString());
-            } else {
-                startDate = new Date(startDateStr);
-            }
+/* ---------- Music ---------- */
+const music = $('bg-music'), musicBtn = $('music-btn');
+musicBtn.addEventListener('click', () => {
+  if(music.paused){
+    music.play().then(() => {
+      musicBtn.textContent = '🎶'; musicBtn.classList.add('playing');
+      toast('Gaana chal gaya 🎵');
+    }).catch(() => toast('Gaana abhi nahi chala, phir try karo'));
+  } else {
+    music.pause(); musicBtn.textContent = '🎵'; musicBtn.classList.remove('playing');
+  }
+});
 
-            let today = new Date();
-            today.setHours(0,0,0,0);
-            let diffTime = Math.abs(today - startDate);
-            let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
-
-            for (let i = 0; i < 5; i++) {
-                let cardDiv = document.createElement('div');
-                cardDiv.classList.add('scratch-card-box');
-                let unlockDay = i * 2; 
-
-                if (diffDays >= unlockDay) {
-                    cardDiv.innerHTML = `🎁<br>Card ${i + 1}<br><span style="font-size:12px; font-weight:normal;">Tap to open</span>`;
-                    cardDiv.onclick = () => openScratchModal(surprises[i]);
-                } else {
-                    let daysLeft = unlockDay - diffDays;
-                    cardDiv.classList.add('locked');
-                    cardDiv.innerHTML = `🔒<br>Card ${i + 1}<br><span style="font-size:10px; font-weight:normal;">Opens in ${daysLeft} days</span>`;
-                    cardDiv.onclick = () => alert(`Thoda sabar karo jaan! Ye card ${daysLeft} din baad open hoga. ⏳`);
-                }
-                grid.appendChild(cardDiv);
-            }
-        }
-
-        function openScratchModal(surpriseText) {
-            currentSurpriseText = surpriseText;
-            document.getElementById('scratch-modal').style.display = 'flex';
-            document.getElementById('surprise-text').innerText = surpriseText;
-            document.getElementById('whatsapp-btn').style.display = 'none'; 
-            initCanvas();
-        }
-
-        function closeScratchModal() {
-            document.getElementById('scratch-modal').style.display = 'none';
-        }
-
-        function initCanvas() {
-            const canvas = document.getElementById('scratch-canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = 280;
-            canvas.height = 280;
-            scratchCount = 0;
-
-            ctx.fillStyle = '#95a5a6';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#ecf0f1';
-            ctx.font = '24px Plus Jakarta Sans';
-            ctx.textAlign = 'center';
-            ctx.fillText('Scratch Here 🪙', canvas.width / 2, canvas.height / 2);
-
-            ctx.lineJoin = 'round';
-            ctx.lineCap = 'round';
-            ctx.lineWidth = 35; 
-            ctx.globalCompositeOperation = 'destination-out'; 
-
-            canvas.onmousedown = (e) => { isDrawing = true; scratch(e); };
-            canvas.onmousemove = (e) => { if(isDrawing) scratch(e); };
-            canvas.onmouseup = () => isDrawing = false;
-            
-            canvas.ontouchstart = (e) => { isDrawing = true; scratch(e); };
-            canvas.ontouchmove = (e) => { if(isDrawing) { e.preventDefault(); scratch(e); } };
-            canvas.ontouchend = () => isDrawing = false;
-        }
-
-        function scratch(e) {
-            const canvas = document.getElementById('scratch-canvas');
-            const ctx = canvas.getContext('2d');
-            const rect = canvas.getBoundingClientRect();
-            
-            let x, y;
-            if(e.touches) {
-                x = e.touches[0].clientX - rect.left;
-                y = e.touches[0].clientY - rect.top;
-            } else {
-                x = e.clientX - rect.left;
-                y = e.clientY - rect.top;
-            }
-
-            ctx.lineTo(x, y);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(x, y);
-
-            scratchCount++;
-            
-            if (scratchCount > 80) {
-                canvas.style.opacity = '0'; 
-                document.getElementById('whatsapp-btn').style.display = 'block'; 
-                setTimeout(() => {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    canvas.style.opacity = '1';
-                }, 300);
-            }
-        }
-
-        function sendToBabu() { 
-            let message = `OMG! 😍 Maine apna Scratch Card open kiya aur mujhe mila hai:\n\n*👉 ${currentSurpriseText}*\n\nChalo ab jaldi se mera gift mujhe do! 💖`;
-            let whatsappURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
-            window.location.href = whatsappURL;
-        }
-
-        // ==========================
-        // HIDDEN SECRET PAGE LOGIC 
-        // ==========================
-        function openHiddenSafar() {
-            let pass = prompt("Ye ek khufiya raasta hai! Safar-e-Mohabbat par aage badhne ke liye password batao:");
-            if (pass === "Toseef") {
-                window.location.href = "safar.html";
-            } else if (pass !== null) {
-                alert("Galat password! Ye raaz sirf Chanda ki malkin hi jaan sakti hai. 😉");
-            }
-        }
-
-        function openHiddenSafar2() {
-            let pass = prompt("Aage badhne se pahle surprise gift do fir aage badhne ke liye password batao:");
-            if (pass === "Zuha") {
-                window.location.href = "safar1.html"; 
-            } else if (pass !== null) {
-                alert("Galat password! Ye raaz sirf Chanda ki malkin hi jaan sakti hai. 😉");
-            }
-        }
-        
-        // Milestone 3 ka khufiya rasta
-        function openHiddenSafar3() {
-            let pass = prompt("Teesra khufiya raasta! Password batao:");
-            if (pass === "Zuha") {
-                window.location.href = "safar2.html"; 
-            } else if (pass !== null) {
-                alert("Galat password! Ye raaz sirf Chanda ki malkin hi jaan sakti hai. 😉");
-            }
-        }
-    </script>
+/* ---------- Tap par dil / chamak ---------- */
+function hearts(x, y, n){
+  const icons = ['💛','✨','💖','⭐'];
+  for(let i=0;i<n;i++){
+    const s = document.createElement('div');
+    s.className = 'heart-pop';
+    s.textContent = icons[Math.floor(Math.random()*icons.length)];
+    s.style.left = (x + (Math.random()*160-80)) + 'px';
+    s.style.top = (y + (Math.random()*60-30)) + 'px';
+    s.style.fontSize = (15 + Math.random()*16) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1550);
+  }
+}
+document.addEventListener('pointerdown', e => {
+  if(e.target.closest('button, a, .scratch-card, img, canvas')) return;
+  hearts(e.clientX, e.clientY, 4);
+});
+</script>
 </body>
 </html>
