@@ -81,7 +81,7 @@
             60% {transform: translateY(-7px);}
         }
 
-        /* --- MODALS (Password & Video) --- */
+        /* --- VIDEO MODAL --- */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -169,20 +169,7 @@
 
     <!-- The Map Container -->
     <div id="map"></div>
-
-    <!-- 1. PASSWORD MODAL -->
-    <div class="modal-overlay" id="passwordModal">
-        <div class="modal-box" style="position: relative;">
-            <button class="close-btn" onclick="closeModals()">×</button>
-            <h2 id="modalTitle">Memory Found!</h2>
-            <p>Enter the secret code to watch this video.</p>
-            <input type="password" id="passwordInput" placeholder="Enter Password">
-            <br>
-            <button onclick="checkPassword()">Unlock Video 🔓</button>
-        </div>
-    </div>
-
-    <!-- 2. VIDEO MODAL -->
+<!-- 2. VIDEO MODAL -->
     <div class="modal-overlay" id="videoModal">
         <div class="modal-box" id="videoModalBox" style="position: relative;">
             <button class="close-btn" onclick="closeModals()">×</button>
@@ -206,7 +193,7 @@
 
 
 
-        L.tileLayer('http://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+        L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
     maxZoom: 20,
     subdomains:['mt0','mt1','mt2','mt3']
 }).addTo(map);
@@ -254,7 +241,7 @@ let currentSelectedDay = "";
             let dayStr = dayNum < 10 ? '0' + dayNum : dayNum; 
 
             let marker = L.marker(coord, {icon: heartIcon}).on('click', () => {
-                openPasswordModal(dayStr);
+                playVideo("yes" + dayStr + ".mp4");
             });
             memoryMarkers.addLayer(marker); 
         });
@@ -279,29 +266,7 @@ let currentSelectedDay = "";
             }
         });
 
-        // --- NEW PASSWORD & VIDEO LOGIC ---
-        function openPasswordModal(dayNum) {
-            currentSelectedDay = dayNum; 
-            document.getElementById('modalTitle').innerText = 'Location ' + parseInt(dayNum) + ' Found!';
-            document.getElementById('passwordInput').value = "";
-            document.getElementById('passwordModal').style.display = 'flex';
-        }
-
-        function checkPassword() {
-            let userPassword = document.getElementById('passwordInput').value.trim(); 
-            // Universal Password set to 1432
-            let correctPassword = "Zuha Toseef"; 
-
-            if (userPassword === correctPassword) {
-                document.getElementById('passwordModal').style.display = 'none'; 
-                // Play the corresponding video (e.g., yes01.mp4) based on location clicked
-                let videoFileName = "yes" + currentSelectedDay + ".mp4";
-                playVideo(videoFileName); 
-            } else {
-                alert("Galat password! 🙅‍♂️ Please try again.");
-            }
-        }
-
+        // --- VIDEO LOGIC (direct open) ---
         function playVideo(videoFileName) {
             let videoElement = document.getElementById('giftVideo');
             videoElement.src = videoFileName;
@@ -310,7 +275,6 @@ let currentSelectedDay = "";
         }
 
         function closeModals() {
-            document.getElementById('passwordModal').style.display = 'none';
             document.getElementById('videoModal').style.display = 'none';
             let videoElement = document.getElementById('giftVideo');
             videoElement.pause();
