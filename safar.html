@@ -1,294 +1,207 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our SAFAR - A Beautiful Journey</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
-        
-        body { 
-            font-family: 'Poppins', sans-serif; 
-            background-color: #fdfaf6; 
-            color: #4a4a4a;
-            overflow-x: hidden;
-        }
-        h1, h2, h3, .title-font { 
-            font-family: 'Playfair Display', serif; 
-        }
-        .glass-card { 
-            background: rgba(255, 255, 255, 0.85); 
-            backdrop-filter: blur(12px); 
-            border: 1px solid rgba(255,255,255,0.6); 
-            box-shadow: 0 10px 40px rgba(209, 73, 91, 0.08); 
-            transition: transform 0.3s ease;
-        }
-        .glass-card:hover {
-            transform: translateY(-5px);
-        }
-        .gradient-text { 
-            background: linear-gradient(135deg, #d1495b, #e57373); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-        }
-        .bg-gradient-custom {
-            background: linear-gradient(135deg, #fff0f3 0%, #fdfaf6 100%);
-        }
-        .winner-badge {
-            background: linear-gradient(135deg, #ffd700, #ffaa00);
-            color: white;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
-        }
-        .heart-icon {
-            color: #d1495b;
-            animation: beat 1s infinite alternate;
-        }
-        @keyframes beat {
-            to { transform: scale(1.1); }
-        }
-    </style>
-</head>
-<body class="bg-gradient-custom min-h-screen">
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hamari 2026 Ki Yade — Our Love</title><meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#050914;--night2:#0a1230;--gold:#e8c476;--gold2:#f6e2ac;--gold-deep:#b98a2f;--ink:#f4ecd8;--muted:#b9c2e0;--line:rgba(232,196,118,.28);--card:rgba(16,28,74,.55);--pink:#ff8fb3}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);overflow-x:hidden;padding-bottom:60px;background:radial-gradient(1100px 550px at 85% -5%,rgba(70,95,200,.35),transparent 60%),radial-gradient(900px 500px at -10% 25%,rgba(185,138,47,.16),transparent 60%),radial-gradient(1000px 700px at 50% 115%,rgba(40,60,150,.30),transparent 60%),linear-gradient(180deg,var(--night),var(--night2) 45%,var(--night))}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.moon{position:fixed;top:26px;right:20px;width:50px;height:50px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 38% 35%,#fffbe9,#f6e2ac 55%,#d9b96a);box-shadow:0 0 42px 10px rgba(246,226,172,.45)}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 18px 30px}
+section{padding:52px 0 6px;text-align:center}
+.sec-label{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(27px,7vw,37px);font-weight:900;line-height:1.15}
+h2 em{font-family:'Dancing Script',cursive;color:var(--gold2);font-size:1.18em}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px auto 0;max-width:280px}
+.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.rule span{color:var(--gold);font-size:13px}
+.sub{color:var(--muted);font-size:15px;line-height:1.7;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;backdrop-filter:blur(8px);box-shadow:0 18px 44px rgba(0,0,0,.45);margin-top:24px}
+.script{font-family:'Dancing Script',cursive;color:var(--gold2)}
+.btn{display:inline-block;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;padding:14px 26px;border-radius:999px;text-decoration:none;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold-deep));color:#241a05;box-shadow:0 10px 26px rgba(232,196,118,.35);margin:6px}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.reveal{opacity:0;transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.25,1)}
+.rv-up{transform:translateY(34px)} .rv-left{transform:translateX(-44px)} .rv-right{transform:translateX(44px)} .rv-scale{transform:scale(.86)}
+.reveal.in{opacity:1;transform:none}
+.hero{min-height:96svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 0 26px}
+.crown{font-size:14px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(38px,10.5vw,58px);line-height:1.1;margin:18px 0 6px}
+.hero h1 em{font-family:'Dancing Script',cursive;color:var(--gold2);font-size:1.14em}
+.since{margin-top:20px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 18px;background:rgba(5,9,20,.5)}
+.bignum{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(44px,13vw,68px);color:var(--gold2);line-height:1.05;text-shadow:0 0 34px rgba(232,196,118,.5);margin-top:26px}
+.bignum-cap{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.scroll-hint{margin-top:42px;color:var(--muted);font-size:12px;letter-spacing:.25em;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.vs{margin-top:8px;text-align:left}
+.vs-row{margin:18px 0}
+.vs-head{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.vs-head b{color:var(--gold2);font-family:'Playfair Display',serif;font-size:19px}
+.track{height:20px;border-radius:999px;background:rgba(5,9,20,.7);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;transition:width 1.7s cubic-bezier(.2,.8,.25,1)}
+.fill.pink{background:linear-gradient(90deg,#ff8fb3,#ffc2d4)}
+.fill.gold{background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold2))}
+.in .fill{width:var(--w)}
+.mchart{display:flex;align-items:flex-end;gap:5px;height:190px;margin-top:28px;padding:0 2px}
+.mcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.mbar{width:100%;max-width:34px;height:0;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--gold2),var(--gold-deep));transition:height 1.4s cubic-bezier(.2,.8,.25,1)}
+.in .mbar{height:var(--h)}
+.mcol.hot .mbar{background:linear-gradient(180deg,#ffd9e4,var(--pink));box-shadow:0 0 20px rgba(255,143,179,.65)}
+.mval{font-size:9.5px;color:var(--muted);margin-bottom:5px}
+.mcol.hot .mval{color:var(--pink);font-weight:800;font-size:11px}
+.mlab{font-size:10px;color:var(--muted);margin-top:7px;letter-spacing:.04em}
+.hchart{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:24px}
+.hcol{flex:1;display:flex;align-items:flex-end;height:100%}
+.hbar{width:100%;height:0;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,rgba(246,226,172,.9),rgba(185,138,47,.55));transition:height 1.2s ease}
+.in .hbar{height:var(--h)}
+.hcol.hot .hbar{background:linear-gradient(180deg,#ffd9e4,var(--pink));box-shadow:0 0 16px rgba(255,143,179,.7)}
+.haxis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.stat{background:rgba(5,9,20,.55);border:1px solid var(--line);border-radius:18px;padding:20px 12px}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:29px;color:var(--gold2);line-height:1.1}
+.stat span{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.55}
+.wordgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.word{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 12px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.word .w{font-family:'Dancing Script',cursive;font-size:27px;color:var(--gold2)}
+.word .n{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.word .n b{color:var(--ink)}
+.race{display:flex;gap:12px;margin-top:24px}
+.racer{flex:1;background:rgba(5,9,20,.55);border:1px solid var(--line);border-radius:20px;padding:22px 10px;position:relative;overflow:hidden}
+.racer .face{font-size:38px}
+.racer .sec{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--gold2)}
+.racer .who{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.racer.win{border-color:var(--pink);box-shadow:0 0 26px rgba(255,143,179,.35)}
+.racer .tagwin{position:absolute;top:10px;right:-26px;transform:rotate(38deg);background:var(--pink);color:#3a0d1d;font-size:10px;font-weight:800;padding:4px 30px;letter-spacing:.1em}
+.note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.65}
+.bigline{font-family:'Dancing Script',cursive;font-size:clamp(30px,8vw,40px);color:var(--gold2);line-height:1.35;text-shadow:0 0 26px rgba(232,196,118,.45)}
+.emoji-row{font-size:34px;letter-spacing:8px;margin-top:16px}
+#music-btn{position:fixed;top:18px;left:18px;z-index:50;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(10,18,48,.85);font-size:22px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+#music-btn.playing{animation:spin 3.2s linear infinite;border-color:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.heart-pop{position:fixed;z-index:60;pointer-events:none;font-size:20px;animation:floatUp 1.15s ease-out forwards}
+@keyframes floatUp{to{transform:translateY(-86px) scale(1.35) rotate(12deg);opacity:0}}
+.diary{text-align:left}
+.diary p{color:#dfe4f5;font-size:15.5px;line-height:1.9;margin-top:16px}
+.diary p:first-letter{font-family:'Playfair Display',serif;font-size:1.6em;color:var(--gold2)}
+.diary .date{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center}
+.diary h2{text-align:center}
+.pull{font-family:'Dancing Script',cursive;font-size:29px;color:var(--gold2);text-align:center;line-height:1.45;margin:26px 6px 4px;text-shadow:0 0 22px rgba(232,196,118,.4)}
+</style></head><body>
+<canvas id="stars"></canvas><div class="moon"></div>
+<button id="music-btn" aria-label="Gaana chalao ya band karo">🎵</button>
+<audio id="bg-music" src="https://newmaha.github.io/Our-Love/charkadam.mp3" loop preload="none"></audio>
+<main>
+<header class="hero reveal rv-scale">
+<div class="crown">✦ Our Love ✦</div>
+<h1>Hamari 2026<br><em>Ki Yade</em></h1>
+<div class="since">1 January 2026 se 31 December 2026</div>
+<div class="bignum" data-count="267801">0</div>
+<div class="bignum-cap">Messages · Ek Saal Ki Baatein</div>
+<p class="sub">359 din baat hui, sirf 3 din khamoshi rahi.<br>Ye hai hamare 2026 ka safar, gin-ti me.</p>
+<div class="scroll-hint">Neeche scroll karo ↓</div>
+</header>
 
-    <!-- Hero Section -->
-    <header class="text-center pt-24 pb-16 px-4">
-        <h1 class="text-6xl md:text-8xl font-bold gradient-text mb-4">Our SAFAR</h1>
-        <p class="text-xl md:text-2xl text-gray-600 mb-8 title-font italic">A beautiful journey of 322 days, woven with words and love.</p>
-        <div class="inline-flex items-center justify-center space-x-4 bg-white px-8 py-3 rounded-full shadow-sm text-sm font-medium text-gray-500">
-            <span><i class="far fa-calendar-alt mr-2 text-rose-400"></i>21 Sep 2025</span>
-            <i class="fas fa-arrow-right text-gray-300"></i>
-            <span><i class="far fa-calendar-alt mr-2 text-rose-400"></i>09 Aug 2026</span>
-        </div>
-    </header>
+<section class="reveal rv-up"><div class="sec-label">Kon Zyada Bolta Hai</div><h2>Baat Karne Me <em>Kon Aage</em></h2><div class="rule"><span>✦</span></div>
+<div class="card"><div class="vs">
+<div class="vs-row"><div class="vs-head"><span>Zuha 💗</span><b data-count="145351">0</b></div><div class="track"><div class="fill pink" style="--w:100%"></div></div></div>
+<div class="vs-row"><div class="vs-head"><span>Toseef 💛</span><b data-count="122450">0</b></div><div class="track"><div class="fill gold" style="--w:84%"></div></div></div></div>
+<p class="sub">Baat to wo zyada karti hai, magar me bhi peeche nahi hu. Dono mila kar pure saal me 2,67,801 messages — samje, ye koi chhoti baat nahi hai.</p></div></section>
 
-    <!-- Overall Stats -->
-    <section class="max-w-6xl mx-auto px-4 mb-20">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="glass-card rounded-2xl p-8 text-center">
-                <i class="fas fa-envelope-open-text text-4xl text-rose-400 mb-4"></i>
-                <h3 class="text-4xl font-bold text-gray-800 mb-2">213,542</h3>
-                <p class="text-gray-500 uppercase tracking-widest text-sm">Total Messages</p>
-            </div>
-            <div class="glass-card rounded-2xl p-8 text-center">
-                <i class="fas fa-calendar-day text-4xl text-rose-400 mb-4"></i>
-                <h3 class="text-4xl font-bold text-gray-800 mb-2">320</h3>
-                <p class="text-gray-500 uppercase tracking-widest text-sm">Active Days</p>
-            </div>
-            <div class="glass-card rounded-2xl p-8 text-center">
-                <i class="fas fa-bolt text-4xl text-rose-400 mb-4"></i>
-                <h3 class="text-4xl font-bold text-gray-800 mb-2">663</h3>
-                <p class="text-gray-500 uppercase tracking-widest text-sm">Avg Messages / Day</p>
-            </div>
-        </div>
-    </section>
+<section class="reveal rv-left"><div class="sec-label">Mahina Dar Mahina</div><h2>Har Mahine <em>Kitni Baat</em></h2><div class="rule"><span>🌙</span></div>
+<div class="card"><div class="mchart"><div class="mcol"><span class="mval">19k</span><div class="mbar" style="--h:64%"></div><span class="mlab">Jan</span></div><div class="mcol"><span class="mval">16k</span><div class="mbar" style="--h:54%"></div><span class="mlab">Feb</span></div><div class="mcol"><span class="mval">25k</span><div class="mbar" style="--h:85%"></div><span class="mlab">Mar</span></div><div class="mcol"><span class="mval">25k</span><div class="mbar" style="--h:82%"></div><span class="mlab">Apr</span></div><div class="mcol"><span class="mval">26k</span><div class="mbar" style="--h:89%"></div><span class="mlab">May</span></div><div class="mcol"><span class="mval">20k</span><div class="mbar" style="--h:68%"></div><span class="mlab">Jun</span></div><div class="mcol"><span class="mval">20k</span><div class="mbar" style="--h:68%"></div><span class="mlab">Jul</span></div><div class="mcol"><span class="mval">17k</span><div class="mbar" style="--h:57%"></div><span class="mlab">Aug</span></div><div class="mcol"><span class="mval">19k</span><div class="mbar" style="--h:63%"></div><span class="mlab">Sep</span></div><div class="mcol"><span class="mval">24k</span><div class="mbar" style="--h:81%"></div><span class="mlab">Oct</span></div><div class="mcol hot"><span class="mval">30k</span><div class="mbar" style="--h:100%"></div><span class="mlab">Nov</span></div><div class="mcol"><span class="mval">21k</span><div class="mbar" style="--h:70%"></div><span class="mlab">Dec</span></div></div>
+<p class="sub">November sabse bada mahina raha — <b style="color:var(--pink)">30,402 messages</b>. Aur sabse zyada baat wala ek din tha <b style="color:var(--gold2)">4 June, 2,108 messages</b> ek hi din me.</p></div></section>
 
-    <!-- Side by Side Comparison -->
-    <section class="max-w-6xl mx-auto px-4 mb-20">
-        <h2 class="text-4xl text-center font-bold mb-12 title-font text-gray-800">Tale of the Tape</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-            
-            <!-- Roohi's Card -->
-            <div class="glass-card rounded-3xl p-8 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-100 rounded-full -mr-10 -mt-10 opacity-50"></div>
-                <h3 class="text-3xl font-bold title-font text-rose-500 mb-6">Roohi</h3>
-                <div class="space-y-6">
-                    <div>
-                        <div class="flex justify-between text-sm mb-1">
-                            <span class="text-gray-600 font-medium">Messages Sent</span>
-                            <span class="font-bold text-gray-800">116,191</span>
-                        </div>
-                        <div class="w-full bg-gray-100 rounded-full h-2.5">
-                            <div class="bg-rose-400 h-2.5 rounded-full" style="width: 54.4%"></div>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between p-4 bg-white/60 rounded-xl">
-                        <div class="flex items-center space-x-3">
-                            <i class="fas fa-heart heart-icon text-xl"></i>
-                            <span class="font-medium text-gray-700">"Love You" count</span>
-                        </div>
-                        <span class="text-xl font-bold text-rose-500">1,598</span>
-                    </div>
-                    <div class="p-4 bg-white/60 rounded-xl">
-                        <p class="text-sm text-gray-500 mb-1">Communication Style</p>
-                        <p class="font-medium text-gray-800">Most active at Night, expressive, and slightly more talkative!</p>
-                    </div>
-                </div>
-            </div>
+<section class="reveal rv-right"><div class="sec-label">Raaton Ki Baatein</div><h2>Jab Duniya Soti Hai, <em>Hum Jaagte Hain</em></h2><div class="rule"><span>✨</span></div>
+<div class="card"><div class="hchart"><div class="hcol" title="0 baje: 31343"><div class="hbar" style="--h:91%"></div></div><div class="hcol" title="1 baje: 16774"><div class="hbar" style="--h:48%"></div></div><div class="hcol" title="2 baje: 5593"><div class="hbar" style="--h:16%"></div></div><div class="hcol" title="3 baje: 2742"><div class="hbar" style="--h:8%"></div></div><div class="hcol" title="4 baje: 637"><div class="hbar" style="--h:4%"></div></div><div class="hcol" title="5 baje: 884"><div class="hbar" style="--h:4%"></div></div><div class="hcol" title="6 baje: 1368"><div class="hbar" style="--h:4%"></div></div><div class="hcol" title="7 baje: 2858"><div class="hbar" style="--h:8%"></div></div><div class="hcol" title="8 baje: 3529"><div class="hbar" style="--h:10%"></div></div><div class="hcol" title="9 baje: 6248"><div class="hbar" style="--h:18%"></div></div><div class="hcol" title="10 baje: 5338"><div class="hbar" style="--h:15%"></div></div><div class="hcol" title="11 baje: 4533"><div class="hbar" style="--h:13%"></div></div><div class="hcol" title="12 baje: 6793"><div class="hbar" style="--h:20%"></div></div><div class="hcol" title="13 baje: 8334"><div class="hbar" style="--h:24%"></div></div><div class="hcol" title="14 baje: 10883"><div class="hbar" style="--h:31%"></div></div><div class="hcol" title="15 baje: 9064"><div class="hbar" style="--h:26%"></div></div><div class="hcol" title="16 baje: 9657"><div class="hbar" style="--h:28%"></div></div><div class="hcol" title="17 baje: 8093"><div class="hbar" style="--h:23%"></div></div><div class="hcol" title="18 baje: 13493"><div class="hbar" style="--h:39%"></div></div><div class="hcol" title="19 baje: 20572"><div class="hbar" style="--h:59%"></div></div><div class="hcol" title="20 baje: 21835"><div class="hbar" style="--h:63%"></div></div><div class="hcol" title="21 baje: 19289"><div class="hbar" style="--h:56%"></div></div><div class="hcol" title="22 baje: 23323"><div class="hbar" style="--h:67%"></div></div><div class="hcol hot" title="23 baje: 34618"><div class="hbar" style="--h:100%"></div></div></div><div class="haxis"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>
+<div class="grid2">
+<div class="stat"><b data-count="34618">0</b><span>messages sirf raat 11 baje wale ghante me</span></div>
+<div class="stat"><b data-count="293">0</b><span>din aadhi raat ke baad bhi baat hui</span></div>
+<div class="stat"><b data-count="56452">0</b><span>messages raat 12 se 4 baje ke beech</span></div>
+<div class="stat"><b data-count="228">0</b><span>din lagatar bina ruke baat hoti rahi</span></div>
+</div></div></section>
 
-            <!-- Toseef's Card -->
-            <div class="glass-card rounded-3xl p-8 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-100 rounded-full -mr-10 -mt-10 opacity-50"></div>
-                <h3 class="text-3xl font-bold title-font text-blue-500 mb-6">Mohd Toseef</h3>
-                <div class="space-y-6">
-                    <div>
-                        <div class="flex justify-between text-sm mb-1">
-                            <span class="text-gray-600 font-medium">Messages Sent</span>
-                            <span class="font-bold text-gray-800">97,351</span>
-                        </div>
-                        <div class="w-full bg-gray-100 rounded-full h-2.5">
-                            <div class="bg-blue-400 h-2.5 rounded-full" style="width: 45.6%"></div>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between p-4 bg-white/60 rounded-xl">
-                        <div class="flex items-center space-x-3">
-                            <i class="fas fa-heart heart-icon text-xl"></i>
-                            <span class="font-medium text-gray-700">"Love You" count</span>
-                        </div>
-                        <span class="text-xl font-bold text-blue-500">1,651</span>
-                    </div>
-                    <div class="p-4 bg-white/60 rounded-xl">
-                        <p class="text-sm text-gray-500 mb-1">Communication Style</p>
-                        <p class="font-medium text-gray-800">Highly romantic, caring, and sends the sweetest long paragraphs.</p>
-                    </div>
-                </div>
-            </div>
+<section class="reveal rv-scale"><div class="sec-label">Reply Race</div><h2>Jawab Kon <em>Pehle Deta Hai</em></h2><div class="rule"><span>⚡</span></div>
+<div class="race">
+<div class="racer win"><div class="tagwin">WINNER</div><div class="face">💗</div><div class="sec"><span data-count="8">0</span>s</div><div class="who">Zuha ka jawab</div></div>
+<div class="racer"><div class="face">💛</div><div class="sec"><span data-count="9">0</span>s</div><div class="who">Toseef ka jawab</div></div>
+</div>
+<p class="sub">Wo sirf ek second tez hai. Ek minute ke andar jawab dene me me 91.4% aur wo 90.7% — matlab dono hi ek dusre ko intezaar nahi karate.</p></section>
 
-        </div>
-    </section>
+<section class="reveal rv-up"><div class="sec-label">Narazgi Aur Manana</div><div class="bigline">“Naraz wo hoti hai,<br>manata me hu.”</div><div class="rule"><span>💛</span></div>
+<div class="card">
+<p class="sub" style="margin-top:0">Ladai shuru hone ka sanket zyada tar uski taraf se aaya, magar manane ke liye pehle kadam zyada tar mera utha.</p>
+<div class="vs">
+<div class="vs-row"><div class="vs-head"><span>Narazgi pehle dikhi — Zuha</span><b data-count="224">0</b></div><div class="track"><div class="fill pink" style="--w:100%"></div></div></div>
+<div class="vs-row"><div class="vs-head"><span>Narazgi pehle dikhi — Toseef</span><b data-count="126">0</b></div><div class="track"><div class="fill gold" style="--w:56%"></div></div></div></div>
+<div class="vs">
+<div class="vs-row"><div class="vs-head"><span>Pehle manaya — Toseef</span><b data-count="171">0</b></div><div class="track"><div class="fill gold" style="--w:100%"></div></div></div>
+<div class="vs-row"><div class="vs-head"><span>Pehle manaya — Zuha</span><b data-count="105">0</b></div><div class="track"><div class="fill pink" style="--w:61%"></div></div></div></div>
+<div class="vs">
+<div class="vs-row"><div class="vs-head"><span>Sorry bola — Toseef</span><b data-count="272">0</b></div><div class="track"><div class="fill gold" style="--w:100%"></div></div></div>
+<div class="vs-row"><div class="vs-head"><span>Sorry bola — Zuha</span><b data-count="197">0</b></div><div class="track"><div class="fill pink" style="--w:72%"></div></div></div></div>
+<p class="note">Ye gin-ti shabdo se bana ek pyaara sa andaz hai, dil ki pakki baat nahi. Asal baat bas itni hai — narazgi aayi, magar hum har baar wapas ek dusre ke paas aa gaye.</p>
+</div></section>
 
-    <!-- Graphs Section -->
-    <section class="max-w-6xl mx-auto px-4 mb-20">
-        <h2 class="text-4xl text-center font-bold mb-12 title-font text-gray-800">Rhythms of Love</h2>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div class="glass-card p-6 rounded-2xl">
-                <h3 class="text-xl font-semibold mb-4 text-center text-gray-700">Conversations by Hour</h3>
-                <canvas id="hourlyChart" height="250"></canvas>
-            </div>
-            <div class="glass-card p-6 rounded-2xl">
-                <h3 class="text-xl font-semibold mb-4 text-center text-gray-700">Activity by Month</h3>
-                <canvas id="monthlyChart" height="250"></canvas>
-            </div>
-        </div>
-    </section>
+<section class="reveal rv-left"><div class="sec-label">Pyaar Ke Shabd</div><h2>Jo Shabd <em>Baar Baar Aaye</em></h2><div class="rule"><span>💗</span></div>
+<div class="wordgrid">
+<div class="word"><div class="w">Love You</div><div class="n">Toseef <b>467</b> baar<br>Zuha <b>166</b> baar</div></div>
+<div class="word"><div class="w">Babu</div><div class="n">Toseef <b>1,727</b> baar<br>Zuha <b>268</b> baar</div></div>
+<div class="word"><div class="w">Baby</div><div class="n">Toseef <b>616</b> baar<br>Zuha <b>444</b> baar</div></div>
+<div class="word"><div class="w">Jaan</div><div class="n">Zuha <b>213</b> baar<br>Toseef <b>204</b> baar</div></div>
+<div class="word"><div class="w">Malkin</div><div class="n">Toseef ne <b>105</b> baar<br>kaha</div></div>
+<div class="word"><div class="w">Madam Ji</div><div class="n">Toseef ne <b>116</b> baar<br>kaha</div></div>
+</div>
+<p class="sub">2026 ka pehla “love you” 1 January ko usne kaha tha. Aur 20 April ko ek hi din me “babu” 43 baar bola gaya — usme 37 baar sirf mene.</p></section>
 
-    <!-- Emojis & Memories -->
-    <section class="max-w-4xl mx-auto px-4 mb-20">
-        <div class="glass-card rounded-3xl p-10 text-center">
-            <h2 class="text-3xl font-bold mb-8 title-font text-gray-800">Our Favorite Expressions</h2>
-            <div class="flex flex-wrap justify-center gap-6 text-5xl mb-8">
-                <span class="hover:scale-125 transition-transform cursor-pointer">😂</span>
-                <span class="hover:scale-125 transition-transform cursor-pointer">😭</span>
-                <span class="hover:scale-125 transition-transform cursor-pointer">🙂</span>
-                <span class="hover:scale-125 transition-transform cursor-pointer">😁</span>
-                <span class="hover:scale-125 transition-transform cursor-pointer">🤭</span>
-                <span class="hover:scale-125 transition-transform cursor-pointer">🥹</span>
-                <span class="hover:scale-125 transition-transform cursor-pointer">🥺</span>
-                <span class="hover:scale-125 transition-transform cursor-pointer">🤗</span>
-            </div>
-            <div class="grid grid-cols-2 gap-4 mt-8">
-                <div class="bg-white/50 p-4 rounded-xl">
-                    <p class="text-3xl font-bold text-rose-500 mb-1">401</p>
-                    <p class="text-sm text-gray-600 font-medium uppercase tracking-wide">Times we said Sorry</p>
-                </div>
-                <div class="bg-white/50 p-4 rounded-xl">
-                    <p class="text-3xl font-bold text-indigo-500 mb-1">637</p>
-                    <p class="text-sm text-gray-600 font-medium uppercase tracking-wide">Moments of Anger/Fights</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="reveal rv-right"><div class="sec-label">Emoji Aur Parwah</div><h2>Chhoti Chhoti <em>Badi Baatein</em></h2><div class="rule"><span>✨</span></div>
+<div class="card"><div class="emoji-row">😭 😂 😁 🫠 🤭</div>
+<p class="sub">Emoji me aage hu — <b style="color:var(--gold2)">12,988</b> mere, <b style="color:var(--pink)">6,054</b> uske. Rone wale emoji me bhi me aage, hasne wale me wo.</p>
+<div class="grid2">
+<div class="stat"><b>275 · 262</b><span>“khana khaya” — pehle usne, phir mene poochha</span></div>
+<div class="stat"><b>98 · 14</b><span>“dhyaan rakhna” — parwah me me aage</span></div>
+<div class="stat"><b data-count="201">0</b><span>din subah pehla message mera aaya</span></div>
+<div class="stat"><b data-count="191">0</b><span>din raat ki aakhri baat bhi meri rahi</span></div>
+</div></div></section>
 
-    <!-- The Winner & Summary -->
-    <section class="max-w-4xl mx-auto px-4 mb-24">
-        <div class="bg-white rounded-3xl p-10 shadow-xl border-t-8 border-rose-400 relative">
-            <div class="absolute -top-6 left-1/2 transform -translate-x-1/2">
-                <div class="winner-badge px-6 py-2 rounded-full font-bold text-sm tracking-wider uppercase shadow-lg flex items-center space-x-2">
-                    <i class="fas fa-crown"></i>
-                    <span>The Ultimate Winner</span>
-                </div>
-            </div>
-            
-            <h2 class="text-4xl text-center font-bold mt-8 mb-6 title-font text-gray-800">And the winner is...</h2>
-            
-            <div class="text-center mb-8">
-                <h3 class="text-5xl font-bold gradient-text inline-block mb-2">Roohi! 🎉</h3>
-                <p class="text-gray-500 font-medium">With a massive 116,191 messages!</p>
-            </div>
-
-            <div class="bg-rose-50 rounded-2xl p-8 border border-rose-100 text-gray-700 leading-relaxed text-lg">
-                <p class="mb-4">
-                    <strong>Humara yeh Safar sach mein bahut special raha hai!</strong> 21 September 2025 se lekar 9 August 2026 tak, humne ek dusre se 2 lakh se bhi zyada baatein ki. Roohi ne sabse zyada messages bhej kar ek record bana diya aur is pyari si nok-jhok ki undisputed winner ban gayi!
-                </p>
-                <p class="mb-4">
-                    Lekin <strong>Mohd Toseef</strong> bhi bilkul piche nahi rahe, unhone <em>"Love you"</em> (1651 times) zyada baar bolkar apna beshumar pyar sabit kar diya. Har choti ladai ke baad manana, raat bhar jaag kar ek dusre ka intezaar karna, aur in pyaare emojis ke sath apni har feeling ko share karna... yeh sab dikhata hai ki humara bond kitna gehra aur strong hai.
-                </p>
-                <p class="italic text-center text-rose-600 font-medium mt-6">
-                    "Messages chahe jitne bhi ho, asli jeet toh is khoobsurat safar mein dono ke pyar ki hi hui hai. Humesha aise hi haste-muskurate rahiye!" ❤️
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <footer class="text-center py-8 text-gray-400 text-sm">
-        <p>Made with <i class="fas fa-heart text-rose-400"></i> for Roohi & Mohd Toseef</p>
-    </footer>
-
-    <!-- Chart Configuration -->
-    <script>
-        // Hourly Activity Data
-        const hourlyCtx = document.getElementById('hourlyChart').getContext('2d');
-        new Chart(hourlyCtx, {
-            type: 'bar',
-            data: {
-                labels: ['12 AM', '1 AM', '2 AM', '3 AM', '4 AM', '5 AM', '6 AM', '7 AM', '8 AM', '9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM'],
-                datasets: [{
-                    label: 'Messages',
-                    data: [33500, 18500, 7500, 3100, 700, 900, 600, 1600, 2800, 4100, 4400, 3500, 4400, 5900, 8200, 6100, 7900, 6000, 9800, 12500, 12900, 12400, 16000, 30400],
-                    backgroundColor: '#ed8a99',
-                    borderRadius: 4,
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: { display: false }
-                },
-                scales: {
-                    y: { beginAtZero: true, grid: { display: false } },
-                    x: { grid: { display: false } }
-                }
-            }
-        });
-
-        // Monthly Activity Data
-        const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
-        new Chart(monthlyCtx, {
-            type: 'line',
-            data: {
-                labels: ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
-                datasets: [{
-                    label: 'Messages',
-                    data: [3400, 22000, 10000, 16800, 19500, 16500, 26000, 25000, 27000, 20500, 20600, 6500],
-                    borderColor: '#d1495b',
-                    backgroundColor: 'rgba(209, 73, 91, 0.1)',
-                    borderWidth: 3,
-                    fill: true,
-                    tension: 0.4,
-                    pointBackgroundColor: '#fff',
-                    pointBorderColor: '#d1495b',
-                    pointBorderWidth: 2,
-                    pointRadius: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: { display: false }
-                },
-                scales: {
-                    y: { beginAtZero: true, grid: { borderDash: [4, 4], color: '#f0f0f0' } },
-                    x: { grid: { display: false } }
-                }
-            }
-        });
-    </script>
-</body>
-</html>
+<section class="reveal rv-scale"><div class="bigline">Ek saal, 2,67,801 baatein,<br>aur har baat me tum.</div>
+<p class="sub">Yade gin-ti se badi hoti hain, magar ye gin-ti bhi kuch kehti hai — hum har din ek dusre ke paas the.</p>
+<div style="margin-top:28px"><a class="btn" href="safar1.html">Yado Ki Diary Padho →</a><br><a class="btn ghost" href="index.html">← Wapas Ghar</a></div></section>
+</main>
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+ e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,t0=performance.now(),dur=1900;
+  const tick=t=>{const p=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-p,3);el.textContent=Math.round(end*ease).toLocaleString('en-IN');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});}})},{threshold:.22});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const c=document.getElementById('stars'),x=c.getContext('2d');let stars=[];
+function size(){c.width=innerWidth;c.height=innerHeight;stars=Array.from({length:150},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.3,p:Math.random()*6.28}))}
+size();addEventListener('resize',size);
+(function draw(t){x.clearRect(0,0,c.width,c.height);stars.forEach(s=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+s.p));x.fillStyle='#f6e2ac';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()});x.globalAlpha=1;requestAnimationFrame(draw)})(0);
+const mb=document.getElementById('music-btn'),au=document.getElementById('bg-music');
+mb.addEventListener('click',e=>{e.stopPropagation();if(au.paused){au.play();mb.classList.add('playing')}else{au.pause();mb.classList.remove('playing')}});
+document.addEventListener('click',e=>{const h=document.createElement('div');h.className='heart-pop';h.textContent=['💛','✨','💗'][Math.floor(Math.random()*3)];h.style.left=(e.clientX-10)+'px';h.style.top=(e.clientY-10)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1200)});
+</script>
+<div id="ny-lock" style="display:none;position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at top,#1b2452,#070b24 70%);color:#f5e9c9;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Georgia,serif">
+  <div style="font-size:52px">🔒</div>
+  <h1 style="font-size:30px;margin:14px 0 6px;color:#ffd98a">Hamari 2026 Ki Yade</h1>
+  <p style="max-width:340px;line-height:1.7;opacity:.92">Ye 2026 ka aakhri gift hai, meri Roohi.<br>Ye band darwaza <b>31 December ki raat 12 baje</b> khulega.<br>Thoda sa intezaar aur… 💛</p>
+  <div id="ny-count" style="font-size:26px;letter-spacing:2px;margin-top:18px;color:#ffd98a"></div>
+  <p style="opacity:.75;font-size:14px;margin-top:10px">din &nbsp;·&nbsp; ghante &nbsp;·&nbsp; minute &nbsp;·&nbsp; second</p>
+</div>
+<script>
+(function(){
+  var unlock = new Date('2027-01-01T00:00:00+05:30').getTime();
+  function tick(){
+    var now = Date.now();
+    if(now >= unlock){ var l=document.getElementById('ny-lock'); if(l) l.style.display='none'; document.body.style.overflow=''; return; }
+    var l=document.getElementById('ny-lock'); l.style.display='flex'; document.body.style.overflow='hidden';
+    var d = unlock - now;
+    var days=Math.floor(d/86400000), h=Math.floor(d%86400000/3600000), m=Math.floor(d%3600000/60000), s=Math.floor(d%60000/1000);
+    document.getElementById('ny-count').textContent = days+' : '+String(h).padStart(2,'0')+' : '+String(m).padStart(2,'0')+' : '+String(s).padStart(2,'0');
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
+</script>
+</body></html>
