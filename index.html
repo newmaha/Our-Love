@@ -185,18 +185,6 @@
   @keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(.7)}100%{opacity:0;transform:translateY(-110px) scale(1.25) rotate(14deg)}}
   #fireworks{position:fixed;inset:0;z-index:75;pointer-events:none;display:none}
 
-  /* Animation gallery */
-  .stage{perspective:1200px;height:430px;overflow:hidden;position:relative;margin-top:10px}
-  .ring{position:absolute;left:50%;top:50%;width:190px;height:300px;margin:-150px 0 0 -95px;transform-style:preserve-3d;animation:spin 70s linear infinite}
-  .stage:active .ring{animation-play-state:paused}
-  @keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}
-  .ring figure{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:2px solid rgba(255,215,120,.55);box-shadow:0 18px 40px rgba(0,0,0,.55);background:#14082a;backface-visibility:hidden}
-  .ring img{width:100%;height:100%;object-fit:cover;display:block}
-  .showframe{position:relative;max-width:430px;margin:8px auto 0;border-radius:24px;overflow:hidden;border:2px solid rgba(255,215,120,.5);box-shadow:0 24px 60px rgba(0,0,0,.6);aspect-ratio:3/4;background:#14082a}
-  .showframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1.12)}
-  .showframe img.on{opacity:1;animation:kenburns 4s ease forwards}
-  @keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1.02)}}
-  .dots{text-align:center;margin-top:14px;color:var(--gold2);font-size:14px;letter-spacing:2px}
 
   .pwbox{max-width:380px;margin:26px auto;text-align:center;border:1px solid var(--line);border-radius:22px;padding:28px 22px;background:rgba(5,9,20,.65)}
   .pwbox .lock{font-size:44px}
@@ -359,26 +347,12 @@
     <div class="sec-label">Our Memories</div>
     <h2>2026 Ki <em>Yade</em> 🌙</h2>
     <div class="rule"><span>📸</span></div>
-    <div class="pwcard" id="pwbox">
-      <div class="moon">🌙❤️</div>
-      <h3>Zuha Ke Liye</h3>
-      <p>Ek chhota sa surprise hai Madam ji,<br>password dalo aur dil khol do ✨</p>
-      <div class="hint">💌 Hint: Password wohi hai...<br>jo hum dono ke baad aayegi 🥺❤️</div>
-      <input type="password" id="pwinput" placeholder="Password likho">
-      <button id="pwbtn">Surprise Kholo 🎁</button>
-      <div class="pwmsg" id="pwmsg" style="color:#c2185b;font-weight:700;margin-top:10px;min-height:22px"></div>
-    </div>
-    <div id="gallery-wrap" style="display:none">
-      <div class="intro2026">
-        <p>Ye sirf photos nahi hain Madam ji... ye <b>2026 ki wo saari yade</b> hain jo mene dil se samet kar rakhi hain 🥺❤️</p>
-        <p>Har photo ke peeche ek kahani hai — kabhi hansi, kabhi narazgi, kabhi manana, aur har baar wahi ek baat: <b>tum saath ho to sab kuch hai.</b></p>
-        <p>Allah kare aane wala har saal aise hi tumhari muskurahat se roshan ho. Ameen 🤲<br><i>Photo par tap karo, poori screen par khulegi aur usi photo ka song chalega 🎵</i></p>
-      </div>
-      <div class="pols" id="pols"></div>
-      <div class="intro2026"><p>2026 khatam ho gaya, magar hamari kahani to abhi shuru hui hai...<br><b>Har saal, har janam, bas tum hi tum.</b> ❤️🌙</p></div>
+    <div class="card" style="text-align:center;padding:34px 24px">
+      <div style="font-size:54px">🔐❤️</div>
+      <p class="sub" style="margin-top:12px">Madam ji, 2026 ki saari yade ek khaas page par sameti hain.<br>Password dalo, phir dil khul jayega 🥺✨</p>
+      <a class="go" href="yade2026.html" style="display:inline-block;margin-top:18px">2026 Ki Yade Kholo 🎁</a>
     </div>
   </section>
-  <button id="musicbtn">🎵</button>
 
   <!-- SCRATCH -->
   <section class="reveal" id="scratch">
@@ -654,74 +628,6 @@ document.querySelectorAll('.read-more').forEach(btn => {
     btn.textContent = open ? 'Poori kahani padho ↓' : 'Chhota karo ↑';
   });
 });
-
-/* ---------- Animation Gallery (30 yade) ---------- */
-const photoCache={};
-function loadPhoto(n){
-  if(photoCache[n]) return photoCache[n];
-  photoCache[n]=fetch('photos/yad'+String(n).padStart(2,'0')+'.txt')
-    .then(r=>r.text())
-    .then(t=>{const bin=atob(t.trim());const arr=new Uint8Array(bin.length);
-      for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([arr],{type:'image/jpeg'}));});
-  return photoCache[n];
-}
-const CAPS=["Allah hamari jodi salamat rakhe 🤲","Ye haath kabhi na chhoote ❤️","Teri muskurahat, meri duniya 🌙","Hansi me bhi sirf tum ho 😄","Sukoon ka dusra naam tum ho 💖","Har lamha tumhare naam ✨","Chaand bhi sharma jaye 🌙","Meri har duwa me tum ho 🤲","Tum saath, to sab khaas hai 💛","Nazar na lage hamari jodi ko 🧿","Khana bhi, piyar bhi 🍝","Wo din, wo muskurahat 🌸","Vaada hai, saath nibhaunga 💍","Teachers bhi, lovers bhi 📚❤️","Meri Shehzadi 👑","Light blue, dil true 💙","Tumhari baahon me ghar hai 🏠","Yaadgar din, piyari yad 🎉","Dil se dil tak ❤️","Panda jaisi cute meri Zuha 🐼","Dil banaya, dil diya 💖","Mirror me bhi sirf tum 🪞","Tum dekh lo, me kho jau 👀❤️","Haathon me haath, umar bhar 🤝","Gaalo par piyar ka nishan 🌸","Sardi me bhi garmi tumse 🧣","Meri Malkin, meri jaan 👑","Paani me bhi muskurahat 💦","Neend se piyari tum ho 🌙","Aakhri saans tak tum hi tum ❤️"];
-let AC=null,songTimer=null,muted=false,curPhoto=0;
-const SCALES=[[0,2,4,7,9],[0,2,3,7,8],[0,4,7,11,12],[0,3,5,7,10],[0,2,5,7,9]];
-function playNote(f,t,dur,vol){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
- const o2=AC.createOscillator(),g2=AC.createGain();o2.type='triangle';o2.frequency.value=f*2;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
- g2.gain.setValueAtTime(vol*0.25,t);g2.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.7);
- o.connect(g).connect(AC.destination);o2.connect(g2).connect(AC.destination);o.start(t);o2.start(t);o.stop(t+dur);o2.stop(t+dur);}
-function startSong(idx){
- if(muted)return;
- if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
- if(AC.state==='suspended')AC.resume();
- clearInterval(songTimer);
- const base=196*Math.pow(2,(idx%7)/12),scale=SCALES[idx%5],tempo=340+(idx%5)*45;
- const seq=[0,1,2,3,4,3,2,1,0,2,4,3,2,1,2,0];let step=0;
- function tick(){const t=AC.currentTime+0.05;
-   const semi=scale[seq[step%16]%5]+(seq[step%16]>=4?12:0);
-   playNote(base*Math.pow(2,semi/12),t,1.1,0.16);
-   if(step%4===0)playNote(base/2,t,1.8,0.10);
-   if(step%8===4)playNote(base*1.5,t,1.4,0.07);
-   step++;}
- tick();songTimer=setInterval(tick,tempo);
-}
-$('musicbtn').addEventListener('click',()=>{
- muted=!muted;
- if(muted){clearInterval(songTimer);$('musicbtn').textContent='🔇';}
- else{$('musicbtn').textContent='🎵';startSong(curPhoto);}
-});
-(function buildGallery(){
-  const pols=$('pols');const rots=[-6,4,-3,7,-5,3];
-  for(let n=1;n<=30;n++){
-    const fig=document.createElement('figure');fig.className='pol';
-    fig.style.setProperty('--r',rots[n%6]+'deg');
-    fig.innerHTML='<img alt="2026 ki yaad"><figcaption>'+CAPS[n-1]+'</figcaption>';
-    const img=fig.querySelector('img');
-    loadPhoto(n).then(u=>{img.src=u;}).catch(()=>{});
-    fig.addEventListener('click',()=>{
-      curPhoto=n-1;startSong(n-1);
-      loadPhoto(n).then(u=>{$('lightbox-img').src=u;$('lightbox').classList.add('open');});
-    });
-    pols.appendChild(fig);
-  }
-})();
-/* password gate */
-(function(){
-  function unlock(){
-    $('pwbox').style.display='none';$('gallery-wrap').style.display='block';
-    $('musicbtn').style.display='block';startSong(0);
-  }
-  function tryPw(){
-    if($('pwinput').value.trim()==='Zahraa'){unlock();}
-    else{$('pwmsg').textContent='Galat password hai Madam ji 😄 hint phir padho';}
-  }
-  $('pwbtn').addEventListener('click',tryPw);
-  $('pwinput').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw();});
-})();
 
 /* ---------- Scratch Cards (asal surprises, 2-din lock) ---------- */
 const surprises = [
