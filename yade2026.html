@@ -31,6 +31,11 @@ button{width:100%;padding:16px;border:none;border-radius:16px;margin-top:14px;fo
 .back{display:inline-block;margin-top:18px;color:#a4133c;font-weight:700;text-decoration:none}
 .heart{position:fixed;bottom:-40px;font-size:26px;animation:rise linear forwards;pointer-events:none;z-index:9}
 @keyframes rise{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+
+#videopage{display:none;min-height:100vh;background:radial-gradient(circle at 50% 20%,#6d0f2b,#1a020b 70%);color:#fff;padding:26px 14px 40px}
+#videopage h1{color:#ffb3c8}
+.vwrap{max-width:420px;margin:18px auto;border-radius:26px;overflow:hidden;border:3px solid #e75480;box-shadow:0 24px 60px rgba(0,0,0,.55);background:#000}
+.vwrap iframe{width:100%;height:640px;border:0;display:block}
 </style></head><body>
 
 <div id="pwpage"><div class="card">
@@ -40,6 +45,14 @@ button{width:100%;padding:16px;border:none;border-radius:16px;margin-top:14px;fo
 <input type="password" id="i" placeholder="Password likho" onkeydown="if(event.key==='Enter')unlock()">
 <button onclick="unlock()">Surprise Kholo 🎁</button><div class="msg" id="m"></div>
 </div></div>
+
+<div id="videopage">
+<h1>🎬 Ek Piyari Si Kahani</h1>
+<p style="opacity:.9">Chaand bhi, sooraj bhi, poora bazaar bhi...<br>magar Zuha ki ek muskurahat sabse badi hai ❤️</p>
+<div class="vwrap"><iframe id="reelframe" title="Reel" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe></div>
+<p style="opacity:.85;font-size:14px">Video khatam hote hi gallery apne aap khul jayegi ✨</p>
+<button style="max-width:340px" onclick="showGal()">Gallery Dekho ❤️</button>
+</div>
 
 <div id="galpage">
 <h1>2026 Ki Yade 🌙</h1>
@@ -107,10 +120,18 @@ function startSong(idx){
 function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💖','✨','🌸'][i%4];h.style.left=Math.random()*96+'vw';h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6500);}}
 function unlock(){
  if(document.getElementById('i').value.trim()!=='Zahraa'){document.getElementById('m').textContent='Galat password hai Madam ji 😄 hint phir padho';return;}
- hearts(45);startSong(0);
- document.getElementById('musicbtn').style.display='block';
+ hearts(45);
  document.getElementById('pwpage').style.display='none';
- document.getElementById('galpage').style.display='block';window.scrollTo(0,0);
+ document.getElementById('videopage').style.display='block';window.scrollTo(0,0);
+ document.getElementById('reelframe').src='https://www.instagram.com/reel/DhhYzichc_O/embed/?autoplay=1';
+ setTimeout(()=>{if(document.getElementById('videopage').style.display!=='none')showGal();},62000);
+}
+function showGal(){
+ document.getElementById('videopage').style.display='none';
+ document.getElementById('reelframe').src='';
+ document.getElementById('galpage').style.display='block';
+ document.getElementById('musicbtn').style.display='block';
+ hearts(35);startSong(0);window.scrollTo(0,0);
 }
 function openLB(i){cur=i;updateLB();startSong(i);document.getElementById('lb').style.display='flex';hearts(8);}
 function closeLB(){document.getElementById('lb').style.display='none';}
