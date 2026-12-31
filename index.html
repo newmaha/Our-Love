@@ -184,6 +184,25 @@
   .heart-pop{position:fixed;z-index:70;pointer-events:none;font-size:20px;animation:floatUp 1.5s ease-out forwards}
   @keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(.7)}100%{opacity:0;transform:translateY(-110px) scale(1.25) rotate(14deg)}}
   #fireworks{position:fixed;inset:0;z-index:75;pointer-events:none;display:none}
+
+  /* Animation gallery */
+  .stage{perspective:1200px;height:430px;overflow:hidden;position:relative;margin-top:10px}
+  .ring{position:absolute;left:50%;top:50%;width:190px;height:300px;margin:-150px 0 0 -95px;transform-style:preserve-3d;animation:spin 70s linear infinite}
+  .stage:active .ring{animation-play-state:paused}
+  @keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}
+  .ring figure{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:2px solid rgba(255,215,120,.55);box-shadow:0 18px 40px rgba(0,0,0,.55);background:#14082a;backface-visibility:hidden}
+  .ring img{width:100%;height:100%;object-fit:cover;display:block}
+  .showframe{position:relative;max-width:430px;margin:8px auto 0;border-radius:24px;overflow:hidden;border:2px solid rgba(255,215,120,.5);box-shadow:0 24px 60px rgba(0,0,0,.6);aspect-ratio:3/4;background:#14082a}
+  .showframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1.12)}
+  .showframe img.on{opacity:1;animation:kenburns 4s ease forwards}
+  @keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+  .dots{text-align:center;margin-top:14px;color:var(--gold2);font-size:14px;letter-spacing:2px}
+
+  .pwbox{max-width:380px;margin:26px auto;text-align:center;border:1px solid var(--line);border-radius:22px;padding:28px 22px;background:rgba(5,9,20,.65)}
+  .pwbox .lock{font-size:44px}
+  .pwbox input{width:100%;margin-top:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#0a0618;color:#fff;font-size:17px;text-align:center;outline:none}
+  .pwbox button{margin-top:14px;width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff5e8a,#ffb347);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+  .pwmsg{min-height:22px;margin-top:10px;color:#ff9db8;font-size:14px}
 </style>
 </head>
 <body>
@@ -324,15 +343,19 @@
     <div class="sec-label">Our Memories</div>
     <h2>Love in <em>Frames</em></h2>
     <div class="rule"><span>📸</span></div>
-    <div class="grid" id="gallery-main"></div>
-  </section>
-
-  <section class="reveal">
-    <div class="sec-label">Aur Bhi Hain</div>
-    <h2>Aur <em>Yaadein</em></h2>
-    <div class="rule"><span>💛</span></div>
-    <p class="sub">Ungli se side me ghumao, har photo ek kahani hai.</p>
-    <div class="strip" id="gallery-more"></div>
+    <p class="sub">Hamari 30 sabse piyari yade, ghoomti hui gallery me ✨ Photo par tap karo, badi ho jayegi.</p>
+    <div class="pwbox" id="pwbox">
+      <div class="lock">🔒</div>
+      <p class="sub">Ye gallery sirf Zuha ke liye hai.<br>Password dalo, phir yade khulengi ❤️</p>
+      <input type="password" id="pwinput" placeholder="Password likho">
+      <button id="pwbtn">Gallery Kholo ✨</button>
+      <div class="pwmsg" id="pwmsg"></div>
+    </div>
+    <div id="gallery-wrap" style="display:none">
+      <div class="stage"><div class="ring" id="ring"></div></div>
+      <div class="showframe" id="showframe"></div>
+      <div class="dots" id="showcount">❤️ 1 / 30 ❤️</div>
+    </div>
   </section>
 
   <!-- SCRATCH -->
@@ -610,27 +633,51 @@ document.querySelectorAll('.read-more').forEach(btn => {
   });
 });
 
-/* ---------- Gallery ---------- */
-const BASE = 'https://newmaha.github.io/Our-Love/';
-const captions = ['Ek pyaara lamha','Tum aur main','Sukoon','Muskurahat','Yaadein','Meri jaan'];
-function addPhotos(elId, names, caps){
-  const el = $(elId);
-  names.forEach((n,i) => {
-    const fig = document.createElement('figure');
-    fig.innerHTML = '<img loading="lazy" src="' + BASE + n + '" alt="Hamari yaad ' + (i+1) + '">' +
-      '<figcaption>' + (caps[i % caps.length]) + '</figcaption>';
-    fig.querySelector('img').addEventListener('click', () => {
-      $('lightbox-img').src = BASE + n;
-      $('lightbox').classList.add('open');
-    });
-    el.appendChild(fig);
-  });
+/* ---------- Animation Gallery (30 yade) ---------- */
+const photoCache={};
+function loadPhoto(n){
+  if(photoCache[n]) return photoCache[n];
+  photoCache[n]=fetch('photos/yad'+String(n).padStart(2,'0')+'.txt')
+    .then(r=>r.text())
+    .then(t=>{const bin=atob(t.trim());const arr=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([arr],{type:'image/jpeg'}));});
+  return photoCache[n];
 }
-addPhotos('gallery-main',
-  ['photo02.png','photo03.png','photo04.png','photo05.png','photo06.png','photo07.png'], captions);
-addPhotos('gallery-more',
-  ['photo08.png','photo10.png','photo11.png','photo12.png','photo13.png','photo14.png','photo15.png','photo16.png','photo17.png'],
-  ['Aur ek yaad','Wo din','Hansi wala pal','Saath saath','Dil ke paas','Khubsoorat','Yaadgar','Pyaara sa pal','Hamesha ke liye']);
+(function buildGallery(){
+  const ring=$('ring'), frame=$('showframe');
+  const imgs=[];
+  for(let n=1;n<=30;n++){
+    const fig=document.createElement('figure');
+    fig.style.transform='rotateY('+((n-1)*12)+'deg) translateZ(560px)';
+    const img=document.createElement('img'); img.alt='Hamari yaad '+n;
+    fig.appendChild(img); ring.appendChild(fig);
+    const simg=document.createElement('img'); simg.alt='Hamari yaad '+n;
+    frame.appendChild(simg); imgs.push(simg);
+    const open=()=>loadPhoto(n).then(u=>{$('lightbox-img').src=u;$('lightbox').classList.add('open');});
+    fig.addEventListener('click',open); simg.addEventListener('click',open);
+    loadPhoto(n).then(u=>{img.src=u;simg.src=u;}).catch(()=>{});
+  }
+  let cur=0;
+  function show(i){
+    imgs.forEach((im,k)=>im.classList.toggle('on',k===i));
+    $('showcount').textContent='❤️ '+(i+1)+' / 30 ❤️';
+  }
+  show(0);
+  setInterval(()=>{cur=(cur+1)%30;show(cur);},3800);
+})();
+/* password gate */
+(function(){
+  const KEY='galleryUnlocked';
+  function unlock(){$('pwbox').style.display='none';$('gallery-wrap').style.display='block';}
+  if(sessionStorage.getItem(KEY)==='1') unlock();
+  function tryPw(){
+    if($('pwinput').value.trim()==='Zahraa'){sessionStorage.setItem(KEY,'1');unlock();}
+    else{$('pwmsg').textContent='Galat password hai Madam ji 😄 phir se try karo';}
+  }
+  $('pwbtn').addEventListener('click',tryPw);
+  $('pwinput').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw();});
+})();
 
 /* ---------- Scratch Cards (asal surprises, 2-din lock) ---------- */
 const surprises = [
