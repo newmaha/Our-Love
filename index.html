@@ -754,5 +754,54 @@ document.addEventListener('pointerdown', e => {
   hearts(e.clientX, e.clientY, 4);
 });
 </script>
+<div id="loveIntro" style="position:fixed;inset:0;background:#05030d;z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity 1.2s">
+<canvas id="loveCanvas" style="width:100%;height:100%"></canvas>
+<div style="position:absolute;bottom:28px;left:0;right:0;text-align:center;color:#d9c8ff;font-family:Georgia,serif;font-size:14px;letter-spacing:2px">tap to skip</div>
+</div>
+<script>
+(function(){
+var ov=document.getElementById('loveIntro'),cv=document.getElementById('loveCanvas'),ctx=cv.getContext('2d');
+var W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+function rs(){W=ov.clientWidth;H=ov.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+rs();
+function heartPts(n){var p=[];for(var i=0;i<n;i++){var t=Math.PI*2*i/n;var x=16*Math.pow(Math.sin(t),3);var y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);p.push([x/17,-y/17])}return p}
+function flowerPts(n){var p=[];for(var i=0;i<n;i++){var t=i/n*Math.PI*2;var r=0.55+0.45*Math.sin(5*t);p.push([Math.cos(t)*r*0.95,Math.sin(t)*r*0.95])}
+ for(var j=0;j<40;j++){var a=j/40*Math.PI*2;p.push([Math.cos(a)*0.18,Math.sin(a)*0.18])}return p}
+var words1='I LOVE YOU',words2='ZUHA';
+var parts=[],N=170;
+var hp=heartPts(N),fp=flowerPts(N);
+for(var i=0;i<N;i++){parts.push({x:Math.random(),y:Math.random(),hx:hp[i][0],hy:hp[i][1],fx:fp[i%fp.length][0],fy:fp[i%fp.length][1],s:Math.random()*0.5+0.7,ph:Math.random()*6.28})}
+var start=Date.now(),done=false;
+function ease(t){return t<0?0:t>1?1:1-Math.pow(1-t,3)}
+function draw(){
+ if(done)return;
+ var el=(Date.now()-start)/1000;
+ ctx.clearRect(0,0,W,H);
+ var cx=W/2,cy=H/2-10,scale=Math.min(W,H)*0.36;
+ var phase,word,color;
+ if(el<3.6){phase=ease(el/2.2);word=words1;color='#ff7aa8'}
+ else if(el<7.2){phase=ease((el-3.6)/2.2);word=words2;color='#ffb7d5'}
+ else{finish();return}
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ for(var i=0;i<parts.length;i++){var p=parts[i];var tx,ty;
+  if(el<3.6){tx=cx+p.hx*scale;ty=cy+p.hy*scale}
+  else{var hx=cx+p.hx*scale,hy=cy+p.hy*scale;tx=hx+(cx+p.fx*scale-hx)*phase;ty=hy+(cy+p.fy*scale-hy)*phase}
+  var sx=p.x*W,sy=p.y*H;
+  var x=sx+(tx-sx)*(el<3.6?phase:1),y=sy+(ty-sy)*(el<3.6?phase:1);
+  y+=Math.sin(el*2+p.ph)*2;
+  ctx.font='bold '+(9*p.s+3)+'px Georgia,serif';
+  ctx.fillStyle=color;ctx.globalAlpha=0.55+0.45*Math.sin(el*3+p.ph)*0.5+0.2;
+  ctx.fillText(word,x,y);
+ }
+ ctx.globalAlpha=1;
+ if(el>2.4&&el<3.6){ctx.font='italic 22px Georgia,serif';ctx.fillStyle='#ffe3ee';ctx.fillText('I Love You',cx,cy+scale+55)}
+ if(el>6){ctx.font='italic 24px Georgia,serif';ctx.fillStyle='#ffe3ee';ctx.fillText('Zuha 🌸',cx,cy+scale+55)}
+ requestAnimationFrame(draw);
+}
+function finish(){if(done)return;done=true;ov.style.opacity='0';setTimeout(function(){ov.remove()},1300)}
+ov.addEventListener('click',finish);
+draw();
+})();
+</script>
 </body>
 </html>
