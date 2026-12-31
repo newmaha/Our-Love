@@ -203,6 +203,22 @@
   .pwbox input{width:100%;margin-top:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#0a0618;color:#fff;font-size:17px;text-align:center;outline:none}
   .pwbox button{margin-top:14px;width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff5e8a,#ffb347);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
   .pwmsg{min-height:22px;margin-top:10px;color:#ff9db8;font-size:14px}
+
+  /* 2026 ki yade polaroid */
+  .pwcard{background:#fff;border-radius:34px;padding:36px 26px;max-width:400px;margin:24px auto;box-shadow:0 30px 70px rgba(0,0,0,.45);border:3px solid #f3c6d3;color:#5b0f24;text-align:center}
+  .pwcard .moon{font-size:52px;animation:floaty 2.4s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .pwcard h3{color:#7a1030;font-size:28px;margin:8px 0}
+  .hint{background:#fff0f4;border:1.5px dashed #c94f78;color:#7a1030;border-radius:18px;padding:14px;margin:18px 0;line-height:1.55;font-style:italic}
+  .pwcard input{width:100%;padding:16px;border-radius:16px;border:2px solid #e8a9bd;font-size:18px;text-align:center;outline:none;color:#5b0f24}
+  .pwcard button{width:100%;padding:16px;border:none;border-radius:16px;margin-top:14px;font-size:18px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#a4133c,#e75480)}
+  .intro2026{max-width:620px;margin:0 auto;line-height:1.85;font-size:17px;padding:0 14px}
+  .pols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;margin:22px auto;padding:8px}
+  .pol{margin:0;background:#fff;padding:7px 7px 3px;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(var(--r));cursor:pointer;transition:transform .3s}
+  .pol:hover{transform:rotate(0) scale(1.06)}
+  .pol img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#2b0512}
+  .pol figcaption{font-size:12px;color:#7a1030;padding:7px 2px;font-style:italic;line-height:1.35;text-align:center}
+  #musicbtn{position:fixed;bottom:84px;right:18px;width:56px;height:56px;border-radius:50%;font-size:23px;border:none;cursor:pointer;z-index:60;display:none;background:linear-gradient(135deg,#a4133c,#e75480);color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -341,22 +357,28 @@
   <!-- GALLERY -->
   <section class="reveal">
     <div class="sec-label">Our Memories</div>
-    <h2>Love in <em>Frames</em></h2>
+    <h2>2026 Ki <em>Yade</em> 🌙</h2>
     <div class="rule"><span>📸</span></div>
-    <p class="sub">Hamari 30 sabse piyari yade, ghoomti hui gallery me ✨ Photo par tap karo, badi ho jayegi.</p>
-    <div class="pwbox" id="pwbox">
-      <div class="lock">🔒</div>
-      <p class="sub">Ye gallery sirf Zuha ke liye hai.<br>Password dalo, phir yade khulengi ❤️</p>
+    <div class="pwcard" id="pwbox">
+      <div class="moon">🌙❤️</div>
+      <h3>Zuha Ke Liye</h3>
+      <p>Ek chhota sa surprise hai Madam ji,<br>password dalo aur dil khol do ✨</p>
+      <div class="hint">💌 Hint: Password wohi hai...<br>jo hum dono ke baad aayegi 🥺❤️</div>
       <input type="password" id="pwinput" placeholder="Password likho">
-      <button id="pwbtn">Gallery Kholo ✨</button>
-      <div class="pwmsg" id="pwmsg"></div>
+      <button id="pwbtn">Surprise Kholo 🎁</button>
+      <div class="pwmsg" id="pwmsg" style="color:#c2185b;font-weight:700;margin-top:10px;min-height:22px"></div>
     </div>
     <div id="gallery-wrap" style="display:none">
-      <div class="stage"><div class="ring" id="ring"></div></div>
-      <div class="showframe" id="showframe"></div>
-      <div class="dots" id="showcount">❤️ 1 / 30 ❤️</div>
+      <div class="intro2026">
+        <p>Ye sirf photos nahi hain Madam ji... ye <b>2026 ki wo saari yade</b> hain jo mene dil se samet kar rakhi hain 🥺❤️</p>
+        <p>Har photo ke peeche ek kahani hai — kabhi hansi, kabhi narazgi, kabhi manana, aur har baar wahi ek baat: <b>tum saath ho to sab kuch hai.</b></p>
+        <p>Allah kare aane wala har saal aise hi tumhari muskurahat se roshan ho. Ameen 🤲<br><i>Photo par tap karo, poori screen par khulegi aur usi photo ka song chalega 🎵</i></p>
+      </div>
+      <div class="pols" id="pols"></div>
+      <div class="intro2026"><p>2026 khatam ho gaya, magar hamari kahani to abhi shuru hui hai...<br><b>Har saal, har janam, bas tum hi tum.</b> ❤️🌙</p></div>
     </div>
   </section>
+  <button id="musicbtn">🎵</button>
 
   <!-- SCRATCH -->
   <section class="reveal" id="scratch">
@@ -644,36 +666,58 @@ function loadPhoto(n){
       return URL.createObjectURL(new Blob([arr],{type:'image/jpeg'}));});
   return photoCache[n];
 }
+const CAPS=["Allah hamari jodi salamat rakhe 🤲","Ye haath kabhi na chhoote ❤️","Teri muskurahat, meri duniya 🌙","Hansi me bhi sirf tum ho 😄","Sukoon ka dusra naam tum ho 💖","Har lamha tumhare naam ✨","Chaand bhi sharma jaye 🌙","Meri har duwa me tum ho 🤲","Tum saath, to sab khaas hai 💛","Nazar na lage hamari jodi ko 🧿","Khana bhi, piyar bhi 🍝","Wo din, wo muskurahat 🌸","Vaada hai, saath nibhaunga 💍","Teachers bhi, lovers bhi 📚❤️","Meri Shehzadi 👑","Light blue, dil true 💙","Tumhari baahon me ghar hai 🏠","Yaadgar din, piyari yad 🎉","Dil se dil tak ❤️","Panda jaisi cute meri Zuha 🐼","Dil banaya, dil diya 💖","Mirror me bhi sirf tum 🪞","Tum dekh lo, me kho jau 👀❤️","Haathon me haath, umar bhar 🤝","Gaalo par piyar ka nishan 🌸","Sardi me bhi garmi tumse 🧣","Meri Malkin, meri jaan 👑","Paani me bhi muskurahat 💦","Neend se piyari tum ho 🌙","Aakhri saans tak tum hi tum ❤️"];
+let AC=null,songTimer=null,muted=false,curPhoto=0;
+const SCALES=[[0,2,4,7,9],[0,2,3,7,8],[0,4,7,11,12],[0,3,5,7,10],[0,2,5,7,9]];
+function playNote(f,t,dur,vol){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
+ const o2=AC.createOscillator(),g2=AC.createGain();o2.type='triangle';o2.frequency.value=f*2;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ g2.gain.setValueAtTime(vol*0.25,t);g2.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.7);
+ o.connect(g).connect(AC.destination);o2.connect(g2).connect(AC.destination);o.start(t);o2.start(t);o.stop(t+dur);o2.stop(t+dur);}
+function startSong(idx){
+ if(muted)return;
+ if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+ if(AC.state==='suspended')AC.resume();
+ clearInterval(songTimer);
+ const base=196*Math.pow(2,(idx%7)/12),scale=SCALES[idx%5],tempo=340+(idx%5)*45;
+ const seq=[0,1,2,3,4,3,2,1,0,2,4,3,2,1,2,0];let step=0;
+ function tick(){const t=AC.currentTime+0.05;
+   const semi=scale[seq[step%16]%5]+(seq[step%16]>=4?12:0);
+   playNote(base*Math.pow(2,semi/12),t,1.1,0.16);
+   if(step%4===0)playNote(base/2,t,1.8,0.10);
+   if(step%8===4)playNote(base*1.5,t,1.4,0.07);
+   step++;}
+ tick();songTimer=setInterval(tick,tempo);
+}
+$('musicbtn').addEventListener('click',()=>{
+ muted=!muted;
+ if(muted){clearInterval(songTimer);$('musicbtn').textContent='🔇';}
+ else{$('musicbtn').textContent='🎵';startSong(curPhoto);}
+});
 (function buildGallery(){
-  const ring=$('ring'), frame=$('showframe');
-  const imgs=[];
+  const pols=$('pols');const rots=[-6,4,-3,7,-5,3];
   for(let n=1;n<=30;n++){
-    const fig=document.createElement('figure');
-    fig.style.transform='rotateY('+((n-1)*12)+'deg) translateZ(560px)';
-    const img=document.createElement('img'); img.alt='Hamari yaad '+n;
-    fig.appendChild(img); ring.appendChild(fig);
-    const simg=document.createElement('img'); simg.alt='Hamari yaad '+n;
-    frame.appendChild(simg); imgs.push(simg);
-    const open=()=>loadPhoto(n).then(u=>{$('lightbox-img').src=u;$('lightbox').classList.add('open');});
-    fig.addEventListener('click',open); simg.addEventListener('click',open);
-    loadPhoto(n).then(u=>{img.src=u;simg.src=u;}).catch(()=>{});
+    const fig=document.createElement('figure');fig.className='pol';
+    fig.style.setProperty('--r',rots[n%6]+'deg');
+    fig.innerHTML='<img alt="2026 ki yaad"><figcaption>'+CAPS[n-1]+'</figcaption>';
+    const img=fig.querySelector('img');
+    loadPhoto(n).then(u=>{img.src=u;}).catch(()=>{});
+    fig.addEventListener('click',()=>{
+      curPhoto=n-1;startSong(n-1);
+      loadPhoto(n).then(u=>{$('lightbox-img').src=u;$('lightbox').classList.add('open');});
+    });
+    pols.appendChild(fig);
   }
-  let cur=0;
-  function show(i){
-    imgs.forEach((im,k)=>im.classList.toggle('on',k===i));
-    $('showcount').textContent='❤️ '+(i+1)+' / 30 ❤️';
-  }
-  show(0);
-  setInterval(()=>{cur=(cur+1)%30;show(cur);},3800);
 })();
 /* password gate */
 (function(){
-  const KEY='galleryUnlocked';
-  function unlock(){$('pwbox').style.display='none';$('gallery-wrap').style.display='block';}
-  if(sessionStorage.getItem(KEY)==='1') unlock();
+  function unlock(){
+    $('pwbox').style.display='none';$('gallery-wrap').style.display='block';
+    $('musicbtn').style.display='block';startSong(0);
+  }
   function tryPw(){
-    if($('pwinput').value.trim()==='Zahraa'){sessionStorage.setItem(KEY,'1');unlock();}
-    else{$('pwmsg').textContent='Galat password hai Madam ji 😄 phir se try karo';}
+    if($('pwinput').value.trim()==='Zahraa'){unlock();}
+    else{$('pwmsg').textContent='Galat password hai Madam ji 😄 hint phir padho';}
   }
   $('pwbtn').addEventListener('click',tryPw);
   $('pwinput').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw();});
