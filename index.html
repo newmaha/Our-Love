@@ -354,13 +354,16 @@
     </div>
   </section>
 
-  <!-- SCRATCH -->
-  <section class="reveal" id="scratch">
-    <div class="sec-label">Surprise Surprise</div>
-    <h2>Your Lucky <em>Scratch Cards</em> ✨</h2>
-    <div class="rule"><span>🎁</span></div>
-    <p class="sub">Har 2 din mein ek naya surprise unlock hoga! Card par tap karo aur apni pyaari ungli se scratch karo 👆</p>
-    <div class="scratch-grid" id="scratch-grid"></div>
+  <!-- PIYARI CHATS -->
+  <section class="reveal" id="chats">
+    <div class="sec-label">Roz Nayi Yaad</div>
+    <h2>Hamari Piyari <em>Chats</em> 💌</h2>
+    <div class="rule"><span>💬</span></div>
+    <div class="card" style="text-align:center;padding:34px 24px">
+      <div style="font-size:54px">💌❤️</div>
+      <p class="sub" style="margin-top:12px">Madam ji, hamari asal baaton ki chhoti-chhoti jhalak yahan hai.<br>Har roz nayi chats aayengi, kal wali badal jayegi ✨</p>
+      <a class="go" href="chats.html" style="display:inline-block;margin-top:18px">Aaj Ki Chats Padho 💌</a>
+    </div>
   </section>
 
   <!-- SURPRISES -->
@@ -370,7 +373,7 @@
     <div class="rule"><span>🎀</span></div>
     <div class="surprises">
       <a class="surprise" href="game.html"><span class="ico">🎮</span><b>Games</b><small>Puzzle, quiz, letters aur bhi bahut kuch</small></a>
-      <a class="surprise" href="#scratch"><span class="ico">🎁</span><b>Scratch Cards</b><small>Har 2 din me ek naya surprise</small></a>
+      <a class="surprise" href="chats.html"><span class="ico">💌</span><b>Piyari Chats</b><small>Har roz nayi chats, emotional funny manana raat wali</small></a>
       <a class="surprise" href="yes.html"><span class="ico">🗺️</span><b>Memories Map</b><small>Jahan-jahan hum ghoome, wahan dil laga hai</small></a>
       <a class="surprise" href="safar.html"><span class="ico">💬</span><b>Hamari 2026 Ki Yade</b><small>2026 ki baaton ki kahani, numbers me · 31 Dec raat 12 baje khulega 🔒</small></a>
       <a class="surprise" href="safar1.html"><span class="ico">📖</span><b>Yaadon Ki Diary</b><small>Magazine jaisi hamari poori kahani</small></a>
@@ -388,7 +391,7 @@
 <nav class="bottom-bar">
   <a href="#top"><span class="ico">🏠</span>Home</a>
   <a href="game.html"><span class="ico">🎮</span>Games</a>
-  <a href="#scratch"><span class="ico">🎁</span>Scratch</a>
+  <a href="chats.html"><span class="ico">💌</span>Chats</a>
   <a href="yes.html"><span class="ico">🗺️</span>Map</a>
   <a href="safar.html"><span class="ico">💬</span>Yade</a>
 </nav>
@@ -401,18 +404,6 @@
   </div>
 </div>
 
-<!-- SCRATCH OVERLAY -->
-<div class="overlay" id="scratch-overlay">
-  <div class="sheet">
-    <h2 style="font-size:27px">Apni pyaari ungli se <em>scratch karo!</em> 👆</h2>
-    <div id="scratch-wrap">
-      <div id="surprise-text">Surprise Here</div>
-      <canvas id="scratch-canvas"></canvas>
-    </div>
-    <a class="btn" id="wa-btn" href="#" target="_blank" rel="noopener">Ab apne chanda ko bhejo 💚</a>
-    <br><button class="btn ghost close-x" data-close="scratch-overlay">Band Karo ✕</button>
-  </div>
-</div>
 
 <div class="toast" id="toast"></div>
 
@@ -628,90 +619,6 @@ document.querySelectorAll('.read-more').forEach(btn => {
     btn.textContent = open ? 'Poori kahani padho ↓' : 'Chhota karo ↑';
   });
 });
-
-/* ---------- Scratch Cards (asal surprises, 2-din lock) ---------- */
-const surprises = [
-            "🍕 Zomato par tumhari pasand ka order, On Me!",
-            "🛍️ Lo pakdo ₹500 aur kar lo shopping! (Bas isse zyada ka bill mat faadna babu 😝)",
-            "🏍️ Aaj ki Long Drive! Bike par baitho aur chalte hai highway par thandi hawa aur dhaba wali chai peene uncle ji ke pass! ☕",
-            "🎵 Aapki farmaish, humari aawaz! Jo song bologi, aaj main tumhe pura ga kar sunaunga (Beshak thoda besura ho 😆🎤)",
-            "🎨 Video Call & Art! Tum video call karna aur jo cute si drawing bologi, main live bana kar dikhaunga! 🖌️✨"
-        ];
-let currentSurprise = '';
-(function buildScratch(){
-  let startStr = localStorage.getItem('scratchStartDate');
-  let start;
-  if(!startStr){
-    start = new Date(); start.setHours(0,0,0,0);
-    localStorage.setItem('scratchStartDate', start.toISOString());
-  } else start = new Date(startStr);
-  const diffDays = Math.floor(Math.abs(new Date() - start) / 86400000);
-  const grid = $('scratch-grid');
-  surprises.forEach((s, i) => {
-    const unlockDay = i * 2;
-    const card = document.createElement('div');
-    if(diffDays >= unlockDay){
-      card.className = 'scratch-card';
-      card.innerHTML = '🎁 Card ' + (i+1) + '<small>Tap karo, surprise khulega!</small>';
-      card.addEventListener('click', () => openScratch(s));
-    } else {
-      const left = unlockDay - diffDays;
-      card.className = 'scratch-card locked';
-      card.innerHTML = '🔒 Card ' + (i+1) + '<small>' + left + ' din baad khulega</small>';
-      card.addEventListener('click', () =>
-        toast('Thoda sabar karo jaan! Ye card ' + left + ' din baad khulega ⏳'));
-    }
-    grid.appendChild(card);
-  });
-})();
-
-function openScratch(text){
-  currentSurprise = text;
-  $('surprise-text').textContent = text;
-  $('wa-btn').style.display = 'none';
-  $('scratch-overlay').classList.add('open');
-  requestAnimationFrame(setupScratchCanvas);
-}
-function setupScratchCanvas(){
-  const wrap = $('scratch-wrap'), c = $('scratch-canvas'), x = c.getContext('2d');
-  c.width = wrap.clientWidth; c.height = wrap.clientHeight;
-  const g = x.createLinearGradient(0,0,c.width,c.height);
-  g.addColorStop(0,'#c9a24d'); g.addColorStop(.5,'#f6e2ac'); g.addColorStop(1,'#b98a2f');
-  x.fillStyle = g; x.fillRect(0,0,c.width,c.height);
-  x.fillStyle = '#5a430f'; x.font = '800 20px "Plus Jakarta Sans", sans-serif';
-  x.textAlign = 'center';
-  x.fillText('✨ Scratch Karo ✨', c.width/2, c.height/2 - 6);
-  x.font = '600 13px "Plus Jakarta Sans", sans-serif';
-  x.fillText('ungli ghumao, surprise milega', c.width/2, c.height/2 + 22);
-  let down = false, revealed = false;
-  function scratch(e){
-    const r = c.getBoundingClientRect();
-    const px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-    const py = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
-    x.globalCompositeOperation = 'destination-out';
-    x.beginPath(); x.arc(px, py, 30, 0, 7); x.fill();
-    if(!revealed) checkReveal();
-  }
-  function checkReveal(){
-    try{
-      const data = x.getImageData(0,0,c.width,c.height).data;
-      let clear = 0, total = 0;
-      for(let i=3;i<data.length;i+=160){ total++; if(data[i] === 0) clear++; }
-      if(clear/total > .42){
-        revealed = true;
-        x.clearRect(0,0,c.width,c.height);
-        const msg = 'OMG! 😍 Maine apna Scratch Card open kiya aur mujhe mila hai:\n\n*👉 ' +
-          currentSurprise + '*\n\nChalo ab jaldi se mera gift mujhe do! 💖';
-        $('wa-btn').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-        $('wa-btn').style.display = 'inline-block';
-        hearts(innerWidth/2, innerHeight*0.45, 20);
-      }
-    }catch(err){ /* canvas check na ho to bhi scratch chalta rahega */ }
-  }
-  c.onpointerdown = e => { down = true; scratch(e); };
-  c.onpointermove = e => { if(down) scratch(e); };
-  c.onpointerup = c.onpointerleave = () => { down = false; };
-}
 
 /* ---------- Overlays band karo ---------- */
 document.querySelectorAll('[data-close]').forEach(b =>
